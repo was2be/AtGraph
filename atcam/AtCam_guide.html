@@ -91,7 +91,7 @@ em { font-style: italic; }
 <li>Click Snapshot in the toolbar (⌘I). The image is saved to the folder shown in Capture tab › Saving (Pictures › @Cam to begin with), or opens in a window to review first, as you choose there.</li>
 </ol>
 <h3>Start Without a Camera</h3>
-<p>With no camera open, @Cam shows the Welcome window. From it you can open a file (click Open File…, or drop one on the window), choose a camera, click Test Pattern to try everything without a camera, or open this guide. It lists recent files too. Help › Welcome to @Cam… (⌘@) shows it at any time; its checkbox, or @Cam › Settings… › General › Startup, stops it from appearing by itself.</p>
+<p>With no camera open, @Cam shows the Welcome window. From it you can open a file (click Open File…, or drop one on the window), choose a camera, open this guide, or click Test Pattern to try everything without a camera. It lists recent files too. Help › Welcome to @Cam… (⌘@) shows it at any time; its checkbox, or @Cam › Settings… › General › Startup, stops it from appearing by itself.</p>
 <h3>The Window</h3>
 <ul>
 <li>The live image fills the window. Pinch, or use the zoom box in the toolbar. Hover over the image to read the pixel values at the bottom left.</li>
@@ -449,22 +449,25 @@ em { font-style: italic; }
 <h3>Take a Time-lapse</h3>
 <ol>
 <li>Set the Format and Average in Capture tab › Snapshot: a time-lapse uses both.</li>
-<li>In Tools tab › Time-lapse, under Shots choose At an interval and type the interval, in seconds or milliseconds (10 seconds by default), or choose Every frame for one image for every frame the camera delivers.</li>
-<li>Type the number of Images (10 by default; 0 = until stopped).</li>
+<li>In Tools tab › Time-lapse, under Shots choose At an interval, type the interval and choose its unit: milliseconds, seconds, minutes or hours (10 seconds by default). Or choose Every frame for one image for every frame the camera delivers.</li>
+<li>Under Stop after, choose Images and type the number of images (10 by default), or choose Length of time and type how long, in any of the same units. 0 means until you stop it.</li>
+<li>Check the line under the fields: it says how long the images take, or how many images the length gives. For example, every 5 minutes for 12 hours gives 145 images, one at the start and then one every 5 minutes up to 12 hours.</li>
 <li>Optionally turn on Also make a movie of the images, with its Movie speed, and Also make one TIFF stack of all images.</li>
-<li>Click Start Time-lapse (⌘T). A banner over the live image shows how many images are taken and to go, with a Stop button; ⌘T stops it too.</li>
+<li>Click Start Time-lapse (⌘T). A banner over the live image shows how many images are taken and to go, the time to the next image and the time left, with a Stop button; ⌘T stops it too.</li>
 </ol>
 <ul>
 <li>The movie and the TIFF stack are made when the time-lapse ends, in the same folder as the images. The Tools tab then keeps a summary of the time-lapse and what was saved, until the next one starts or you click its Dismiss button; a stack or movie that couldn't be made is reported in an alert, with where the images are.</li>
 <li>The TIFF stack is one multi-page OME-TIFF that Fiji, QuPath and @Graph open as a time series with each image's time and the scale (ImageJ opens it as a stack). With it on, the images aren't kept as files of their own unless Also keep each image as its own file is on. Its switch is dimmed while the snapshot format is @Graph image.</li>
+<li>You can type a value with its unit, such as 5 min, 2 h or 500 ms, and @Cam converts it to the unit shown. @Cam remembers the units you chose.</li>
 <li>An interval shorter than the camera's frame time, or Every frame, gives one image per frame, as fast as the camera and the disk allow. A frame is never saved twice, and frames @Cam can't keep up with are skipped and counted.</li>
 <li>With a hardware trigger (Trigger &amp; I/O tab › Trigger mode On, a line as the Source), Every frame saves one image per pulse. For every frame in one file, record an OME-TIFF stack instead.</li>
 </ul>
 <h3>Time-lapse Timing</h3>
 <ul>
 <li>Image 1 is the first image the camera delivers after you click Start Time-lapse, and the clock starts then: if live view was stopped, @Cam starts it and waits for that image.</li>
-<li>Each image's description records its number and its time from the start, which includes any time the Mac spent asleep. While a time-lapse or a recording runs, @Cam keeps the Mac from sleeping when idle; closing the lid or choosing Sleep still puts it to sleep.</li>
+<li>Each image's description records its number and its time from the start in seconds, whichever unit the interval is shown in, and that time includes any time the Mac spent asleep. While a time-lapse or a recording runs, @Cam keeps the Mac from sleeping when idle; closing the lid or choosing Sleep still puts it to sleep.</li>
 <li>An interval that passes without an image (the Mac was asleep or busy, there was no new frame, or the last shot was still averaging) is counted as missed. The count shows in the Tools tab and when the time-lapse ends.</li>
+<li>With Length of time, the time-lapse ends at the last interval within the length, even if that interval was missed. With Every frame, it ends when the length has passed. If the Mac sleeps past the end, the time-lapse ends when the Mac wakes, and the intervals slept through are counted as missed.</li>
 <li>If an image can't be saved (a full disk, say), the time-lapse stops and @Cam says why. An OME-TIFF stack recording stops the same way, keeping the frames recorded before it with their times.</li>
 </ul>
 <h3>Take a Focus Stack</h3>
