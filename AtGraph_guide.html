@@ -230,9 +230,9 @@ sub { font-size: 0.75em; line-height: 0; }
 <div class="table"><table>
 <thead><tr><th>Button</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>Open File / Import Data</td><td>Opens the Data Importer, a drop zone that lists the kinds of file @Graph opens.</td></tr>
-<tr><td>Open Data Log</td><td>Brings the Data Log to the front.</td></tr>
+<tr><td>Import Data…</td><td>Opens the Data Importer, a drop zone that lists the kinds of file @Graph opens.</td></tr>
 <tr><td>New Spreadsheet</td><td>Opens a blank spreadsheet to type or paste data into.</td></tr>
+<tr><td>Open Data Log</td><td>Brings the Data Log to the front.</td></tr>
 <tr><td>User Guide</td><td>Opens this guide.</td></tr>
 <tr><td>Sample Graph, Sample Chart, Sample T-Series</td><td>Open a generated recording, a small bar chart and a simulated calcium-imaging movie, so you can try @Graph without a file of your own.</td></tr>
 <tr><td>More Samples</td><td>Lists samples for microscopy and for each toolkit that isn't hidden. Each opens at the tool that analyzes it.</td></tr>
@@ -321,7 +321,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>@Graph opens every format on this page directly, with no conversion step. The formats are listed by field, in the order the Welcome window and the Data Importer list them, and each entry says what the file opens as and what is read from it.</p>
 <h3>Open a File</h3>
 <ol>
-<li>Choose File › Open File… (⌘O) and select one or more files, or drag them onto the Dock icon, the Welcome window or any @Graph window. File › New Data Importer (⌘N), also the Welcome window's Open File / Import Data button, opens a drop zone that lists these formats by field; its Formats and Extensions… link shows each with its extensions.</li>
+<li>Choose File › Open File… (⌘O) and select one or more files, or drag them onto the Dock icon, the Welcome window or any @Graph window. File › New Data Importer (⌘N), also the Welcome window's Import Data… button, opens a drop zone that lists these formats by field; its Formats and Extensions… link shows each with its extensions.</li>
 <li>If the file holds several parts (a workbook's sheets, a project's tables, a recording's series or streams, a microscope file's scenes), @Graph lists them. Check the ones you want and open them.</li>
 <li>The file opens in the kind of window its contents need: a graph, an image, a spreadsheet, a heatmap, a Text Editor, a plate map or a Cytometry window. The Data Log (⌘L) notes what was read and anything that was left out.</li>
 </ol>
@@ -1052,8 +1052,8 @@ sub { font-size: 0.75em; line-height: 0; }
 </ul>
 <h4>Copy and Paste a Chart's Style</h4>
 <ol>
-<li>In the chart whose look you want, choose Copy Style (⌥⌘C) from the Graph Utilities menu or the chart's right-click menu.</li>
-<li>Click the target chart and choose Paste Style (⌥⌘V) from the same menus.</li>
+<li>In the chart whose look you want, choose Edit › Copy Style (⌥⌘C), or right-click the chart and choose Copy Style.</li>
+<li>Click the target chart and choose Edit › Paste Style (⌥⌘V), or Paste Style in its right-click menu.</li>
 </ol>
 <ul>
 <li>The style is the chart's fonts, colors, sizes, axis styles, error bar type and point style. The target keeps its data, category labels, axis ranges, chart type, title, axis titles and brackets, and every choice that changes its results: each series' Center (Mean or Geometric mean) and a Volcano Plot's thresholds and adjusted-<em>p</em> choice.</li>
@@ -1067,8 +1067,9 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Data Points is shown for Bar / Dot, Horizontal Bar, Box Plot and Estimation Plot charts; Mean / Bar for Bar / Dot and Horizontal Bar; Error Bars for those two and Line.</p>
 <h5>Data Points</h5>
 <ul>
-<li>Style: Beeswarm, the default, moves each point sideways just enough to clear the others; where a group is too crowded for its column, the extra points overlap and a note on the chart says how many. Jitter gives a small random sideways spread, Strip puts all points in one line, and None hides them (the default for 0/1 data).</li>
+<li>Style: Beeswarm, the default, moves each point sideways just enough to clear the others; where a group is too crowded for its column, the extra points overlap and a note on the chart says how many (Largest That Fits, below, sets a size at which they all fit). Jitter gives a small random sideways spread, Strip puts all points in one line, and None hides them (the default for 0/1 data).</li>
 <li>Symbol and Point color: see Data Point Symbol. Size is 12 by default.</li>
+<li>Largest That Fits (with Beeswarm) sets Size to the largest, from 2 to 20 pt, at which every group's swarm fits its column at the chart's current size, so no points overlap; the line under it names the size. Where even 2 pt is too large, it sets 2 pt and says so. It is one undo step, and the size stays as set when the chart is resized: click it again to fit the new size.</li>
 <li>Opacity: strip points, and an Estimation Plot's, start out lighter the more of them share a column. Moving the slider sets the opacity exactly; Automatic Opacity brings the thinning back.</li>
 <li>Mark possible outliers (off by default) rings in orange each point outside its column's box plot fences.</li>
 </ul>
@@ -1854,8 +1855,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <h4>Copy and Paste Image Style</h4>
 <p>Copy Style and Paste Style carry display settings and ROIs from one Image window to another without touching the pixel data, to give a set of recordings the same look and ROI layout.</p>
 <ol>
-<li>In the source window, press ⌥⌘C, click Copy Style in the toolbar, or right-click the image and choose Copy Style.</li>
-<li>In the target window, press ⌥⌘V, click Paste Style, or right-click and choose Paste Style. ⌘Z undoes the whole paste.</li>
+<li>In the source window, choose Edit › Copy Style (⌥⌘C), click Copy Style in the toolbar, or right-click the image and choose Copy Style.</li>
+<li>In the target window, choose Edit › Paste Style (⌥⌘V), click Paste Style, or right-click and choose Paste Style. ⌘Z undoes the whole paste.</li>
 </ol>
 <ul>
 <li>What is copied: each channel's LUT, color, display range, stretch (with its value), emission wavelength, Grayscale, Smoothing, Z projection and Subtract channel; Sweep Mode, baseline, Subtract background, neuropil subtraction, photobleaching correction and the scale bar; and all ROIs.</li>
@@ -2015,6 +2016,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Panel heights: drag the gap between two stacked panels up or down (the pointer shows ↕ over it) to make one taller and its neighbor shorter. Double-click a gap, or right-click a panel and choose Reset Panel Heights, to make all panels equal again. Only the heights change, not the Y ranges; they are saved with the graph and used in every export.</li>
 </ul>
 <p class="tip">Match Y Ranges, in the Range panel, gives all groups with the same unit the same Y range, so figure panels can be compared by eye.</p>
+<h3>Copy and Paste a Graph's Style</h3>
+<p>Edit › Copy Style (⌥⌘C) and Edit › Paste Style (⌥⌘V) copy the look of one graph (colors, line widths, symbols, fonts) onto another, so your figures match; data and axis ranges stay as they are. Paste Style pastes onto the front window, a graph's style onto a graph and a chart's onto a chart. Both are also in the plot's right-click menu.</p>
 <p class="top"><a href="#contents">Back to Contents</a></p>
 </section>
 <section class="page" id="modifying-graphs">
@@ -2142,7 +2145,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>In the inspector, choose Modify › Baseline (⇧⌘B). The Start field is ready for typing.</li>
 <li>Choose a Method (Mean subtraction by default).</li>
-<li>Set the Baseline region: type Start and End in ms as the X axis shows them (or with a unit, such as 0.1 s), or drag cursors A and B onto a quiet stretch, such as the time before a stimulus. The fields follow the cursors.</li>
+<li>Set the Baseline region: type Start (ms) and End (ms), times as the X axis shows them after any Set X = 0 (in ms even when the axis shows seconds, or with a unit, such as 0.1 s), or drag cursors A and B onto a quiet stretch, such as the time before a stimulus. The fields follow the cursors.</li>
 <li>Choose Apply to and, if offered, a Channel.</li>
 <li>Click Apply Baseline.</li>
 </ol>
@@ -2531,7 +2534,6 @@ sub { font-size: 0.75em; line-height: 0; }
 <div class="table"><table>
 <thead><tr><th>Command</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>Copy Style, Paste Style (⌥⌘C, ⌥⌘V)</td><td>Copies the look of one graph (colors, line widths, symbols, fonts) onto another, so your figures match; data and axis ranges stay as they are. Paste Style pastes onto the front window, a graph's style onto a graph and a chart's onto a chart. Both are also in the plot's right-click menu.</td></tr>
 <tr><td>Combine Open Graphs</td><td>Overlays the visible sweeps of all open graph windows in one window, keeping their colors, sample rates and lengths. Groups that measure the same quantity are pooled, one from each graph: two voltage + current recordings give one voltage and one current group. A pooled sweep in another prefix (nA beside pA) is converted to the group's first unit, and the Data Log says so.</td></tr>
 <tr><td>Combine Selected Graphs…</td><td>The same for the windows you check, in the order you set by dragging.</td></tr>
 <tr><td>Concatenate Open Graphs</td><td>Joins the visible sweeps of the open graphs end to end in time, such as a recording split across files: group by group and episode by episode, in the order the windows were opened. The pieces joined into one sweep must have the same sample rate and measure the same quantity (a piece in nA after one in pA is converted to pA). If not, nothing is joined and the message names the mismatch.</td></tr>
@@ -7125,7 +7127,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <h3 class="part">Axes, Legends and Style</h3>
 <ul>
 <li>Axes &amp; Labels holds each plot's titles, fonts, colors, ticks and grid, as for any chart (see Charts › Axes &amp; Labels and Charts › Legend). Volcano and MA plots have no grid. A PCA Plot's axis titles are set by the components plotted, and a Venn Diagram or UpSet Plot has no axis titles to edit.</li>
-<li>Graph Utilities › Copy Style (⌥⌘C) and Paste Style (⌥⌘V) carry a plot's look to another plot, without its data: colors, fonts, point sizes and mapping. Its thresholds, adjusted-<em>p</em> choice, normalization and clustering stay the target's own (see Charts › Copy and Paste a Chart's Style).</li>
+<li>Edit › Copy Style (⌥⌘C) and Paste Style (⌥⌘V) carry a plot's look to another plot, without its data: colors, fonts, point sizes and mapping. Its thresholds, adjusted-<em>p</em> choice, normalization and clustering stay the target's own (see Charts › Copy and Paste a Chart's Style).</li>
 <li>The AI Assistant can read a Volcano Plot's results and change its thresholds; run compute_gsea, by the rules above; build a Manhattan Plot and change its thresholds, colors, chromosome widths, points and labels; set a Dot Plot's scaling, size threshold, hiding and ordering; and read a Venn Diagram's or UpSet Plot's item lists and switch an UpSet Plot's counting (see AI Assistant).</li>
 </ul>
 <p class="top"><a href="#contents">Back to Contents</a></p>
@@ -8110,6 +8112,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <h3>Edit</h3>
 <p class="key"><kbd>⌘Z</kbd> Undo: filtering, baseline, scale and offset, fits, Set X = 0, Rₛ and junction-potential correction, grouping, titles and units, style changes, ROIs and overlays, an image's display settings, and spreadsheet edits. To step back a zoom, double-click the plot</p>
 <p class="key"><kbd>⇧⌘Z</kbd> Redo</p>
+<p class="key"><kbd>⌥⌘C</kbd> Copy Style: copy the look of the front Graph, Chart or Image window</p>
+<p class="key"><kbd>⌥⌘V</kbd> Paste Style: apply the copied look to the front window of the same type</p>
 <p class="key"><kbd>⌘D / ⌘R</kbd> Fill Down / Fill Right: copy the selection's first row or column into the rest (spreadsheets)</p>
 <p class="key"><kbd>⌘F</kbd> Find…: the Data Log and Text Editors show a find bar; in this guide, ⌘F goes to its search field. It is off while a spreadsheet's cells have the focus, which it can't search</p>
 <p class="key"><kbd>⌥⌘F</kbd> Find and Replace…</p>
@@ -8165,8 +8169,6 @@ sub { font-size: 0.75em; line-height: 0; }
 <h3>Graph Utilities</h3>
 <p class="key"><kbd>⌃⌘H</kbd> Convert to Histogram…</p>
 <p class="key"><kbd>⌃⌘M</kbd> Sweep Math: add, subtract, multiply or divide sweeps → new window</p>
-<p class="key"><kbd>⌥⌘C</kbd> Copy Style: copy the look of the front Graph, Chart or Image window</p>
-<p class="key"><kbd>⌥⌘V</kbd> Paste Style: apply the copied look to the front window of the same type</p>
 <h3>Image Windows</h3>
 <p class="key"><kbd>⌘S</kbd> Save the image as a .@graph file with its pixel data, ROIs, LUT, display range and analysis settings; it reopens without the original files</p>
 <p class="key"><kbd>⇧⌘K</kbd> Duplicate: a second view of the same image, with its ROIs and settings</p>
