@@ -87,7 +87,7 @@ em { font-style: italic; }
 <li>With more than one camera attached, choose one from the camera menu at the left of the toolbar, or from the Camera menu.</li>
 <li>Live view starts by itself. Stop in the toolbar (⌘L) stops it, and Live starts it again.</li>
 <li>Set exposure and gain in the Camera tab, or leave them on Auto. A typed value takes effect when you press Return or leave the field.</li>
-<li>In View tab › Scale Bar, type the Objective and Camera adapter magnifications, so that measurements and the scale bar are in µm (see Scale Bar &amp; Calibration).</li>
+<li>In View tab › Scale Bar, type the Objective and Camera adapter magnifications and the Sensor pixel size (from the camera's data sheet, or click Calibrate… to measure a stage micrometer), so that measurements and the scale bar are in µm (see Scale Bar &amp; Calibration).</li>
 <li>Click Snapshot in the toolbar (⌘I). The image is saved to the folder shown in Capture tab › Saving (Pictures › @Cam to begin with), or opens in a window to review first, as you choose there.</li>
 </ol>
 <h3>Start Without a Camera</h3>
@@ -252,7 +252,7 @@ em { font-style: italic; }
 <li>Type the spacing in µm and choose a Color.</li>
 <li>To have it in captures, turn on Include in snapshots and movies.</li>
 </ol>
-<p>The spacing is in real µm on the specimen, from the scale bar's calibration, like an eyepiece graticule. View tab › Display also has a simple Crosshair.</p>
+<p>The spacing is in real µm on the specimen, from the scale bar's calibration, like an eyepiece graticule, so the overlay needs that scale. With no sensor pixel size set, on a camera lens, or with binning that makes the pixels not square, nothing is drawn, and the section says why. View tab › Display also has a simple Crosshair.</p>
 <h3>Present the Live Image</h3>
 <ol>
 <li>Choose View › Present Live Image on …, which names each display, or View tab › Display › Present Full Screen. ⌥⌘P presents on the first display. The live image is shown alone, full screen, with the scale bar and measurements.</li>
@@ -337,7 +337,7 @@ em { font-style: italic; }
 <li>In Capture tab › Saving, click Choose… to pick the one folder everything captured goes to.</li>
 <li>Under Snapshots &amp; movies, choose Save automatically to the folder (the default) or Open in a new window (save manually).</li>
 <li>In Capture tab › Snapshot, type the Image name and choose the Format (see Formats, below).</li>
-<li>Click Snapshot in the toolbar (⌘I).</li>
+<li>Click Snapshot in the toolbar (⌘I). It is dimmed while live view is stopped (⌘L starts it), and for a moment after live view starts or a preset or setting restarts it, until the first new image shows (&quot;Waiting for the first image…&quot;), so a snapshot never saves the image from before with the settings of now.</li>
 <li>If the snapshot opened in a window, choose the format, scale bar and measurements there and click Save…. Closing the window asks before an unsaved capture is discarded.</li>
 </ol>
 <h3>Session Notes</h3>
@@ -410,7 +410,7 @@ em { font-style: italic; }
 <tbody>
 <tr><td>Live image</td><td>Dimmed</td><td>Dimmed</td><td>The image as it is now, as displayed (PNG, TIFF or JPEG); live view keeps running</td></tr>
 <tr><td>Snapshot</td><td>In the format chosen in its window</td><td>Choose the name, folder and format</td><td>A copy as displayed</td></tr>
-<tr><td>Movie</td><td>Save the recording</td><td>Save a copy</td><td>Re-encode as H.264 (MP4), HEVC (MP4) or ProRes 422 (MOV)</td></tr>
+<tr><td>Movie</td><td>Save the recording</td><td>Save a copy</td><td>Re-encode as H.264 (MP4), HEVC (MP4) or ProRes 422 (MOV); the movie window shows its progress, with Cancel</td></tr>
 <tr><td>Opened image</td><td>Dimmed: the original is never changed</td><td>A copy of its own values</td><td>A copy as displayed</td></tr>
 </tbody>
 </table>
@@ -422,7 +422,7 @@ em { font-style: italic; }
 <p>The file is renamed in its folder and keeps its extension; a two-camera snapshot's files for each camera are renamed with it. A snapshot or movie not yet saved takes the name for its save. For a file opened from a folder other than the capture folder, @Cam first asks you to allow that folder.</p>
 <h3>Quitting and Changing Cameras</h3>
 <ul>
-<li>Quitting with unsaved windows (captures, or measurements on opened images) asks once. Review Changes… brings each forward in turn to Save, Don't Save (⌘D) or Cancel, which stops the quit. Discard and Quit lets them all go.</li>
+<li>Quitting with unsaved windows (captures, or measurements on opened images) asks once. Review Changes… brings each forward in turn to Save, Don't Save (⌘D) or Cancel, which stops the quit. Discard Changes and Quit lets them all go.</li>
 <li>Quitting during a recording or time-lapse asks first, and finishes the file in the capture folder.</li>
 <li>Choosing another camera during a recording, time-lapse, mosaic or focus stack asks first. If the camera is unplugged during a mosaic or focus stack, @Cam offers to finish it from what was taken.</li>
 </ul>
@@ -455,13 +455,14 @@ em { font-style: italic; }
 <li>Click Start Time-lapse (⌘T). A banner over the live image shows how many images are taken and to go, with a Stop button; ⌘T stops it too.</li>
 </ol>
 <ul>
-<li>The movie and the TIFF stack are made when the time-lapse ends, in the same folder as the images.</li>
+<li>The movie and the TIFF stack are made when the time-lapse ends, in the same folder as the images. The Tools tab then keeps a summary of the time-lapse and what was saved, until the next one starts or you click its Dismiss button; a stack or movie that couldn't be made is reported in an alert, with where the images are.</li>
 <li>The TIFF stack is one multi-page OME-TIFF that Fiji, QuPath and @Graph open as a time series with each image's time and the scale (ImageJ opens it as a stack). With it on, the images aren't kept as files of their own unless Also keep each image as its own file is on. Its switch is dimmed while the snapshot format is @Graph image.</li>
 <li>An interval shorter than the camera's frame time, or Every frame, gives one image per frame, as fast as the camera and the disk allow. A frame is never saved twice, and frames @Cam can't keep up with are skipped and counted.</li>
 <li>With a hardware trigger (Trigger &amp; I/O tab › Trigger mode On, a line as the Source), Every frame saves one image per pulse. For every frame in one file, record an OME-TIFF stack instead.</li>
 </ul>
 <h3>Time-lapse Timing</h3>
 <ul>
+<li>Image 1 is the first image the camera delivers after you click Start Time-lapse, and the clock starts then: if live view was stopped, @Cam starts it and waits for that image.</li>
 <li>Each image's description records its number and its time from the start, which includes any time the Mac spent asleep. While a time-lapse or a recording runs, @Cam keeps the Mac from sleeping when idle; closing the lid or choosing Sleep still puts it to sleep.</li>
 <li>An interval that passes without an image (the Mac was asleep or busy, there was no new frame, or the last shot was still averaging) is counted as missed. The count shows in the Tools tab and when the time-lapse ends.</li>
 <li>If an image can't be saved (a full disk, say), the time-lapse stops and @Cam says why. An OME-TIFF stack recording stops the same way, keeping the frames recorded before it with their times.</li>
@@ -481,7 +482,7 @@ em { font-style: italic; }
 <li>With the first channel in the live view, click Add Current Image as Channel in Tools tab › Merge Channels. The Merge Channels window opens.</li>
 <li>Change the filter and add the next channel the same way.</li>
 <li>To add images taken earlier (TIFF, PNG, JPEG and the other formats @Cam opens), drop them on the Merge Channels window or click its Add Images…. Each is named after its file and keeps its scale, and a color image counts by its brightness. A raw Bayer mosaic is first debayered to 8-bit color, as the live view shows it.</li>
-<li>Give each channel a color (or an emission wavelength) and set its levels.</li>
+<li>Give each channel a color (or an emission wavelength) and set its levels. Each starts at the levels the live view showed it with (an image from a file, at the stretch it opens with).</li>
 <li>Click Save Merged Image… to save a PNG or TIFF, with the scale bar if it is on.</li>
 </ol>
 <p>All channels must have the same resolution. The file records the scale the channels were taken at, bar or not; channels taken at different scales (another binning, say), or a channel without a scale, leave it uncalibrated, and the window says so.</p>
@@ -493,14 +494,14 @@ em { font-style: italic; }
 <h3>Take a Mosaic</h3>
 <ol>
 <li>Use manual exposure, and if you can take a flat field first (see Image Corrections), so the tiles match.</li>
-<li>Put one corner of the area in view and choose Camera › Start Mosaic (⇧⌘M), or click Start Mosaic in the Tools tab. This field is the first tile.</li>
+<li>Put one corner of the area in view and choose Camera › Start Mosaic (⇧⌘M), or click Start Mosaic in the Tools tab. This field is the first tile (if live view was stopped, @Cam starts it and takes the first new image).</li>
 <li>Move the stage (or the microscope). A map at the top right shows the tiles taken so far and the field's outline: green where a new tile would overlap well (about a third is ideal), orange where it overlaps too much, red where it overlaps too little or the field is lost.</li>
 <li>When the outline is green, click Add Tile (or press ⇧⌘M). Go along a row, then down a little and back, overlapping each new field with the tiles beside and above it.</li>
 <li>Click Finish. @Cam aligns the overlapping tiles to the pixel, evens out brightness differences and blends the seams. The mosaic is saved like a snapshot, with the scale. While it stitches, Cancel stops it and keeps the tiles, to add more or click Finish again.</li>
 </ol>
 <ul>
 <li>Add tiles automatically when the field stops moving (Tools tab) adds a tile whenever the field rests for a moment on new ground that still overlaps.</li>
-<li>Undo removes the last tile; Cancel ends the mosaic without saving.</li>
+<li>Undo removes the last tile; Cancel ends the mosaic without saving. With more than two tiles taken, Cancel asks first.</li>
 <li>If the outline turns red and the banner says Lost, move back over a part already taken: @Cam finds the field again.</li>
 <li>A mosaic holds up to 400 tiles, each a full camera frame. Use binning or a lower resolution for large areas.</li>
 </ul>
@@ -568,7 +569,7 @@ em { font-style: italic; }
 <li>For brightfield and plates (dark objects on a bright field), turn on Objects are darker than the background (off by default).</li>
 <li>Click Find Particles. Each object becomes a numbered outline with its area and brightness, and a summary gives the count and the total and mean area.</li>
 </ol>
-<p>Find Again replaces the particles; Remove deletes them. Copy and Export CSV… include them, one row each.</p>
+<p>Find Again replaces the particles, and a run that finds none removes them (Undo brings them back); Remove deletes them. After you change a setting or move the searched area, the section says so above the summary until you click Find Again. On the live image it also says when the particles were found, since the field may have moved. Copy and Export CSV… include them, one row each.</p>
 <h3>Settings</h3>
 <table>
 <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
@@ -684,7 +685,7 @@ em { font-style: italic; }
 <tbody>
 <tr><td>Choosing a Camera</td><td>Forget My Camera Choice: @Cam then picks the camera to open by itself (see Cameras › Which Cameras Work).</td></tr>
 <tr><td>Camera Bridges</td><td>The addresses of bridges that don't announce themselves (see Bridges: Other Cameras).</td></tr>
-<tr><td>Remembered for Each Camera</td><td>The sensor pixel size, orientation, white balance, shading correction, the sliders' tops and a frame rate above 30 fps you chose are kept for each camera, and two cameras' alignment for each pair. Reset for All Cameras… removes all but the alignments.</td></tr>
+<tr><td>Remembered for Each Camera</td><td>The sensor pixel size, orientation, white balance, shading correction, the sliders' tops, a frame rate above 30 fps you chose and the Optics choice (Camera lens or Microscope) are kept for each camera, and two cameras' alignment for each pair. Reset for All Cameras… removes all but the alignments.</td></tr>
 </tbody>
 </table>
 <h3>Accessibility</h3>
@@ -750,9 +751,16 @@ em { font-style: italic; }
 <p class="key"><kbd>⌥⌘P</kbd> Present the live image on the first display; again to stop (Esc there too)</p>
 <p class="key"><kbd>⌘P</kbd> Print the front window: the live image, a snapshot, an opened image, or the User Guide page you're reading</p>
 <p class="key"><kbd>⇧⌘P</kbd> Page Setup: paper size, orientation and scale</p>
+<p class="key"><kbd>⌘W</kbd> Close the front window (closing the live image quits @Cam)</p>
 <p class="key"><kbd>⇧⌘W</kbd> Close Window: the front window with all its tabs; without tabs, the same as ⌘W</p>
 <p class="key"><kbd>⌥⌘W</kbd> Close All: every window except the live image (closing that quits @Cam)</p>
 <p class="key"><kbd>⌘,</kbd> Settings</p>
+<p class="key"><kbd>⌘Q</kbd> Quit @Cam (it asks first about anything unsaved)</p>
+<h3>Find</h3>
+<p class="key"><kbd>⌘F</kbd> Edit › Find…: in the guide, go to its search field</p>
+<p class="key"><kbd>⌥⌘F</kbd> Find and Replace…</p>
+<p class="key"><kbd>⌘G</kbd> Find Next</p>
+<p class="key"><kbd>⌘E</kbd> Use Selection for Find</p>
 <h3>Measuring</h3>
 <p class="key"><kbd>⌫</kbd> Delete the selected measurement or annotation</p>
 <p class="key"><kbd>⌘Z</kbd> Undo</p>
@@ -762,7 +770,6 @@ em { font-style: italic; }
 <h3>Help</h3>
 <p class="key"><kbd>⌘@</kbd> Show or hide the Welcome window</p>
 <p class="key"><kbd>⇧⌘U</kbd> Show or hide this guide</p>
-<p class="key"><kbd>⌘F</kbd> Edit › Find… while the guide is in front: go to its search field</p>
 <p class="top"><a href="#contents">Back to Contents</a></p>
 </section>
 
