@@ -186,6 +186,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>The window closes once a file opens. The other buttons open their window beside it and leave it open.</li>
 <li>To skip the window at launch, uncheck &quot;Show this window at launch&quot; (the same setting as Settings › General › Session › Show Welcome window at launch). @Stat then starts with just its menu bar; open windows from the File, View or Help menu. To hide the Sample Chart button, turn off Show Sample Chart button there.</li>
 <li>Help › Welcome to @Stat… (⌘@) brings the window to the front, or hides it when it is already in front. Help › @Stat User Guide (⇧⌘U) does the same for this guide.</li>
+<li>With no window open, click the @Stat icon in the Dock to bring the Welcome window back.</li>
 </ul>
 <h3>Opening a File</h3>
 <div class="table"><table>
@@ -320,7 +321,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <div class="table"><table>
 <thead><tr><th>Extension</th><th>Format</th><th>What is read</th></tr></thead>
 <tbody>
-<tr><td>.fcs / .lmd</td><td>Flow Cytometry Standard (FCS)</td><td>FCS 2.0 to 3.2, and Beckman Coulter's .lmd. Opens as a Spreadsheet window: one row per event and one column per parameter, named by its stain and detector (CD4 (FL1-A)); a file with several data sets asks which to open. Values are made linear as the FCS standard says: log-amplified parameters converted, gain divided out of linear ones, and Time in seconds. Compensation is not applied to the table: when the file holds a spillover matrix, the Data Log says so, and the values are as the instrument recorded them. A file with more events than a sheet holds (25 million cells) opens its first events, and its name and the Data Log say how many. Histogram and ASCII data sets report an error.</td></tr>
+<tr><td>.fcs / .lmd</td><td>Flow Cytometry Standard (FCS)</td><td>FCS 2.0 to 3.2, and Beckman Coulter's .lmd. Opens as a Spreadsheet window: one row per event and one column per parameter, named by its stain and detector (CD4 (FL1-A)); a file with several data sets asks which to open. Values are made linear as the FCS standard says: log-amplified parameters converted, gain divided out of linear ones, and Time in seconds. Compensation is not applied to the table: when the file holds a spillover matrix, the sheet and the Data Log say so, and the values are as the instrument recorded them. A file with more events than a sheet holds (25 million cells) opens its first events, and its name and the Data Log say how many. A file cut short opens the events it holds, and the sheet says how many of how many. Histogram and ASCII data sets report an error.</td></tr>
 </tbody>
 </table></div>
 <p class="top"><a href="#contents">Back to Contents</a></p>
@@ -354,7 +355,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>File › New Text Editor (⇧⌘N) opens a separate text window, a new one each time, with the same Text Tools, Find and Math Evaluator as the Data Log.</li>
 <li>Every line holding a tab is a table row: it stays on one line with its columns lined up, whether it was typed, pasted or opened from a file. Other lines wrap to the window's width.</li>
-<li>View › Wrap Lines (on by default) is each Text Editor's own: turn it off to keep every line whole. A new Text Editor starts with the last choice made.</li>
+<li>Wrap Lines (toolbar, or View › Wrap Lines; on by default) is each Text Editor's own: turn it off to keep every line whole. A new Text Editor starts with the last choice made.</li>
 <li>Save (⌘S) saves the text as a plain-text file (see Getting Started › Opening a File).</li>
 </ul>
 <h3>Text Tools</h3>
@@ -364,7 +365,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tbody>
 <tr><td>Chart Selection… (⇧⌘H)</td><td>Opens the selected table as a new chart, usually Bar / Dot. Its columns can be separated by tabs, commas or semicolons.</td></tr>
 <tr><td>Send to Spreadsheet…</td><td>Opens the selected table in a new Spreadsheet window, its first row as the column names when it names the columns. Rows are split at tabs, or else at commas or semicolons, and blank lines are left out.</td></tr>
-<tr><td>Kaplan-Meier Selection…</td><td>Builds a survival curve from a selected Time, Status and Group table (see Charts).</td></tr>
+<tr><td>Kaplan-Meier Curve from Selected Text…</td><td>Builds a survival curve from a selected Time, Status and Group table (see Charts).</td></tr>
 <tr><td>Statistics… (⌘T)</td><td>Opens the Full Statistics window on the selection, without making a chart.</td></tr>
 <tr><td>Convert Lists / Table (⇧⌘L)</td><td>Turns a tab-delimited table into lists separated by blank lines, or lists into a table. The direction is taken from the selection.</td></tr>
 <tr><td>Transpose Table (⇧⌘X)</td><td>Swaps the rows and columns of the selected table. The table must be rectangular; a short row is reported by number.</td></tr>
@@ -373,7 +374,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </tbody>
 </table></div>
 <ul>
-<li>All eight are also on the File menu. There, Send to Spreadsheet… is &quot;Send Selected Text to Spreadsheet…&quot; and Kaplan-Meier Selection… is &quot;Kaplan-Meier Curve from Selected Text…&quot;; neither has a shortcut.</li>
+<li>All eight are also on the File menu, under the same names. Send to Spreadsheet… and Kaplan-Meier Curve from Selected Text… have no shortcut.</li>
 </ul>
 <h3>Math Evaluator</h3>
 <p>The Data Log and Text Editors work as a calculator.</p>
@@ -402,9 +403,10 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Click Data to Chart, Kaplan-Meier or Data Statistics.</li>
 </ol>
 <ul>
-<li>Data to Chart opens a chart window named after the spreadsheet, such as Spreadsheet 1 Chart. The chart keeps its own copy of the data: later edits in the spreadsheet don't change it. A column name typed over several lines keeps its lines: the chart stacks them under the bar.</li>
+<li>Data to Chart opens a chart window named after the spreadsheet, such as Spreadsheet 1 Chart. A column name typed over several lines keeps its lines: the chart stacks them under the bar.</li>
 <li>Kaplan-Meier builds a survival curve from columns in this order: Time, Status (1 = event, 0 = censored), and optionally Group and Stratum (see Charts).</li>
-<li>Data Statistics opens the Full Statistics window with the table.</li>
+<li>Data Statistics opens the Full Statistics window with the table. Click it again to bring that window forward.</li>
+<li>A chart or Statistics window made from the sheet follows the sheet as you edit it. Each Data to Chart opens its own chart, and asks &quot;How Should This Table Be Read?&quot; when the table can be read more than one way. An edit made in a chart's own Chart Data window lasts until its cells are next edited in the sheet.</li>
 <li>All three use the whole sheet. Whether rows are the same subject measured repeatedly is set afterward, with Paired / Repeated (see Statistics on a Chart).</li>
 <li>Opening a CSV, TSV, Excel, Numbers, Stata, Prism, JSON, SAS transport, SPSS, Parquet, Apache Arrow or Feather, NumPy or FCS file fills a new Spreadsheet window with its data (see Supported File Formats). A file dropped onto a spreadsheet that already has data opens in its own window.</li>
 <li>Export… (also File › Export…, ⇧⌘E) writes the sheet as CSV, TSV or Excel (.xlsx), and can open it in Numbers (see Getting Started).</li>
@@ -420,13 +422,14 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Fill: point at a cell that holds something and drag one of the dots on its edges to copy it into the cells you drag over. Edit › Fill Down (⌘D) copies the top row of a selected block into the rest of it, and Fill Right (⌘R) its left column. Formulas move their references ($ parts stay fixed); values are copied as they are, without continuing a series.</li>
 <li>Transpose Table swaps rows and columns. Clear All, in red at the right of the toolbar, empties every cell.</li>
 <li>Undo (⌘Z) and Redo (⇧⌘Z) step through up to 50 changes. While you are typing in a cell, ⌘Z undoes the typing first.</li>
+<li>Edit › Find doesn't search cells: it is off while the spreadsheet's cells have the focus. To find a value, sort its column (Rows, Columns and Sorting, below).</li>
 </ul>
 <h3>Rows, Columns and Sorting</h3>
 <ul>
 <li>Point at a column header or row number and click the caret that appears. The menu has Insert Column Before, Insert Column After, Rename Column… and Delete Column, or Insert Row Above, Insert Row Below and Delete Row.</li>
 <li>With several rows or columns selected, the menu reads Delete Selected Rows or Delete Selected Columns, and the Insert items add that many at once, such as Insert 3 Columns Before. One Undo brings them all back. Delete is dimmed when it would leave no row or column.</li>
 <li>The toolbar's Column Actions button opens the same menu for the selected cell's column, so you can reach it from the keyboard.</li>
-<li>Sort (toolbar, or Sort Ascending and Sort Descending in a column's menu) sorts the rows by the selected column. Whole rows move, the column names stay put, numbers come before text, and blanks go last. If a formula reads another row, @Stat asks before sorting, since the formula would then read different cells.</li>
+<li>Sort (toolbar, or Sort Ascending and Sort Descending in a column's menu) sorts the rows by the selected column. Whole rows move, the column names stay put, numbers come before text (after it when descending), and blanks go last. If a formula reads another row, @Stat asks before sorting, since the formula would then read different cells.</li>
 <li>Drag the line between two column headers to make the column on its left wider or narrower, or double-click the line to fit the column to its contents.</li>
 <li>The menus, Column Actions and column widths work the same way in a chart's Chart Data window.</li>
 </ul>
@@ -440,9 +443,10 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>A formula starts with =, as in Excel or Numbers: =SUM(B2:B20), =AVERAGE(B:B), =B2/$B$1, =IF(C2&gt;0,&quot;up&quot;,&quot;down&quot;). The cell updates when the cells it uses change. Double-click it to edit the formula.</li>
 <li>Use $ to keep a row or column fixed when the formula is copied or filled. Copy and Paste move references as Excel does, and inserting or deleting rows and columns keeps them pointing at the same cells. A reference to a deleted cell shows #REF!.</li>
+<li>A formula that can't be read shows #ERROR!, and one that uses a function the spreadsheet doesn't have #NAME?; the bar under the grid then says why, naming the cell.</li>
 <li>Charts, Statistics and exports use the results, and a cell showing an error counts as missing. Formulas are saved with the spreadsheet. Chart data tables hold values only.</li>
 <li>Text starting with = in an opened text file stays text. To type text that starts with =, begin with an apostrophe ('=).</li>
-<li>Formulas in Excel (.xlsx, .xls) and Numbers (.numbers) files come in as live formulas when @Stat gets the same result the file saved. Otherwise the cell keeps its saved value. So does a formula that uses a function @Stat doesn't have (such as VLOOKUP, NOW or RAND), refers to another sheet or table, uses a named range, or is an array formula. Window › Data Log lists how many formulas came in live and how many as values, and why.</li>
+<li>Formulas in Excel (.xlsx, .xls) and Numbers (.numbers) files come in as live formulas when @Stat gets the same result the file saved. Otherwise the cell keeps its saved value. So does a formula that uses a function @Stat doesn't have (such as VLOOKUP, NOW or RAND), refers to another sheet or table, uses a named range, or is an array formula. Window › Data Log lists how many formulas came in live and how many as values, and why; when some came in as values, a line above the sheet's footer says so too.</li>
 <li>Row numbers are one lower here than in the file, because the file's first row becomes the column names: =A2*32 in Excel is =A1*32 in @Stat.</li>
 </ul>
 <h4>Functions</h4>
@@ -491,8 +495,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Style the chart in the Chart tab's Plot Style, Axes &amp; Labels and Range panels (see Chart Settings), and add statistics on the Statistics tab.</li>
 </ol>
 <ul>
-<li>A first column of row numbers or labels (such as Cell, Subject or ID) labels the rows and is not charted. A chart holds up to 2,000 data points.</li>
-<li>The chart keeps its own copy of the data: edits in the spreadsheet don't change it. Click Data to Chart again for a new chart, or edit the chart's data in its Chart Data window.</li>
+<li>A first column of row numbers or labels (such as Cell, Subject or ID) labels the rows and is not charted. A chart holds up to 2,000 data points: a larger table isn't opened as a chart, and an edit in the Chart Data window that would pass the limit isn't made. Chart a summary (one mean per group) or a smaller part of the data.</li>
+<li>A chart made from a spreadsheet follows the sheet as you edit it (see Spreadsheets); one made from text keeps its own copy of the data. Click Data to Chart again for another chart.</li>
 <li>File › Duplicate (⇧⌘K) opens an unsaved copy of the front chart. Data Statistics, beside Data to Chart, opens the Full Statistics window on the spreadsheet's data, with no chart needed.</li>
 </ul>
 <p class="tip">Double-click the chart's title, an axis title or a category label to edit it, and an axis's tick values to set its range. Click a data point to see its value.</p>
@@ -587,7 +591,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <h4>Make a Kaplan-Meier Chart</h4>
 <ol>
 <li>Arrange a table with a header row and 2 to 4 columns in this order: Time, Status, Group, Stratum.</li>
-<li>In a Spreadsheet window, click Kaplan-Meier in the toolbar. Or select the table in the Data Log or a Text Editor window and choose Kaplan-Meier Curve from Selected Text… from the File menu, or Kaplan-Meier Selection… from the Text Tools menu.</li>
+<li>In a Spreadsheet window, click Kaplan-Meier in the toolbar. Or select the table in the Data Log or a Text Editor window and choose Kaplan-Meier Curve from Selected Text… from the File menu or the Text Tools menu.</li>
 <li>The chart opens with one step curve per group, starting at 100% and dropping at each event. The legend gives each group's <em>n</em> and median survival and, with 2 or more groups, the log-rank test.</li>
 <li>Choose what is shown, and the tests, in Plot Style › Kaplan-Meier Curve. To cut the curves at a fixed follow-up time, type a Max under Range › Time Axis Range, such as 60 for five years in months.</li>
 </ol>
@@ -656,7 +660,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <h5>Subjects and Means</h5>
 <p>For a Repeated Measures by Group chart: Each subject's line, Group means ± error bars (with Join the means across conditions), Offset the groups slightly and Data points show or hide each part. With Each subject's line on, you can set the lines' opacity, width and colors.</p>
 <h4>Data Point Symbol</h4>
-<p>Symbol, in the Data Points box, sets the shape of the data points and of the Mean symbol marker: Circle, Square, Diamond or Triangle, each filled or open, or Cross or Plus. A new chart starts with Settings › Appearance › Charts › Default data point symbol (Circle unless changed). With several series, each is listed with its own color and symbol.</p>
+<p>Symbol, in the Data Points box, sets the shape of the data points and of the Mean symbol marker: Circle, Square, Diamond or Triangle, each filled or open, or Cross or Plus. A new chart starts with Settings › Appearance › Charts › Default data point symbol (Circle unless changed). With several series, each is listed with its own point color and symbol. While Style is None the points are hidden and only the symbols are listed: a Mean symbol is drawn in its series' color, set under Mean / Bar › Series Colors (Symbol color with one series).</p>
 <h4>Axes &amp; Labels</h4>
 <ul>
 <li>Title, Axis Labels and Tick Values hold each text and its font, size and color. An axis title starts as the table's column header (&quot;Dose (mM)&quot;); a title you typed is never overwritten when the data are read again.</li>
@@ -743,7 +747,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tbody>
 <tr><td>The Data Log or a Text Editor window</td><td>Select a table (one group per column, tabs or commas between the columns, an optional header row) and choose Text Tools › Statistics… or File › Statistics… (⌘T).</td></tr>
 <tr><td>A Spreadsheet window</td><td>Click Data Statistics.</td></tr>
-<tr><td>A chart</td><td>On the inspector's Statistics tab, click Open Full Statistics Window. The window is linked to the chart (see Statistics on a Chart › Chart Link: Show Chart and Make Chart), and each chart has one: clicking again brings it forward.</td></tr>
+<tr><td>A chart</td><td>On the inspector's Statistics tab, click Open Full Statistics Window. The window is linked to the chart (see Statistics on a Chart › Chart Link: Show Chart and Make Chart), and each chart has one: clicking again brings it forward. The window compares each group's individual values, so on a chart with one value (or a mean) per category the button is off, and the tab says why.</td></tr>
 </tbody>
 </table></div>
 <p>Opening the Statistics tab or the window runs only the data checks. To run the comparison, click Compute Brackets on a chart, or Determine Effect in the window (see The Full Statistics Window › Run an Analysis). The window also runs categorical tests, correlation and regression.</p>
@@ -1079,7 +1083,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td>Trend</td><td>None (any shape), the default: each group has its own mean at every condition. Linear trend, Quadratic trend or Cubic trend fits that curve to each group instead (orthogonal polynomials over the condition values), with fewer parameters and so more power when the profiles are smooth. The interaction then compares the groups' curve coefficients beyond the level.</td></tr>
-<tr><td>Covariance</td><td>Unstructured (MMRM), the default: every condition has its own variance and every pair its own correlation, so the tests hold whatever the true pattern. Random intercept: each subject has its own level. Random intercept + slope: its own linear trend too. Random intercept + AR(1): residuals correlated as ρ^(lag), fading with distance. The result shows the AIC of each structure that can be fitted (none when values past a limit are fitted), and names another structure when it fits clearly better.</td></tr>
+<tr><td>Covariance</td><td>Unstructured (MMRM), the default: every condition has its own variance and every pair its own correlation, so the tests hold whatever the true pattern. Random intercept: each subject has its own level. Random intercept + slope: its own linear trend too. Random intercept + AR(1): residuals correlated as ρ^(lag), fading with distance. The result shows the AIC of each structure (none when values past a limit are fitted), marks a structure that couldn't be fitted or used as such, and names another structure when it fits clearly better.</td></tr>
 <tr><td>Spreads</td><td>Assumed equal, the default: one covariance for every group. May differ, the repeated-measures counterpart of Welch's test: each group has its own residual SD or, with Unstructured, its own covariance. Choose it from the design, such as a treatment expected to change the variability.</td></tr>
 <tr><td>Fit on a log scale</td><td>Off by default. Fits the natural logs of the values, for data where effects multiply and spreads grow with the mean. Means read as geometric means and differences as ratios (1 is no difference). Every value must be above zero, and standardized effect sizes aren't offered.</td></tr>
 <tr><td>Fit values past a limit</td><td>Off by default. See Values past a limit, below.</td></tr>
@@ -1146,7 +1150,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Pairs within a source: on a chart of one column per category with a column saying where each row came from (Data Layout), turning on Paired / Repeated makes each row the second level within its source, so the values in one row count as one pair. Nested tables work the same way, row by row down each subcolumn.</li>
 </ul>
 <h4>The chart</h4>
-<p>With the Split-plot or Mixed model design, Make Chart opens a repeated-measures chart linked to this window, and the button then reads Show Chart. In a window opened from a chart of the same table, choosing either design turns that chart into the profile instead (Undo in the chart turns it back). The chart's brackets come from this model, its Statistics tab shows a MIXED MODEL zone in place of Compare, and the settings are shared both ways (see Statistics on a Chart › Repeated Measures by Group).</p>
+<p>With the Split-plot or Mixed model design, Make Chart opens a repeated-measures chart linked to this window, and the button then reads Show Chart. It draws one line per group, so it needs a group column and 2 or more conditions: with None (one group) or one value per row it is off, and a line under the group column says why. In a window opened from a chart of the same table, choosing either design turns that chart into the profile instead (Undo in the chart turns it back). The chart's brackets come from this model, its Statistics tab shows a MIXED MODEL zone in place of Compare, and the settings are shared both ways (see Statistics on a Chart › Repeated Measures by Group).</p>
 <h4>Method</h4>
 <ul>
 <li>Fitting: REML, as R's mmrm (Unstructured), lme4 (Random intercept, + slope) and nlme (+ AR(1)) fit it.</li>
@@ -1356,7 +1360,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>The &quot;Will run: …&quot; line names the model, fitted by REML with Satterthwaite df: in lme4's notation, value ~ category + (1 | source). The numbers equal those of the Full Statistics window's Mixed model with one value column (see The Full Statistics Window › Linear Mixed Model).</li>
 <li>Each bracket shows the effect size with its CI, and the <em>p</em> for the difference in model-based means. With 3 or more categories both are simultaneous over the comparisons (single-step, from the multivariate <em>t</em>).</li>
 <li>The Chart Legend states the model, the ICC (the share of the variance that lies between sources) and the counts of values and sources. With 3 or more categories, Header › Omnibus test adds the ICC and the counts above the brackets.</li>
-<li>Values from the same needs a table read as One Row per Value or Nested, and Compare set to Means. It compares the categories of one series, and can't be combined with Within category or 0/1 data; the Statistics tab says why.</li>
+<li>Values from the same needs a table read as One Row per Value or Nested, or one column per category with a column set to Where each row came from (Data Layout), and Compare set to Means. It compares the categories of one series, and can't be combined with Within category or 0/1 data; the Statistics tab says why.</li>
 </ul>
 <p>The effect sizes (Hedges' <em>g</em>, Cohen's <em>d</em> or Δ), Spreads, a second level inside the first (Within that) and pairs within a source are described under The Full Statistics Window › Linear Mixed Model.</p>
 <h3>Repeated Measures by Group</h3>
@@ -1689,7 +1693,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>⇧⌘W</kbd> Close Window: the front window with all its tabs</p>
 <p class="key"><kbd>⌥⌘W</kbd> Close All: every window</p>
 <p class="key"><kbd>⌘Q</kbd> Quit. Closing and quitting ask first about unsaved changes</p>
-<p>Chart Selection… through List Stats act on text selected in the Data Log or a Text Editor window, and are also on its Text Tools menu (see Data Log &amp; Text Editors › Text Tools). Send Selected Text to Spreadsheet…, Kaplan-Meier Curve from Selected Text… and Open Recent have no shortcut.</p>
+<p>Chart Selection… through List Stats act on text selected in the Data Log or a Text Editor window, and are also on its Text Tools menu (see Data Log &amp; Text Editors › Text Tools). Send to Spreadsheet…, Kaplan-Meier Curve from Selected Text… and Open Recent have no shortcut.</p>
 <h3>Edit</h3>
 <p class="key"><kbd>⌘Z</kbd> Undo: edits in Spreadsheet, Chart Data, Data Log and Text Editor windows, and changes to a chart's settings and repeated-measures layout</p>
 <p class="key"><kbd>⇧⌘Z</kbd> Redo</p>
@@ -1697,7 +1701,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>⌘D / ⌘R</kbd> Fill Down / Fill Right: copy the selection's first row or column into the rest (spreadsheets)</p>
 <p class="key"><kbd>⌥⌘C</kbd> Copy Style: copy the look of the front chart</p>
 <p class="key"><kbd>⌥⌘V</kbd> Paste Style: apply the copied look to the front chart</p>
-<p class="key"><kbd>⌘F</kbd> Find…: the Data Log and Text Editors show a find bar; in this guide, ⌘F goes to its search field</p>
+<p class="key"><kbd>⌘F</kbd> Find…: the Data Log and Text Editors show a find bar; in this guide, ⌘F goes to its search field. It is off while a spreadsheet's cells have the focus, which it can't search</p>
 <p class="key"><kbd>⌥⌘F</kbd> Find and Replace…</p>
 <p class="key"><kbd>⌘G</kbd> Find Next. Find Previous is in Edit › Find, without a shortcut</p>
 <p class="key"><kbd>⌘E</kbd> Use Selection for Find</p>
