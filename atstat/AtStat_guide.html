@@ -471,9 +471,9 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Numbers may use a decimal point or a decimal comma: &quot;12,5&quot; is read as 12.5, and a semicolon-separated CSV is split at its semicolons. Currency signs and thousands separators are read too (&quot;$1,234.50&quot; is 1234.5). Excel, Numbers, Stata and Prism files store a decimal point, so your Mac's region setting doesn't affect them.</li>
 </ul>
 <h3>Number Formats</h3>
-<p>Numbers keep the format their file gives them: a cell Excel shows as 2.6%, 290,000, 1.50 or $1,234.50 shows the same here, and so does its editor, with your Mac's decimal and grouping marks. A format changes only how the number looks. The cell holds the value the file stored (0.025974… for 2.6%), and formulas, sorting, Copy and Data Statistics use that value.</p>
+<p>Numbers keep the format their file gives them: a cell Excel shows as 2.6%, 290,000, 1.50 or $1,234.50 shows the same here, and so does its editor, with your Mac's decimal and grouping marks. A format changes only how the number looks. The cell holds the value the file stored (0.025974… for 2.6%), and formulas, sorting and Copy use that value.</p>
 <ul>
-<li>Data to Chart reads a percent cell as the percentage it shows (2.6 for 2.6%). On the chart, Show percentages as (Chart tab) switches between 45% and 0.45.</li>
+<li>Data to Chart and Data Statistics read a percent cell as the percentage it shows (2.6 for 2.6%), so a chart and its statistics agree. On the chart, Show percentages as (Chart tab) switches between 45% and 0.45.</li>
 <li>Type or paste a percentage, such as 3% or 12.5%, and the cell holds 0.03 or 0.125 and shows 3% or 12.5%.</li>
 <li>Edit a formatted cell as it's shown, with or without its unit or parentheses: 1.6 mV, (1,240). Left unchanged, it keeps every digit; 5 typed into a percent cell is 5%. Text that isn't a number, typed over a number, is refused: the cell keeps its value, and a line in the window says why; NA and limits such as &lt;0.5 are entered as typed. To enter other text, start it with an apostrophe ('). Entering text, or clearing the cell, removes its format.</li>
 <li>Formats move with their cells when you insert or delete rows and columns, sort or transpose. Copy and Paste between spreadsheets, and Fill, carry them too, and Undo restores them. The column names never take a format.</li>
@@ -615,8 +615,9 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Data Points is shown for Bar / Dot, Horizontal Bar, Box Plot and Estimation Plot charts; Mean / Bar for Bar / Dot and Horizontal Bar; Error Bars for those two and Line.</p>
 <h5>Data Points</h5>
 <ul>
-<li>Style: Beeswarm, the default, moves each point sideways just enough to clear the others; where a group is too crowded for its column, the extra points overlap and a note on the chart says how many. Jitter gives a small random sideways spread, Strip puts all points in one line, and None hides them (the default for 0/1 data).</li>
+<li>Style: Beeswarm, the default, moves each point sideways just enough to clear the others; where a group is too crowded for its column, the extra points overlap and a note says how many, in the chart window only (Largest That Fits, below, sets a size at which they all fit). Jitter gives a small random sideways spread, Strip puts all points in one line, and None hides them (the default for 0/1 data).</li>
 <li>Symbol and Point color: see Data Point Symbol. Size is 12 by default.</li>
+<li>Largest That Fits (with Beeswarm) sets Size to the largest, from 2 to 20 pt, at which every group's swarm fits its column at the chart's current size, so no points overlap; the line under it names the size. Where even 2 pt is too large, it sets 2 pt and says so. It is one undo step, and the size stays as set when the chart is resized: click it again to fit the new size.</li>
 <li>Opacity: strip points, and an Estimation Plot's, start out lighter the more of them share a column. Moving the slider sets the opacity exactly; Automatic Opacity brings the thinning back.</li>
 <li>Mark possible outliers (off by default) rings in orange each point outside its column's box plot fences.</li>
 </ul>
@@ -1698,9 +1699,9 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>⌘Z</kbd> Undo: edits in Spreadsheet, Chart Data, Data Log and Text Editor windows, and changes to a chart's settings and repeated-measures layout</p>
 <p class="key"><kbd>⇧⌘Z</kbd> Redo</p>
 <p class="key"><kbd>⌘A / ⌘C / ⌘V</kbd> Select All, Copy, Paste</p>
-<p class="key"><kbd>⌘D / ⌘R</kbd> Fill Down / Fill Right: copy the selection's first row or column into the rest (spreadsheets)</p>
 <p class="key"><kbd>⌥⌘C</kbd> Copy Style: copy the look of the front chart</p>
 <p class="key"><kbd>⌥⌘V</kbd> Paste Style: apply the copied look to the front chart</p>
+<p class="key"><kbd>⌘D / ⌘R</kbd> Fill Down / Fill Right: copy the selection's first row or column into the rest (spreadsheets)</p>
 <p class="key"><kbd>⌘F</kbd> Find…: the Data Log and Text Editors show a find bar; in this guide, ⌘F goes to its search field. It is off while a spreadsheet's cells have the focus, which it can't search</p>
 <p class="key"><kbd>⌥⌘F</kbd> Find and Replace…</p>
 <p class="key"><kbd>⌘G</kbd> Find Next. Find Previous is in Edit › Find, without a shortcut</p>
