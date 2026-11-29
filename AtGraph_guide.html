@@ -244,6 +244,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Every sample is made by @Graph, not recorded, and is the same each time. Each button's tooltip says what the sample holds.</li>
 <li>To skip the window at launch, uncheck &quot;Show this window at launch&quot; (the same setting as Settings › General › Session › Show Welcome window at launch). To hide the sample buttons, turn off Show sample data buttons there.</li>
 <li>Help › Welcome to @Graph… (⌘@) brings the window to the front, or hides it when it is already in front. Help › @Graph User Guide (⇧⌘U) does the same for this guide.</li>
+<li>With no window open, click the @Graph icon in the Dock to bring the Welcome window back.</li>
 <li>Help › Report a Problem… and Request a Feature… start an email to support in your mail app, with @Graph's version, the macOS version and the Mac's model filled in. Nothing is sent until you send it yourself.</li>
 </ul>
 <h3>Opening a File</h3>
@@ -256,7 +257,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Numbers you type or paste</td><td>Choose File › New Spreadsheet (⌥⌘N), enter the data, then click Data to Graph… or Data to Chart.</td></tr>
 <tr><td>A table of text in the Data Log</td><td>Select the tab- or comma-delimited numbers, then choose File › Graph Selected Text… (⇧⌘G) or Chart Selection… (⇧⌘H).</td></tr>
 <tr><td>A .txt or .rtf file</td><td>It opens in a Text Editor window. Select the data in it and use its Text Tools menu to send it to a Graph, Chart or Spreadsheet.</td></tr>
-<tr><td>Images</td><td>Image files (.tif or .tiff, .czi, .lsm, .nd2, .lif, a Prairie View .xml) and a folder of TIFFs open the same ways, each in a new image window.</td></tr>
+<tr><td>Images</td><td>Image files (TIFF, CZI, ND2, LIF, PNG and JPEG among them; see Supported File Formats) and a folder of TIFFs open the same ways, each in a new image window.</td></tr>
 </tbody>
 </table></div>
 <p>See Supported File Formats for every format and what is read from it.</p>
@@ -368,7 +369,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>It changes only the display: the data, and every analysis of it, stay the same. It is saved with a .@graph file and can be undone.</li>
 <li>Zoom, pan and the hover readout work along the whole recording, and exported figures show the graph as the window does. Turning the option on or off returns the X axis to its full range.</li>
 <li>Cursors, interval bars, trend lines, Export Visible and the panels that use cursors are unavailable in this view: turn the option off to use them.</li>
-<li>A sweep with no recorded start time, such as a fit, isn't shown. The Data Log lists these sweeps when you turn the option on.</li>
+<li>A sweep with no recorded start time, such as a fit, isn't shown. The status bar under the graph counts these sweeps while the option is on, and the Data Log lists them when you turn it on.</li>
 </ul>
 <h3>@Graph Documents</h3>
 <div class="table"><table class="formats">
@@ -646,7 +647,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Graph Selected Text…, Chart Selection…, the Omics Plot items and Kaplan-Meier Curve from Selected Text… are also on the File menu.</li>
 </ul>
 <h4>Smart Visualization</h4>
-<p>Smart Visualization… (⇧⌘V) weighs the selection's shape, values and headers and opens it as a Graph, a Chart, a Scatter (X,Y) chart, a Kaplan-Meier curve or one of the omics plots. When the evidence doesn't clearly favor one, it asks &quot;What Kind of Data Is This?&quot;, names its best guesses and offers a menu of every destination with the best guess chosen, so Return opens it.</p>
+<p>Smart Visualization… (⇧⌘V) weighs the selection's shape, values and headers and opens it as a Graph, a Chart, a Scatter (X,Y) chart, a Kaplan-Meier curve or one of the omics plots. When the evidence doesn't clearly favor one, it asks &quot;What Kind of Data Is This?&quot;, names its best guesses and offers a menu of every destination (the two-factor and one-column Charts when they are guessed) with the best guess chosen, so Return opens it.</p>
 <div class="table"><table>
 <thead><tr><th>Selection</th><th>Opens as</th></tr></thead>
 <tbody>
@@ -681,7 +682,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </table></div>
 <ul>
 <li>Columns in different units (&quot;Vm (mV)&quot; and &quot;Im (pA)&quot;) become separate channels, each with its own unit, in the order they come.</li>
-<li>A label column, headed Group, Set, Batch, Block, Cohort or Replicate and holding a few whole numbers that repeat down the rows, isn't plotted as data. It becomes a group of its own that starts hidden; show it from the Grouping panel.</li>
+<li>A label column, headed Group, Set, Batch, Block, Cohort or Replicate and holding a few whole numbers that repeat down the rows, isn't plotted as data. It becomes a group of its own that starts hidden; show it from the Groups tab.</li>
 <li>A row of missing values (NaN, NA or empty cells) keeps its place in time.</li>
 <li>The preview says when a column or row is set aside: the untitled column of row numbers that R's write.table and write.csv add, or a row whose X cell is text, such as &quot;Vehicle&quot;, which has no place on the X axis until you enter a number there.</li>
 <li>Values copied as a spreadsheet shows them are read as numbers: &quot;45%&quot; is 0.45, and &quot;$1,234.50&quot; or &quot;1 234,5&quot; is 1234.5. Error values such as #N/A and #DIV/0! are missing values.</li>
@@ -756,19 +757,21 @@ sub { font-size: 0.75em; line-height: 0; }
 <h4>Edit cells</h4>
 <ul>
 <li>Double-click a cell to edit it, or select it and start typing to replace its contents. Return commits and moves down; Tab commits and moves right. Option-Return starts a new line in the cell.</li>
+<li>The arrow keys move the selected cell, as do Tab and Return when no cell is being typed in.</li>
 <li>Shift-click or drag to select a block of cells; Command-click adds or removes one cell. Click a column header or row number to select the whole column or row; Shift-click adds more, and Command-click a row number adds or removes that row.</li>
 <li>Delete clears the selected cells. Copy (⌘C) copies them as tab-separated text, or the whole table when nothing is selected.</li>
 <li>Paste (⌘V) pastes at the selected cell, or at A1 when nothing is selected, and the grid grows to fit. Tab-separated text keeps its columns. Text without tabs is split at semicolons or commas when its lines have them, so put tabs or semicolons between columns of decimal-comma numbers.</li>
 <li>Fill: point at a cell that holds something and drag one of the dots on its edges to copy it into the cells you drag over. Edit › Fill Down (⌘D) copies the top row of a selected block into the rest of it, and Fill Right (⌘R) its left column. Formulas move their references ($ parts stay fixed); values are copied as they are, without continuing a series.</li>
 <li>Transpose Table swaps rows and columns. Clear All empties the sheet, back to a blank 20 × 20 grid.</li>
 <li>Undo (⌘Z) and Redo (⇧⌘Z) step through up to 50 changes (fewer for a very large sheet). While you are typing in a cell, ⌘Z undoes the typing first.</li>
+<li>Edit › Find doesn't search cells: it is off while a spreadsheet's cells have the focus. To find a value, sort its column.</li>
 </ul>
 <h4>Rows, columns and sorting</h4>
 <ul>
 <li>Point at a column header or row number and click the arrow that appears. The menu has Insert Column Before, Insert Column After and Delete Column, or Insert Row Above, Insert Row Below and Delete Row.</li>
 <li>With several rows or columns selected, the menu reads Delete Selected Rows or Delete Selected Columns, and the Insert items add that many at once, such as Insert 3 Columns Before. One Undo brings them all back. Delete is dimmed when it would leave no row or column.</li>
 <li>Header rows and columns are shaded and bold, and are always the first rows and columns of the sheet. To change them, choose Set as Header Row, Set as Header Column or Remove Header Status from the same menus.</li>
-<li>Sort (toolbar, or Sort Ascending and Sort Descending in a column's menu) sorts the rows by the selected column. Whole rows move, header rows stay put, numbers come before text, and blanks go last. If a formula reads another row, @Graph asks before sorting, since the formula would then read different cells.</li>
+<li>Sort (toolbar, or Sort Ascending and Sort Descending in a column's menu) sorts the rows by the selected column. Whole rows move, header rows stay put, numbers come before text (after it when descending), and blanks go last. If a formula reads another row, @Graph asks before sorting, since the formula would then read different cells.</li>
 <li>Drag the line between two column headers to make the column on its left wider or narrower, or double-click the line to fit the column to its contents. This works in all three spreadsheets.</li>
 </ul>
 <h4>Open a file in a spreadsheet</h4>
@@ -783,9 +786,9 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Data to Chart opens a chart window named after the spreadsheet, such as Spreadsheet 1 Chart. A column title typed over several lines keeps its lines: the chart stacks them under the bar.</li>
 <li>Omics Plot is a menu: Volcano Plot, Heatmap, Dot Plot, Cluster Scatter, GSEA Bar, Grouped Diverging Bar, Venn Diagram, UpSet Plot and Manhattan Plot, each built from the table (see Omics Visualization for the columns each needs). Compute GSEA (Permutation)… opens its own setup window and doesn't read the table.</li>
 <li>Kaplan-Meier builds a survival curve from columns in this order, under a row of column titles: Time, Status (1 = event, 0 = censored), and optionally Group and Stratum (see Charts).</li>
-<li>Data Statistics opens the Statistics window with the table. @Graph detects whether groups are in rows or columns and asks if unsure.</li>
+<li>Data Statistics opens the Statistics window with the table. @Graph detects whether groups are in rows or columns and asks if unsure. Click it again on the same cells to bring that window forward.</li>
 <li>All of these use the selection when it is a block of more than one cell, and the whole sheet otherwise. Header rows and columns are always included, so the data keeps its labels. Right-click the selection for Chart Selected Cells, Statistics on Selected Cells and Graph Selected Cells.</li>
-<li>A chart or Statistics window made from the sheet follows the sheet as you edit it. One made from a selection keeps reading the same range of cells, by position: after inserting or deleting rows or columns, make it again.</li>
+<li>A chart or Statistics window made from the sheet follows the sheet as you edit it. Each Data to Chart or Data Statistics makes its own window, reading its own cells, and asks &quot;How Should This Table Be Read?&quot; when they can be read more than one way. One made from a selection keeps reading the same range of cells, by position: after inserting or deleting rows or columns, make it again. An edit made in a chart's own Chart Data window lasts until its cells are next edited in the sheet.</li>
 </ul>
 <p class="tip">Column titles in row 1 such as &quot;Voltage (mV)&quot; and &quot;Current (pA)&quot; give the channel names and units when you use Data to Graph…. Leave row 1 blank if your data has no titles.</p>
 <h4>Save and export</h4>
@@ -801,7 +804,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Edits change the graph's data directly. ⌘S saves the graph, and ⌘Z here and in the graph window undo the same changes.</li>
 <li>With several channels, pick one with Channel, or turn on Show all channels. Channels recorded at different sample rates then each get a Time column of their own, titled with the rate (&quot;Time (s), 1000 Hz&quot;), followed by the sweeps recorded at that rate.</li>
 <li>A graph of X-Y data whose sweeps have X values of their own (X,Y column pairs, a fitted curve) shows each sweep after its own X column, as Export › CSV writes it. Sweeps that share their X values share one X column.</li>
-<li>Double-click a cell to edit it. Return commits and moves to the next row. A decimal comma is read. Text that isn't a number is refused, and the cell keeps its value. An empty cell is a gap in the trace.</li>
+<li>Double-click a cell to edit it. Return commits and moves to the next row. A decimal comma is read. Text that isn't a number is refused, the cell keeps its value, and a line above the table says why. An empty cell is a gap in the trace.</li>
+<li>The arrow keys move the selected cell from one value column to the next, stepping over the Time columns; Tab and Return move it too when no cell is being typed in.</li>
 <li>Click a column header to select the column, or a row number to select the row. Shift-click extends the selection, and Command-click adds or removes one cell. Delete clears the selected cells.</li>
 <li>Right-click a column header for Copy Column, Paste Into Column (one value per line; a heading on the first line is skipped) and Clear Column. A Time column's header has Copy Time Column.</li>
 <li>Copy (⌘C) copies the selected cells as tab-separated text, or everything when nothing is selected, with the column headers and each value exactly as stored.</li>
@@ -841,6 +845,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>A formula starts with =, as in Excel or Numbers: =SUM(B2:B20), =AVERAGE(B:B), =B2/$B$1, =IF(C2&gt;0,&quot;up&quot;,&quot;down&quot;). The cell updates when the cells it uses change. Double-click it to edit the formula.</li>
 <li>Use $ to keep a row or column fixed when the formula is copied or filled. Copy and Paste move references as Excel does, and inserting or deleting rows and columns keeps them pointing at the same cells. A reference to a deleted cell shows #REF!.</li>
+<li>A formula that can't be read shows #ERROR!, and one that uses a function the spreadsheet doesn't have #NAME?; the line above the table then says why, naming the cell.</li>
 <li>Charts, Statistics and exports use the results, and a cell showing an error counts as missing. Formulas are saved with the spreadsheet.</li>
 <li>Text starting with = in an opened text file stays text. To type text that starts with =, begin with an apostrophe ('=).</li>
 <li>Formulas in Excel (.xlsx, .xls) and Numbers (.numbers) files come in as live formulas when @Graph gets the same result the file saved. Otherwise the cell keeps its saved value. So does a formula that uses a function @Graph doesn't have (such as VLOOKUP, NOW or RAND), refers to another sheet or table, uses a named range, or is an array formula. Window › Data Log lists how many formulas came in live and how many as values, and why.</li>
@@ -885,7 +890,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Style the chart in the Chart tab's Plot Style, Axes &amp; Labels and Range panels (see Chart Settings), and add statistics on the Statistics tab.</li>
 </ol>
 <ul>
-<li>A first column of row numbers or labels (such as Cell, Subject or ID) labels the rows and is not charted. A chart holds up to 2,000 data points.</li>
+<li>A first column of row numbers or labels (such as Cell, Subject or ID) labels the rows and is not charted. A chart holds up to 2,000 data points: a larger table isn't opened as a chart, and an edit in the Chart Data window that would pass the limit isn't made. Chart a summary (one mean per group) or a smaller part of the data.</li>
 <li>A chart made from a spreadsheet follows the sheet as you edit it (see Spreadsheets); one made from text keeps its own copy of the data.</li>
 <li>File › Duplicate (⇧⌘K) opens an unsaved copy of the front chart. The Statistics window's Make Chart, the AI Assistant and Text Tools › Smart Visualization… (⇧⌘V) also open charts.</li>
 </ul>
@@ -1107,7 +1112,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <h5>Subjects and Means</h5>
 <p>For a Repeated Measures by Group chart: Each subject's line, Group means ± error bars (with Join the means across conditions), Offset the groups slightly and Data points show or hide each part. With Each subject's line on, you can set the lines' opacity, width and colors.</p>
 <h4>Data Point Symbol</h4>
-<p>Symbol, in the Data Points box, sets the shape of the data points and of the Mean symbol marker: Circle, Square, Diamond or Triangle, each filled or open, or Cross or Plus. A new chart starts with Settings › Appearance › Charts › Default data point symbol (Circle unless changed). With several series, each is listed with its own color and symbol. The AI Assistant can also change the point shape and a chart's fonts; name a font family as Font Book lists it, or say System for the default.</p>
+<p>Symbol, in the Data Points box, sets the shape of the data points and of the Mean symbol marker: Circle, Square, Diamond or Triangle, each filled or open, or Cross or Plus. A new chart starts with Settings › Appearance › Charts › Default data point symbol (Circle unless changed). With several series, each is listed with its own point color and symbol. While Style is None the points are hidden and only the symbols are listed: a Mean symbol is drawn in its series' color, set under Mean / Bar › Series Colors (Symbol color with one series). The AI Assistant can also change the point shape and a chart's fonts; name a font family as Font Book lists it, or say System for the default.</p>
 <h4>Axes &amp; Labels</h4>
 <ul>
 <li>Title, Axis Labels and Tick Values hold each text and its font, size and color. An axis title starts as the table's column header (&quot;Dose (mM)&quot;); a title you typed is never overwritten when the data are read again.</li>
@@ -1336,11 +1341,11 @@ sub { font-size: 0.75em; line-height: 0; }
 <thead><tr><th>To</th><th>Do this</th></tr></thead>
 <tbody>
 <tr><td>Zoom</td><td>Pinch on the trackpad, or press ⌘= and ⌘−. The zoom is around the pointer. ⌘0 fits the image again.</td></tr>
-<tr><td>Go between Fit and 100%</td><td>Double-tap with two fingers. At 100%, one image pixel is one screen point.</td></tr>
+<tr><td>Go between Fit and 100%</td><td>Choose View › Actual Size (100%) (⌘1) and View › Fit to Window (⌘0), or double-tap with two fingers. At 100%, one image pixel is one screen point.</td></tr>
 <tr><td>Pan</td><td>Scroll with two fingers, or use the arrow keys.</td></tr>
 <tr><td>Rotate</td><td>Click Rotate 90° in the toolbar (Option-click turns the other way). ROIs, text and arrows turn with the image.</td></tr>
 <tr><td>Read a pixel</td><td>Hover over the image. The top-left corner shows the position in pixels (and in µm when the pixel size is known) and each visible channel's value, in the image's true values. The readout never appears in exports.</td></tr>
-<tr><td>See what the file records</td><td>Click Metadata in the toolbar.</td></tr>
+<tr><td>See the image's size, bit depth, pixel size, Z step and interval</td><td>Click Metadata in the toolbar. It shows the values in use, including a Z step or Interval you typed.</td></tr>
 <tr><td>Copy the image or its style</td><td>Right-click the image: Copy Image, Copy as PDF, Copy Style and Paste Style.</td></tr>
 </tbody>
 </table></div>
@@ -1358,7 +1363,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Open the ROIs tab. Microscopy Setup, at its top, shows the Pixel size read from the file.</li>
 <li>If it reads &quot;Not in metadata: enter below&quot;, type the size in Manual (µm/px).</li>
 <li>To work the size out from the optics instead, uncheck Use metadata pixel size and choose the Objective, Coupler, Camera and Binning. For a laser-scanning microscope, leave Objective or Camera at None and type the size in Scan pixel (µm/px).</li>
-<li>Check Scale bar, or click Scale Bar in the toolbar. Choose the bar's corner from the menu below the checkbox.</li>
+<li>Check Scale bar, or click Scale Bar in the toolbar. Choose the bar's corner from the menu below the checkbox. Until the image has a pixel size, the toolbar's Scale Bar button and the Orthogonal Views' Scale bars box are dimmed.</li>
 </ol>
 <ul>
 <li>From the optics, pixel size = camera pixel × binning ÷ (objective × coupler). When the image is the camera's sensor size divided by 2, 3, 4 or 8, Microscopy Setup asks whether the camera was binned.</li>
@@ -1426,7 +1431,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Auto Stretch reads the background from the median, so it suits images that are mostly background, such as sky frames and sparse fluorescence. Where the subject fills most of the frame, the stretch comes out mild; use Auto, or set Midtones yourself.</li>
 </ul>
 <h5>All Channels</h5>
-<p>With two or more channels, the All Channels row has its own Auto, Auto Stretch and, for a Z-stack, Z proj. They apply to every channel still following them; using a channel's own Auto, ZScale, Auto Stretch or Z proj makes that channel stop following. With Link channels on, Auto Stretch gives every channel one stretch, from their averages, so that a color image keeps its balance. Link channels is on by default when the channels are Red, Green and Blue.</p>
+<p>With two or more channels, the All Channels row has its own Auto, Auto Stretch and, for a Z-stack, Z proj. They apply to every channel still following them; using a channel's own Auto, ZScale, Auto Stretch or Z proj makes that channel stop following. The row lists the channels that don't follow it, and Follow All Channels makes every channel follow it again (each keeps its own settings until you next use the row). When no channel follows a control, it is dimmed. With Link channels on, Auto Stretch gives every channel one stretch, from their averages, so that a color image keeps its balance. Link channels is on by default when the channels are Red, Green and Blue.</p>
 <h4>Show Native Image</h4>
 <p>Show Native Image shows the data as the camera recorded them: linear from 0 to the detector's full scale, with no stretch, color table or smoothing. Click Native in the toolbar, or choose View › Show Native Image; click again to go back. Hold N on the image for a quick look at the other view.</p>
 <ul>
@@ -1450,7 +1455,8 @@ sub { font-size: 0.75em; line-height: 0; }
 </table></div>
 <ul>
 <li>Changing Z proj re-runs Auto while the projection is shown, since each kind of projection has a very different range.</li>
-<li>While the image shows the projection with Orthogonal Views off, the Z slider and its buttons are dimmed: there is no slice to step through.</li>
+<li>Turning Show Z Projection on re-runs Auto on every channel, from the first time point's projection, replacing typed ranges. Turning it off leaves the ranges as they are, so the single slice can look dark: click Auto.</li>
+<li>While the image shows the projection with Orthogonal Views off, the Z slider, its buttons and Go to are dimmed, and the Z transport reads &quot;Z projection&quot;: there is no slice to step through.</li>
 </ul>
 <h4>Orthogonal Views</h4>
 <p>Show Orthogonal Views (XZ/YZ) in the Channels tab, on by default for a Z-stack, shows side views of the stack below the image. XZ and YZ each have two panes: on top, the whole stack projected with the XZ/YZ proj setting; below, the slice at the current Y (for XZ) or X (for YZ). The panes are drawn at true proportions, from the X and Y pixel sizes and the Z step.</p>
@@ -1464,7 +1470,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <h5>Read a spectrum or a depth profile</h5>
 <ol>
 <li>Open the Analyze tab. Its first section is Spectral Cube (Profile Along Z for a Z-stack).</li>
-<li>With the pointer tool, click a pixel in the image. The plot shows its values along Z, with the plane shown marked. Hold ⌥ to follow the pointer instead. Click the plot to go to a plane.</li>
+<li>With the pointer tool, click a pixel in the image, outside the ROIs: a click on an ROI selects it, and a click on the orthogonal-view crosshair moves it. The plot shows its values along Z, with the plane shown marked. Hold ⌥ to follow the pointer instead. Uncheck Click to pick a pixel to stop both. Click the plot to go to a plane.</li>
 <li>To add each visible ROI's spectrum, check Include ROIs and choose Mean or Sum.</li>
 <li>Click Open Spectrum Graph. The spectra open as an X–Y graph with the spectral axis as X, at Spectroscopy › Peak Fitting.</li>
 </ol>
@@ -1489,12 +1495,12 @@ sub { font-size: 0.75em; line-height: 0; }
 <h4>Draw and Edit ROIs</h4>
 <ol>
 <li>Pick a tool in the toolbar: Rectangle, Ellipse, Polygon, Freehand or Line. Pointer selects and moves.</li>
-<li>Draw on the image. Rectangle, Ellipse and Line: drag. Polygon: click each corner and double-click to close. Freehand: drag around the region and release to close it. Escape cancels a polygon or freehand ROI in progress.</li>
+<li>Draw on the image. Rectangle, Ellipse and Line: drag. Polygon: click each corner and double-click to close (a polygon needs at least three corners). Freehand: drag around the region and release to close it. Escape cancels a polygon or freehand ROI in progress.</li>
 <li>To move an ROI, drag it, with any tool (the pointer turns into a hand over an ROI). Hold Option while dragging to duplicate it. Hold ⌘ to draw a new ROI starting inside an existing one.</li>
 <li>To delete the selected ROI, press Delete, or right-click it and choose Delete ROI. The menu also has Duplicate ROI.</li>
 </ol>
 <ul>
-<li>ROIs are named ROI 1, ROI 2 and so on, each with its own color, which its trace takes in the sweep graph.</li>
+<li>ROIs are named ROI 1, ROI 2 and so on, each with a color from a set of eight, which its trace takes in the sweep graph. Colors repeat past eight ROIs, or after an ROI is deleted.</li>
 <li>At the image's edge, a rectangle is cut to the image. An ellipse, polygon or line keeps its shape and direction as drawn, and only its part on the image is measured. An ROI drawn wholly outside the image is not kept, and a moved ROI stops before it leaves the image.</li>
 <li>Clear ROIs in the toolbar and Clear All in the ROIs tab remove every ROI, after asking. The measured traces are kept, and the trace graph's header marks them as out of date.</li>
 </ul>
@@ -1503,7 +1509,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>Rename: edit the name and press Return.</li>
 <li>Hide: a hidden ROI isn't drawn or measured. Its eye button shows it again.</li>
-<li>BG makes an ROI the background reference, which Subtract background in the Analyze tab uses. The row turns orange and the button reads Background; on the image and in exports the ROI has a dashed border and a ◆BG label. Only one ROI can be the background, and it gets no trace of its own.</li>
+<li>BG makes an ROI the background reference, which Subtract background in the Analyze tab uses. The row turns orange and the button reads Background; on the image and in exports the ROI has a dashed border and a ◆BG label. Only one ROI can be the background, and it gets no trace of its own. If ROIs you load or copy include a background ROI and the image already has one, the image's stays the background and the others are added as ordinary ROIs; a message says so.</li>
 <li>Save ROIs saves every ROI's position and name as a .atgroi file. Load ROIs adds a file's ROIs to those on the image, so one set can be used on other recordings. On an image of another size, the ROIs are rescaled to the same relative positions. At the edge, loaded ROIs follow the same rule as drawn ones; an ROI with no part on the image is left out.</li>
 <li>DS9 (for sky images) loads and saves SAOImage DS9 region files; see Sky Coordinates and Regions.</li>
 </ul>
@@ -1519,7 +1525,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>Open the ROIs tab and click Auto-Detect ROIs. The defaults are usable, so you can click it straight away. The ROIs appear on the image, and a line says how many were added.</li>
 <li>To change how regions are found, click Detection Settings below the button and adjust the settings.</li>
-<li>Click Detect Again. It replaces the ROIs the last run added; ROIs you drew or loaded are kept. ⌘Z undoes each run.</li>
+<li>Click Detect ROIs Again. It replaces the ROIs the last run added; ROIs you drew or loaded are kept. ⌘Z undoes each run.</li>
 </ol>
 <div class="table"><table>
 <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
@@ -1543,12 +1549,12 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Find Spots finds beads, puncta and other bright spots with TrackMate's LoG detector (Tinevez et al. 2017) and measures each one's size and intensity. Use it to count spots, or to check a microscope's point spread function on a bead slide.</p>
 <ol>
 <li>Open the ROIs tab and go to Find Spots. With several channels, choose the channel.</li>
-<li>Set Radius, the spots' estimated radius (2.5 by default), in the image's pixel-size unit (µm for a microscope image), or in pixels when it has none.</li>
+<li>Set Radius, the spots' estimated radius, in the image's pixel-size unit (µm for a microscope image), or in pixels when it has none. Until you type one, it starts at 2.5 pixels on the image (0.25 µm on 0.1 µm pixels); the radius you type is kept for the next image, and Registration By Spots and Channel Alignment use it too. A line below says what the radius is in pixels: set it to about half a spot's width on the image.</li>
 <li>Set Quality ≥ (50 by default): the detector's response at a spot's center must reach this. Raise it to leave out faint or noisy spots.</li>
 <li>Check Median filter to run a 3 × 3 median filter first, against shot noise and hot pixels. Leave Sub-pixel on to refine each position.</li>
 <li>Choose where to look: This Plane, Every Frame (each time point, at the Z shown) or Z-Stack (3-D), which finds the spots in 3-D in the time point shown.</li>
 <li>To measure the spots' traces afterward, check Add the spots as ROIs.</li>
-<li>Click Find Spots. A table of every spot opens, and the Data Log gets the count and the medians.</li>
+<li>Click Find Spots. A table of every spot opens, a line below the button says how many were found, and the Data Log gets the count and the medians. When none are found, no table opens: the line says so, with the radius in pixels and the quality of the strongest candidate on the plane shown, so you can set the radius or lower the threshold.</li>
 </ol>
 <div class="table"><table>
 <thead><tr><th>Measurement</th><th>How it is measured</th></tr></thead>
@@ -1575,10 +1581,11 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>For ΔF/F₀, ΔF or a baseline <em>z</em>-score, choose the Baseline (F₀) and its frames.</li>
 <li>Under Background, choose what to subtract: a background ROI, a ring around each ROI, the neuropil, or nothing.</li>
 <li>Under Photobleaching, choose a correction if the signal fades over the recording.</li>
-<li>Click Measure. Every visible ROI except the background ROI is measured in every frame, for each visible channel, and the traces appear in the sweep graph below the image.</li>
+<li>Click Measure. Every visible ROI except the background ROI is measured in every frame, for each visible channel, and the traces appear in the sweep graph below the image. Measure is unavailable when every ROI is hidden, the only ROI is the background ROI, or every channel is hidden; a line under the button says which.</li>
 <li>After you change a setting or an ROI, click Measure again. The graph's header says when the traces are out of date.</li>
 </ol>
 <p>With more than one channel, each trace is named by ROI and channel. An image whose intensities a correction changed shows a warning in the tab (see Intensities and ΔF/F₀, below).</p>
+<p>An image with one time point, such as a single Z-stack, gives one value per ROI and channel: a single point on the graph, and a line below the button says so. Use Raw Intensity: one point is its own baseline, so its ΔF/F₀, ΔF or <em>z</em>-score is 0 or a gap. A Z-stack's value comes from the channel's Z projection, not the slice shown. To see each ROI's values along Z, turn on Include ROIs under Profile Along Z, at the top of the Analyze tab.</p>
 <h5>Sweep Mode</h5>
 <div class="table"><table>
 <thead><tr><th>Sweep Mode</th><th>What the trace shows</th></tr></thead>
@@ -1605,20 +1612,20 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Frame counts and numbers are acquired frames, even when Frame avg is above 1×: F₀ is taken from exactly those frames, before averaging.</li>
 <li>Sliding Percentile: a low percentile of noisy frames sits below the baseline itself (1.41 noise SDs at the 8th), so F₀ is raised by that amount, from the trace's frame-to-frame noise. Keep the window several times longer than a transient and well under the bleaching time constant. With a baseline <em>z</em>-score, the scale is the robust SD of the trace about F₀.</li>
 <li>When ΔF/F₀ is blank: if F₀ is not more than three standard errors above zero, as happens when background subtraction removes almost all the signal, ΔF/F₀ is not computed. The trace (with Sliding Percentile, the point) is drawn as a gap, and the Data Log names the ROI and channel. Use ΔF or Raw Intensity for such traces.</li>
-<li>A baseline that holds no frame gives no F₀; an orange note under the fields says why.</li>
+<li>A baseline that holds no frame gives no F₀; an orange note under the fields says why. A baseline that takes in every frame, such as First N Frames with N at least the number of frames, makes F₀ the mean of the whole recording, responses included; an orange note says so. The fields never show frames the series doesn't have.</li>
 </ul>
 <h5>Background and neuropil subtraction</h5>
 <p>These are applied to each ROI's mean, frame by frame and in this order, before Sweep Mode. Nothing is clipped at zero: near the background level, noise swings both ways, and clipping would bias F₀ and every ΔF/F₀ upward.</p>
 <ul>
-<li>Subtract background: the background ROI's mean. Mark one ROI as BG in the ROIs tab first; the panel names the one in use.</li>
-<li>Local background (a ring per ROI): in place of a background ROI, each ROI's own background, the 3σ-clipped median (or mean, or SExtractor's mode) of a ring around its outline that starts Gap pixels out (2 by default) and is Width pixels wide (4 by default), leaving out every other ROI but the background ROI. It is better than one background ROI when the background is uneven.</li>
-<li>Subtract neuropil: F − <em>r</em> × <em>F</em><sub>neuropil</sub>, with <em>r</em> = 0.7 by default (the usual two-photon value; 0 to 2). The neuropil is a ring around each ROI from 2 px out, widened 5 px at a time until it holds 350 pixels (up to 50 px), leaving out every ROI's pixels. With a background too: (F − B) − <em>r</em>·(<em>F</em><sub>np</sub> − B). A line ROI has no ring and isn't corrected.</li>
+<li>Subtract background: the background ROI's mean. Mark one ROI as BG in the ROIs tab first; the panel names the one in use. A hidden background ROI isn't subtracted: an orange line under the toggle, and beside Measure, says so.</li>
+<li>Local background (a ring per ROI): in place of a background ROI, each ROI's own background, the 3σ-clipped median (or mean, or SExtractor's mode) of a ring around its outline that starts Gap pixels out (2 by default) and is Width pixels wide (4 by default), leaving out every other ROI but the background ROI. It is better than one background ROI when the background is uneven. An ROI whose ring has no free pixel (other ROIs or the image edge fill it) and a line ROI get no local background; a line under Measure names them.</li>
+<li>Subtract neuropil: F − <em>r</em> × <em>F</em><sub>neuropil</sub>, with <em>r</em> = 0.7 by default (the usual two-photon value; 0 to 2). The neuropil is a ring around each ROI from 2 px out, widened 5 px at a time until it holds 350 pixels (up to 50 px), leaving out every other ROI but the background ROI. With a background too: (F − B) − <em>r</em>·(<em>F</em><sub>np</sub> − B). A line ROI has no ring and isn't corrected.</li>
 <li>Subtract (Channels tab, two or more channels): another channel's trace of the same ROI, for example to remove bleed-through or a reference signal. Each channel has its own background and neuropil taken off first.</li>
 </ul>
 <h5>Photobleaching</h5>
 <p>Off (the default), Single Exponential or Double Exponential. An offset plus one or two exponential decays is fitted to each trace, after the subtractions above and before Sweep Mode. The fit is robust (iteratively reweighted with Tukey's bisquare), so transients barely pull it. The decay is then undone, F' = C + (F − C)·<em>g</em>(0)/<em>g</em>(<em>t</em>), so the trace keeps its starting brightness and a constant offset isn't scaled. A trace with no clear decay is left as it is, with a note, and the correction is capped at 20×. For ΔF/F₀, a Sliding Percentile baseline already follows bleaching.</p>
 <h5>Frame averaging</h5>
-<p>Frame avg (Channels tab; 1× to 10×, 1× by default) averages this many consecutive frames into each point of the measured traces, which lowers noise at the cost of time resolution. Each point is plotted at the mean time of its frames, and frames at the end that don't fill a whole group are left out. The image and exported movies are not averaged.</p>
+<p>Frame avg (Channels tab, for a series of time points; 1× to 10×, and at most the number of time points; 1× by default) averages this many consecutive frames into each point of the measured traces, which lowers noise at the cost of time resolution. Each point is plotted at the mean time of its frames, and frames at the end that don't fill a whole group are left out. The image and exported movies are not averaged.</p>
 <h5>How an ROI is measured</h5>
 <ul>
 <li>Each frame's value is the mean of the pixels whose centers lie inside the ROI. An ROI too small to hold a pixel center takes the pixels it touches, and a line takes the pixels along it. Parts of an ROI outside the image are left out.</li>
@@ -1649,10 +1656,10 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>All three hold exactly the values in the sweep graph, with the Sweep Mode applied, against the same X: time, or frame number. With frame averaging, each point sits at the center of its frames.</li>
 <li>Unevenly spaced frames are sent to a graph as X-Y data, each point at its own time. Filters, spectra and other analyses that assume evenly spaced samples will be wrong on them, as the Data Log notes.</li>
 </ul>
-<p class="tip">After sending to a graph, use the Grouping panel to arrange the sweeps, or Groups mode to compare ROIs side by side.</p>
+<p class="tip">After sending to a graph, use the Groups tab to arrange the sweeps, or Groups mode to compare ROIs side by side.</p>
 <h3 class="part">Correct Images</h3>
 <h4>The Correct Tab</h4>
-<p>The Correct tab's sections are in the order corrections are made: Shading, Debayer, Background, Frame Quality, Registration, Channel Alignment and Average Frames. Click a section's title to open it. Every tool but Frame Quality and Live Drift makes a new image, named for what was done (such as Corrected ·, Debayered · or Registered ·), and leaves the original unchanged. The Data Log says what each did.</p>
+<p>The Correct tab's sections are in the order corrections are made: Shading, Debayer, Background, Frame Quality, Registration, Channel Alignment and Average Frames. Click a section's title to open it. Every tool but Frame Quality, Live Drift and Channel Alignment's Measure From This Image makes a new image, named for what was done (such as Corrected ·, Debayered · or Registered ·), and leaves the original unchanged. The Data Log says what each did. If a run stops with an error, its section says why (also after you close the section or change tabs), and the Data Log records it.</p>
 <ul>
 <li>Frame Quality, Registration and Average Frames appear for a time-lapse, Channel Alignment for an image with several channels, and Debayer for a one-channel image.</li>
 </ul>
@@ -1716,7 +1723,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </tbody>
 </table></div>
 <ul>
-<li>Whole Numbers (the default): values are rounded and kept in the camera's range (0 to 4,095 for a 12-bit camera). Malvar–He–Cutler can overshoot at a sharp edge, and the Data Log counts the values clamped. It needs camera counts. Exact (32-bit) keeps full precision, for a mosaic already corrected for shading.</li>
+<li>Whole Numbers (the default): values are rounded and kept in the camera's range (0 to 4,095 for a 12-bit camera). Malvar–He–Cutler can overshoot at a sharp edge, and the Data Log counts the values clamped. It needs camera counts. On an image that holds other values (a mosaic already corrected for shading, say), the menu reads Whole Numbers (Needs Camera Counts): choose Exact (32-bit). Exact (32-bit) keeps full precision, for a mosaic already corrected for shading.</li>
 <li>No white balance is applied: the colors stay the camera's own, linear, for measuring.</li>
 <li>Registration, alignment and averaging come after debayering.</li>
 </ul>
@@ -1881,7 +1888,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Choose Export Movie… from the Export menu.</li>
 <li>For a file with both time and Z, choose Time Points or Z Slices under Animate. A time movie shows the Z slice or projection on screen; a Z movie flies through the slices of the current time point.</li>
 <li>Choose the format: MP4 (H.264), small and playable everywhere; ProRes 4444 (.mov), visually lossless, for editing; or TIFF Stack, every frame exactly as shown, which Fiji opens with the frame interval or Z step set.</li>
-<li>Choose the Frame rate (1 to 60 fps, or Real time when the file has a frame interval; Median rate when its frames are unevenly spaced) and the Scale (as for Export Image, a large image is offered fewer scales). To burn in each frame's time since the first frame, check Show the elapsed time on each frame (for a Z movie, Show the Z position on each frame; for a spectral cube, Show each plane's value on each frame, its wavelength, frequency or velocity).</li>
+<li>Choose the Frame rate (1 to 60 fps, or Real time when the recording's own rate is between 1 and 60 fps; Median rate when its frames are unevenly spaced; a slower time-lapse is offered the listed rates and defaults to 10 fps) and the Scale (as for Export Image, a large image is offered fewer scales). To burn in each frame's time since the first frame, check Show the elapsed time on each frame (for a Z movie, Show the Z position on each frame; for a spectral cube, Show each plane's value on each frame, its wavelength, frequency or velocity).</li>
 <li>Click Export… to write the movie. It holds every acquired frame (Frame avg doesn't apply). Cancel Export stops it and leaves no file.</li>
 </ol>
 <h5>Export the pixel values</h5>
@@ -2049,15 +2056,16 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Order: 1–8. A higher order cuts more steeply but rings more after a sudden step; the roll-off far beyond the cutoff is 12 dB per octave per order. A band filter takes even orders only; its order is that of the whole filter, so each side of the band rolls off at 6 dB per octave per order.</li>
 <li>Causal (one pass, forward only): off by default. Off, the filter runs forward and then backward (zero-phase), so nothing shifts in time, but each event's filtered edge starts slightly before the event itself, which can make an onset or latency read early. On, the filter runs once, as an analog filter does: nothing appears before an event, but the whole trace is delayed and the roll-off is half as steep. For a low-pass, the panel and the message give the delay; subtract it from measured times. A causal high-pass or band filter delays each frequency differently, so it changes event shapes.</li>
 <li>Every cutoff and band edge you type is the −3 dB point of the filter as applied, both passes together. (Forward-backward filtering in MATLAB and SciPy puts the typed frequency at −6 dB.)</li>
-<li>A cutoff or band edge must be below the Nyquist frequency (half the sample rate) of every sweep filtered; otherwise the panel says so and nothing is changed. The panel shows the Nyquist frequency. A low-pass cutoff or band-pass high edge left at its 5000 Hz default is lowered below a slower recording's Nyquist frequency, and the panel says so; a value you type is never lowered.</li>
+<li>A cutoff or band edge must be below the Nyquist frequency (half the sample rate) of every sweep filtered; otherwise the panel says so and nothing is changed. The panel shows the Nyquist frequency. A low-pass cutoff or band-pass high edge at 5000 Hz, its default, is lowered below a slower recording's Nyquist frequency, and the panel says so; any other value you type is never lowered.</li>
 <li>A low-pass filter leaves the baseline level unchanged (−70 mV stays −70 mV). Within about one filter time constant of each end of a sweep, the result is an estimate.</li>
 <li>Points (Boxcar and Median): the window in samples, at least 3 and odd; an even value runs one point longer.</li>
+<li>X-Y data (a spectrum or an I-V curve, whose X isn't time) have no sample rate, so the filters set in Hz are refused there, as Baseline correction is, and the panel says so. Boxcar, Median and Three-point run, with the points taken as evenly spaced along X.</li>
 </ul>
 <h4>Smooth</h4>
 <ol>
 <li>In the same panel, go to Smoothing, below the filters.</li>
 <li>Choose the Method: Boxcar (moving average), Gaussian or Savitzky-Golay (the default).</li>
-<li>Type the Window (ms) (2 ms by default). The line under the field shows the window in samples.</li>
+<li>Type the Window (ms) (2 ms by default). The line under the field shows the window in samples. On X-Y data, which have no sample rate, the field is Window (points) instead (11 by default), with the points taken as evenly spaced along X.</li>
 <li>For Savitzky-Golay, set the Polynomial order (2–6, 4 by default).</li>
 <li>Choose Apply to and click Apply Smoothing.</li>
 </ol>
@@ -2065,7 +2073,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <h3>Mains Hum (50/60 Hz)</h3>
 <ol>
 <li>In Modify › Filter/Smoothing, set Type to Mains hum (50/60 Hz).</li>
-<li>Type the nominal line frequency in Frequency (Hz): 60 in North America, 50 in most of Europe and Asia.</li>
+<li>Check the nominal line frequency in Frequency (Hz): 60 in North America, 50 in most of Europe and Asia. It starts at your Mac's region's; type the other if the recording was made elsewhere.</li>
 <li>Choose Harmonics: Those present (the default), Fundamental only, or First N.</li>
 <li>Choose Estimate from: Whole sweep (the default), Between cursors A–B or Outside cursors A–B.</li>
 <li>Choose Apply to and click Apply Filter. The message gives the frequency and harmonics removed, and the Data Log lists each sweep, with why any was left unchanged.</li>
@@ -2073,6 +2081,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <h4>How hum is found and removed</h4>
 <ul>
 <li>Frequency: grid frequency drifts, so the filter measures the frequency actually present within ±0.5 Hz of the nominal value. If the strongest frequency in that range sits at its edge, there is no hum peak in the range (a real 59.4 Hz rhythm, say), and nothing is removed.</li>
+<li>Other grid: when no hum is found at 50 or 60 Hz, the other frequency is tested. If hum is there, nothing is removed and the message names it: enter it and apply again.</li>
 <li>Test: each harmonic's power must exceed 20 times the background power 3 to 5 frequency bins either side. The fundamental is tested too, so a sweep without hum is left unchanged. Those present removes each harmonic that passes, up to the 40th; Fundamental only and First N remove what they name once the fundamental passes.</li>
 <li>The test needs at least 8 cycles of the line frequency (133 ms at 60 Hz, 160 ms at 50 Hz). On a shorter sweep nothing is removed and the message says why; use Single-frequency if you know hum is there.</li>
 <li>Fit: a straight line plus the sine waves is fitted to the data, and only the sine waves are subtracted, from the whole sweep. Almost no bandwidth is removed, so a real 58 Hz oscillation survives, and a resting level or slow drift is not mistaken for hum.</li>
@@ -2314,7 +2323,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Max frequency (Hz)</td><td>Limits the X axis. At 0 (the default) the spectrum runs up to the Nyquist frequency (half the sample rate), and the window opens zoomed to where the power is.</td></tr>
 </tbody>
 </table></div>
-<p class="tip">For a smoother spectrum, average the spectra of several sweeps: press ⇧⌘A in the spectrum's window. Average linear power, not dB values: a mean of dB values reads low. To compare spectra from several files, use Graph Utilities › Combine Open Graphs.</p>
+<p class="tip">For a smoother spectrum, average the spectra of several sweeps: press ⇧⌘A in the spectrum's window. Average linear power, not dB values: a mean of dB values reads low. To compare spectra from several files, use Graph Utilities › Combine Selected Graphs… and check the spectra.</p>
 <h4>How the spectrum is computed</h4>
 <ul>
 <li>Welch's method (Welch 1967): each sweep is cut into segments that overlap by 50%; each segment has its mean (or linear trend) removed and is multiplied by a Hann window; and the segments' one-sided spectra are averaged. The two scalings are the &quot;density&quot; and &quot;spectrum&quot; scalings of Welch's method in SciPy and MATLAB.</li>
@@ -2425,11 +2434,11 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Compares two signals. Signal cross-correlation shows whether two continuous signals vary together, and with what delay. Coherence shows at which frequencies they are related. Spike-train cross-correlogram shows whether two spike trains fire together.</p>
 <ol>
 <li>Bring the graph that holds Signal A to the front and choose Graph Utilities › Cross-Correlation / Coherence…. The LFP / Spike Train Analysis tab has the same controls, with that tab's graph as Signal A.</li>
-<li>Choose the Analysis: Signal cross-correlation (the default), Coherence or Spike-train cross-correlogram.</li>
+<li>Choose the Analysis: Signal cross-correlation, Coherence or Spike-train cross-correlogram. It starts at your last choice, and on a spike-train raster at Spike-train cross-correlogram.</li>
 <li>Choose Sweep A (Train A for spike trains).</li>
 <li>Under Signal B from, choose this graph or another open graph window, then choose Sweep B (or Train B).</li>
 <li>Set the analysis's options (below).</li>
-<li>Click Run. The result opens in a new graph window, with lags in s or frequencies in Hz.</li>
+<li>Click Compute Cross-Correlation, Compute Coherence or Compute Correlogram (the button is named for the analysis). The result opens in a new graph window, with lags in s or frequencies in Hz.</li>
 </ol>
 <h4>Signal cross-correlation</h4>
 <ul>
@@ -2475,6 +2484,48 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Channels of one sweep were recorded together and are compared as they are. Missing samples at either end (a blank tail some files carry) are left out of both.</li>
 <li>Spike trains follow the same rule: B's spikes are moved onto A's clock and cut to the time both cover. Over trials, each pair of trials is lined up on its own sweeps' clocks.</li>
 </ul>
+<h3>Sweep Math (⌃⌘M)</h3>
+<p>Adds, subtracts, multiplies or divides sweeps, from one graph or two. Use it to subtract a control average from each sweep, take away a leak or baseline offset, or divide a current by a voltage. Each side can be each sweep of a group, one sweep, the average of a group, or a constant.</p>
+<ol>
+<li>Choose Graph Utilities › Sweep Math… (⌃⌘M). The first time, A starts on the front graph's selected group; after that, the window opens as you left it. You can also right-click a graph's panel and choose Use Group in Sweep Math as A (or as B).</li>
+<li>For A, choose what to use: Each sweep of a group, One sweep, The average of a group, or A constant.</li>
+<li>For a sweep, group or average, choose the Window and the Group, and for One sweep, the Sweep. For a constant, type its Value and Unit.</li>
+<li>Choose the operation between A and B: +, −, × or ÷.</li>
+<li>Set up B the same way.</li>
+<li>Read the sentences under the equation: how the sweeps pair, how many results there will be, the units, and any note. Click the arrows beside Pair to step through the pairs in the Preview.</li>
+<li>Click Calculate. The result opens in a new graph window, and the Data Log records the calculation.</li>
+</ol>
+<h4>How sweeps are paired</h4>
+<div class="table"><table>
+<thead><tr><th>A</th><th>B</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Each sweep of a group</td><td>Each sweep of a group</td><td>Sweep 1 of A with sweep 1 of B, sweep 2 with sweep 2, and so on. If the groups have different numbers of sweeps, the extra sweeps are left out, and the window names them.</td></tr>
+<tr><td>Each sweep of a group</td><td>One sweep, an average or a constant</td><td>B is applied to every sweep of A: one result per sweep of A.</td></tr>
+<tr><td>One sweep, an average or a constant</td><td>Each sweep of a group</td><td>A is applied to every sweep of B, with A on the left: 0 mV − each sweep turns the sweeps upside down.</td></tr>
+<tr><td>One sweep, an average or a constant</td><td>One sweep, an average or a constant</td><td>One result. A and B can't both be constants.</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>A group's sweeps are the ones its panel shows. Hidden sweeps, fit curves and AP markers are left out.</li>
+<li>The average is the one Average Sweeps makes: at each sample, the mean of the sweeps that have a value there.</li>
+</ul>
+<h4>Checks</h4>
+<ul>
+<li>Units for + and −: A and B must measure the same quantity. B is converted to A's unit first (1 V becomes 1000 mV). Units of different kinds, such as mV and pA, are refused with the reason. A side with no unit is read in the other side's unit, and the window says so.</li>
+<li>Units for × and ÷: the units combine. mV × mV = mV², mV ÷ mV has no unit, pA ÷ mV = nS and mV ÷ pA = GΩ. Units with no name of their own are written out, such as mV·ms.</li>
+<li>Sample rates: if A and B were recorded at different rates, the side with the higher rate is resampled to the lower rate first, with an anti-alias filter, as Graph Tools › Resample does. The result is at the lower rate, and the window says which side was resampled.</li>
+<li>Lengths: only the time both sweeps cover is used, and the window says so.</li>
+<li>Match time: From each sweep's start (the default) pairs sample 1 of A with sample 1 of B. When both sides carry each sweep's start time, By the recording clock pairs A and B at the same moment of the recording instead, and the result covers only the time both sweeps were recorded.</li>
+<li>X–Y sweeps (a spectrum, an I–V curve) are combined point by point only when A and B have the same X values.</li>
+<li>Division by zero: where B is 0, the result has a gap, and the window and the Data Log count the points.</li>
+</ul>
+<h4>The result</h4>
+<ul>
+<li>The window is named from the two sides, such as &quot;Drug: Vm − Control: Vm average&quot;, and each result sweep from its pair, such as &quot;Drug: Sweep 3 − Control: Vm average (<em>n</em>=12)&quot;.</li>
+<li>The result's unit names the Y axis. It keeps A's timing, with A's X offset, cursors and zoom.</li>
+<li>It is an ordinary graph: save it, measure it or combine it with other graphs like any other. To show the result beside its source, use Combine Selected Graphs….</li>
+<li>The Data Log records the operation, both windows and groups, the sweeps used, the pairing and every note.</li>
+</ul>
 <h3>Other Graph Utilities</h3>
 <p>The Graph Utilities menu also holds the commands below. Each works on what the graph shows: a hidden group, the sweeps outside Review sweeps, fit curves and AP markers are left out of Combine, Concatenate and the episodic conversions, and the Data Log says so.</p>
 <div class="table"><table>
@@ -2483,7 +2534,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Copy Style, Paste Style (⌥⌘C, ⌥⌘V)</td><td>Copies the look of one graph (colors, line widths, symbols, fonts) onto another, so your figures match; data and axis ranges stay as they are. Paste Style pastes onto the front window, a graph's style onto a graph and a chart's onto a chart. Both are also in the plot's right-click menu.</td></tr>
 <tr><td>Combine Open Graphs</td><td>Overlays the visible sweeps of all open graph windows in one window, keeping their colors, sample rates and lengths. Groups that measure the same quantity are pooled, one from each graph: two voltage + current recordings give one voltage and one current group. A pooled sweep in another prefix (nA beside pA) is converted to the group's first unit, and the Data Log says so.</td></tr>
 <tr><td>Combine Selected Graphs…</td><td>The same for the windows you check, in the order you set by dragging.</td></tr>
-<tr><td>Concatenate Open Graphs</td><td>Joins the visible sweeps of the open graphs end to end in time, such as a recording split across files: group by group and episode by episode, in window order. The pieces joined into one sweep must have the same sample rate and measure the same quantity (a piece in nA after one in pA is converted to pA). If not, nothing is joined and the message names the mismatch.</td></tr>
+<tr><td>Concatenate Open Graphs</td><td>Joins the visible sweeps of the open graphs end to end in time, such as a recording split across files: group by group and episode by episode, in the order the windows were opened. The pieces joined into one sweep must have the same sample rate and measure the same quantity (a piece in nA after one in pA is converted to pA). If not, nothing is joined and the message names the mismatch.</td></tr>
 <tr><td>Continuous to Episodic…</td><td>Cuts a long continuous sweep into equal episodes (length in s, ms or samples) in a new window. A channel recorded at a different rate is cut into episodes of the same duration. The last episode keeps whatever remains.</td></tr>
 <tr><td>Episodic to Continuous</td><td>Joins each visible group's shown sweeps into one continuous trace, for example for LFP or EEG saved as episodes. The sweeps of a group must share a sample rate.</td></tr>
 <tr><td>Delete Sweeps…</td><td>Lists the visible sweeps by group. Check the ones to remove, such as sweeps with artifacts, and click Delete Selected. The result opens in a new window. Sweeps in a hidden group or outside Review sweeps aren't listed and are kept, and the sheet says how many.</td></tr>
@@ -2491,6 +2542,8 @@ sub { font-size: 0.75em; line-height: 0; }
 </tbody>
 </table></div>
 <ul>
+<li>Combine and Concatenate refuse a mix of X–Y graphs (a spectrum, an I–V curve, a table) and recordings plotted against time: they can't share one X axis. Choose Combine Selected Graphs… and check graphs of one kind.</li>
+<li>What a command converted or left out (a unit converted, error bars not kept, the time between sweeps dropped) is said in a sheet when its window opens, and in the Data Log.</li>
 <li>With Single Group on a recording of several channels, the shown sweeps are still taken channel by channel.</li>
 <li>Decimate, Interpolate and Resample are in the inspector's Graph Tools panel: see Modifying Graphs.</li>
 <li>VI Plot, IV Plot, Firing Properties, Sag Analysis and Membrane Test are in the Toolkits menu, under Electrophysiology: see Electrophysiology Commands.</li>
@@ -2621,7 +2674,8 @@ sub { font-size: 0.75em; line-height: 0; }
 </ul>
 <h4>Reading a fit</h4>
 <ul>
-<li>The panel and the Data Log show the model (&quot;Model: Y = A·e^(−<em>t</em>/tau) + C&quot;) and the same equation with the fitted values (&quot;Fitted: Y = 42.3·e^(−<em>t</em>/0.0185) + 2.1  (Y in pA, <em>t</em> in s)&quot;), one Fitted line per sweep. You can copy either line. Values are given to 4 significant digits (7 for polynomials of degree 3 or more).</li>
+<li>The Data Log shows the model (&quot;Model: Y = A·e^(−<em>t</em>/tau) + C&quot;) and the same equation with the fitted values (&quot;Fitted: Y = 42.3·e^(−<em>t</em>/0.0185) + 2.1  (Y in pA, <em>t</em> in s)&quot;), one Fitted line per sweep. The panel shows one sweep's fit, named above it: the selected sweep's, or else the first sweep fitted, with how many were fitted. You can copy either line. Values are given to 4 significant digits (7 for polynomials of degree 3 or more).</li>
+<li>When you change the fit's settings, the cursors, the sweeps in scope or the data, the panel's fit is dimmed under &quot;The fit's settings, cursors, sweeps or data changed since this result: Fit again.&quot; Remove takes it away with its curves.</li>
 <li>Time constants (τ) are in the recording's own X unit, usually seconds, even when the axis shows ms. They are always positive, and a double or triple exponential lists its components fastest first.</li>
 <li>On a time axis, exponential and polynomial fits take the start of the fit range as <em>t</em> = 0 (the Data Log says where that is). On X-Y data, an exponential's amplitude is the value at x = 0, as the equation is written. When X starts too many time constants from 0 for that, the fit is reported about the first X value, x₀: the equation is written in x − x₀, and the Data Log says so.</li>
 <li>R² is 1 − (residual sum of squares) / (total sum of squares). With relative weighting both sums are weighted, and for a line or parabola through zero the total is taken about Y = 0. The Data Log notes both, since such an R² can't be compared with an ordinary one.</li>
@@ -2744,7 +2798,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Type a tool's name or what it does (for example &quot;spike&quot;, &quot;filter&quot; or &quot;Nernst&quot;).</li>
 <li>Press Return to open the first result, or click Open beside any result.</li>
 </ol>
-<p>Find a Tool searches every inspector tab, every Graph Utilities and Toolkits menu command, every Lab Tools calculator and every image tool, including those of hidden toolkits, and says where each one lives. A tool of a hidden toolkit has a Show button in place of Open (Show E-Phys, for example), which shows the toolkit again and opens the tool. An image tool reads &quot;In image windows&quot;: open an image and choose its inspector's Toolkits tab.</p>
+<p>Find a Tool searches every inspector tab, every Graph Utilities and Toolkits menu command, every Lab Tools calculator and every image tool, including those of hidden toolkits, and says where each one lives. A tool of a hidden toolkit has a Show button in place of Open (Show E-Phys, for example), which shows the toolkit again and opens the tool. An image tool, of a toolkit (Gel / Blot Lanes) or of the image window itself (Find Spots, Microscopy Setup, Shading, Registration and the Correct tab's other tools, Spectral Cube), opens in the image window in front: Open shows its tab and section there. With no image open it reads &quot;In image windows&quot;, and choosing it says which tab of an image's inspector holds it. For an image tool of a hidden toolkit, Show shows the toolkit; then open an image (with one open, Show opens the tool there too).</p>
 <p class="top"><a href="#contents">Back to Contents</a></p>
 </section>
 <div class="chapter-heading">Electrophysiology</div>
@@ -2864,12 +2918,13 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>Open the recording and, in the inspector's Toolkits category, choose Electrophysiology › AP Detection (⇧⌘J). Leave the mode on Intracellular.</li>
 <li>Under Detection range, choose Full sweep, or place cursors A and B and choose Between cursors A – B.</li>
-<li>Under Detection, choose a Method and set its dV/dt threshold (see Threshold methods, below).</li>
+<li>Under Detection, on a recording with more than one channel, leave Channel on Membrane potentials, or choose one channel to measure it alone.</li>
+<li>Choose a Method and set its dV/dt threshold (see Threshold methods, below).</li>
 <li>Choose Find: First AP (the first AP in each sweep, the default) or All APs.</li>
 <li>Under Measurements, check what to report.</li>
 <li>Click Detect APs. The table goes to the Data Log, and each threshold is marked on the graph. Then choose Keep markers or Remove markers.</li>
 </ol>
-<p>Detection runs on the visible sweeps of every voltage channel, with junction-potential correction applied when it is on. Every sweep analyzed gets a row in the table, so the rows line up with a current-step family.</p>
+<p>With Membrane potentials, detection runs on the visible sweeps of every voltage channel except those that aren't a membrane potential: a channel that looks like a TTL, LED or trigger line, a command trace (16 or fewer distinct levels), or a trace whose typical level is within 20 mV of 0 mV. The panel and the Data Log name each channel left out and why. A channel you choose is measured whatever it looks like, as long as its unit is a voltage. Junction-potential correction is applied when it is on. Every sweep analyzed gets a row in the table, so the rows line up with a current-step family.</p>
 <p class="tip">For rheobase, firing rates, adaptation and the F–I curve of a current-step family, use Toolkits › Electrophysiology › Firing Properties…, which finds spikes with the settings of your last AP Detection run.</p>
 <h4>Threshold methods</h4>
 <ul>
@@ -2926,6 +2981,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>Open the recording, show the AP Detection panel (⇧⌘J) and set the mode to Extracellular.</li>
 <li>Leave &quot;Pre-filter to spike band before detecting&quot; on (300–3000 Hz by default). It removes slow field potentials and drift before detection.</li>
+<li>On a recording with more than one channel, choose Channel: Voltage channels (the default) scans every channel in a voltage unit except those that look like a TTL, LED or trigger line or a command trace, and names those it leaves out after the run. Choose one channel to scan it alone, whatever its unit (a cell-attached recording is a current).</li>
 <li>Choose Polarity: Negative-going (the default) or Positive-going.</li>
 <li>Choose Threshold: Auto (× noise SD), with its multiplier (5 by default), or Manual value.</li>
 <li>Set Dead time (1.5 ms by default): the pause after each spike, so that one spike isn't counted twice.</li>
@@ -2957,7 +3013,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Under Detection window, choose the Stimulation type, which sets how long after each pulse a response is looked for.</li>
 <li>Under Measure each response, choose what a response in a train is measured from: From rest (before the first pulse) or From the previous response's decay.</li>
 <li>Under Measurements to Report, check what to report (see What Is Measured).</li>
-<li>Click Detect Evoked Events. Every sweep of the group is analyzed, and the tables go to the Data Log.</li>
+<li>Click Detect Evoked Events. Every sweep the group shows is analyzed, and the tables go to the Data Log.</li>
 </ol>
 <ul>
 <li>A pulse with no response in its search window is recorded as a failure (amplitude 0), not skipped, so the failure rate is meaningful.</li>
@@ -3028,7 +3084,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Show the Synapse Detection panel and set the mode to Spontaneous.</li>
 <li>Under Detection range, choose Full sweep, or place cursors A and B and choose Between cursors A – B. With several sweeps, also choose the Multi-sweep mode.</li>
 <li>Under Detection Method, choose From Threshold, then the Threshold Type: Amplitude or Derivative.</li>
-<li>Enter the Threshold: negative for downward events (EPSCs, IPSPs), positive for upward ones (EPSPs, IPSCs). For Derivative, also set the Regression interval.</li>
+<li>Enter the Threshold: negative for downward events (EPSCs, IPSPs), positive for upward ones (EPSPs, IPSCs). Each recording starts from its channel's unit: −10 pA (−5 pA/ms for Derivative) on a current, +1 mV (+0.1 mV/ms) on a voltage. For Derivative, also set the Regression interval.</li>
 <li>Under Measurements to Report, check what to report.</li>
 <li>Click Detect Synaptic Events. Three graphs open: a Detection Graph, Captured Events and Event Measurements (one group per measurement, plotted against event number). The Synaptic summary goes to the Data Log.</li>
 </ol>
@@ -3036,7 +3092,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>Under Detection Method, choose From Template.</li>
 <li>Under Template Source, choose Function and set Rise τ (2 ms by default) and Decay τ (18 ms) close to your events'. Or choose From a Graph and pick the open graph window whose sweeps are the templates, one per sweep.</li>
-<li>Under Event Direction, choose Upward or Downward.</li>
+<li>Under Event Direction, choose Upward or Downward. Each recording starts Downward on a current and Upward on a voltage.</li>
 <li>Set the template's Baseline (5 ms) and Length (30 ms). Keep it short: its baseline plus one or two decay τ.</li>
 <li>Under Detection Threshold, set Threshold: noise SD × (4 by default).</li>
 <li>Click Detect Synaptic Events.</li>
@@ -3402,16 +3458,17 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>VI Plot</td><td>Current clamp: a family of current steps</td><td>A V–I graph; input resistance and membrane τ in the Data Log</td></tr>
 <tr><td>IV Plot</td><td>Voltage clamp: a family of voltage steps</td><td>An I–V graph; input resistance and <em>E</em><sub>rev</sub> in the Data Log</td></tr>
 <tr><td>Firing Properties…</td><td>Current clamp: a family of current steps</td><td>A table in the Data Log; an F–I graph</td></tr>
-<tr><td>Sag Analysis</td><td>Current clamp: hyperpolarizing current steps</td><td>Sag ratio and slope in the Data Log</td></tr>
+<tr><td>Sag Analysis</td><td>Current clamp: hyperpolarizing current steps</td><td>Sag ratio and slope on the graph, in a sheet; the table in the Data Log</td></tr>
 <tr><td>Slow AHP Analysis…</td><td>Current clamp: trains of spikes</td><td>Its own window; a table in the Data Log</td></tr>
 <tr><td>LFP Oscillations…</td><td>Any graph</td><td>Its own window</td></tr>
 <tr><td>Spike Sorter…</td><td>A continuous extracellular recording</td><td>Its own window; sorted units as a spike-train graph</td></tr>
-<tr><td>Membrane Test…</td><td>Voltage clamp: a small voltage step</td><td>Rₛ, Rₘ and Cₘ in the Data Log</td></tr>
+<tr><td>Membrane Test…</td><td>Voltage clamp: a small voltage step</td><td>Rₛ, Rₘ and Cₘ on the graph, in a sheet; the table in the Data Log</td></tr>
 </tbody>
 </table></div>
 <ul>
 <li>Every command except LFP Oscillations needs a sampled recording, not a spike-train raster.</li>
-<li>VI Plot, IV Plot, Firing Properties, Sag Analysis and Membrane Test measure the episodes the window shows. A sweep hidden with Review sweeps, or a hidden group, is left out, and the Data Log says how many were. A hidden channel of the same episodes (the current, say) is still read. Fit curves and AP markers are never measured.</li>
+<li>With a VI Plot, IV Plot or F–I curve result in front, the commands run on the recording it was made from, while that is open. Any other X–Y graph is refused: bring the recording to the front.</li>
+<li>VI Plot, IV Plot, Firing Properties, Sag Analysis and Membrane Test measure the episodes the window shows, and the Spike Sorter sorts the sweeps it shows. A sweep hidden with Review sweeps, or a hidden group, is left out, and the Data Log says how many were. A hidden channel of the same episodes (the current, say) is still read. Fit curves and AP markers are never measured.</li>
 <li>Times in the Data Log are as the X axis shows them, after any Set X = 0 shift. Each of those five tables ends with the definitions of what it reports.</li>
 <li>If you edit the graph while a command runs, the Data Log says so. Run the command again to measure the edited data.</li>
 <li>LFP Oscillations, Spike Sorter and Slow AHP Analysis keep one window for each graph: choosing the command again brings that graph's window forward.</li>
@@ -3428,7 +3485,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <thead><tr><th>Reported</th><th>How it is computed</th></tr></thead>
 <tbody>
 <tr><td>Current step and steady-state voltage response</td><td>For each sweep, the steady state is the mean over the last 20% of the step, ending 0.5 ms before the step's end. Both are measured from the baseline: the mean over the 100 ms before the step, ending 0.5 ms before it.</td></tr>
-<tr><td>Baseline Vm</td><td>The potential before the step, averaged over all sweeps, junction-potential corrected when correction is on.</td></tr>
+<tr><td>Baseline Vm</td><td>The potential before the step, averaged over the sweeps measured, junction-potential corrected when correction is on.</td></tr>
 <tr><td>Input resistance</td><td>The slope of a line fitted to the steady-state responses over the linear range around 0 pA, with R². The Data Log gives the range and the sweeps it held, and the plotted line spans it.</td></tr>
 <tr><td>Membrane τ</td><td>For each sweep that didn't fire: V(<em>t</em>) = V∞ + A·e^(−<em>t</em>/τ), fitted by nonlinear least squares from where the response first reaches 10% of its peak deflection to that peak (the method of the Allen Institute's IPFX). V∞ is fitted, not taken from the end of the step. The reported τ is the mean over the hyperpolarizing sweeps, because depolarizing steps recruit active conductances that shorten it; all fitted sweeps are averaged only when no hyperpolarizing sweep was fitted.</td></tr>
 </tbody>
@@ -3456,7 +3513,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Plots the steady-state current against the voltage step for a family of voltage steps, and reports input resistance and the reversal potential (<em>E</em><sub>rev</sub>). It needs voltage-clamp current sweeps with one step size per sweep.</p>
 <ol>
 <li>Bring the recording to the front and choose Toolkits › Electrophysiology › IV Plot.</li>
-<li>The voltage steps are read from the recorded command channel or the file's protocol. If the file has neither, enter them in the dialog, as for VI Plot: First step's command potential (mV) and Increment per sweep (mV), or each sweep's step; the Holding level (mV); and the step's times. Click Analyze.</li>
+<li>The voltage steps are read from the recorded command channel or the file's protocol. If the file has neither, enter them in the dialog, as for VI Plot: First step's command potential (mV) and Increment per sweep (mV), or each sweep's step; the Holding level (mV), the holding potential, which is required; and the step's times. Click Analyze.</li>
 <li>The I–V graph opens in a new window with the fitted line, and the table goes to the Data Log.</li>
 </ol>
 <div class="table"><table>
@@ -3576,9 +3633,9 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Detects spikes on one channel, or on a group of channels you choose (such as a tetrode), groups them into clusters, lets you review and edit the clusters, and commits them as named spike trains. It needs a graph with at least one continuous extracellular channel. It is a semi-automated sorter for a few channels, not a replacement for probe-based sorters: @Graph knows nothing about electrode layout, so you choose which channels belong together.</p>
 <ol>
 <li>Bring the recording to the front and choose Toolkits › Electrophysiology › Spike Sorter…. A window opens for that graph.</li>
-<li>Choose the Primary channel. Under Channel Group, optionally check nearby channels, so that spikes are clustered by their shape on all of them together.</li>
+<li>Choose the Primary channel. Under Channel Group, optionally check nearby channels, so that spikes are clustered by their shape on all of them together. The sorter reads the sweeps the graph shows: a sweep hidden with Review sweeps, or a hidden group, is left out of the sort and of the committed units, and the Channel section says how many sweeps it reads.</li>
 <li>Set the Detection and Clustering options (see Detection and clustering settings, below).</li>
-<li>Click Detect &amp; Sort. Each run replaces the current result.</li>
+<li>Click Detect &amp; Sort. Each run replaces the current result. If you change a detection or clustering setting afterward, the window names it above the clusters (for example, &quot;The threshold changed since this result: Detect &amp; Sort again.&quot;) until you run Detect &amp; Sort again or set it back.</li>
 <li>Review the clusters in the Waveforms, PC Scatter, ISI and Drift tabs and in the Clusters list, and edit them (see Review and edit the clusters, below).</li>
 <li>Optionally click Refine via Template Matching, to find further spikes of each cluster's shape, and Resolve Spike Collisions, to find spikes hidden by an overlapping spike.</li>
 <li>Click Commit Sorted Units. A new spike-train graph opens with one named train for each cluster and sweep, ready for LFP / Spike Train Analysis. Clusters labeled Noise are left out.</li>
@@ -3588,7 +3645,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td>Detect on</td><td>All channels in the group</td><td>With a channel group. All channels: each channel is thresholded at its own noise level, so a unit largest on any channel is found. Primary channel only: spikes must cross on the primary channel.</td></tr>
-<tr><td>Pre-filter to spike band</td><td>On, 300–3000 Hz</td><td>Band-passes the recording before detection.</td></tr>
+<tr><td>Pre-filter to spike band</td><td>On, 300–3000 Hz</td><td>Band-passes the recording before detection. On a recording sampled below twice the upper edge, the upper edge is lowered just under the Nyquist frequency (half the sample rate), and the Data Log gives the band as applied. A band whose lower edge is past the Nyquist frequency can't be applied, and Detect &amp; Sort says so.</td></tr>
 <tr><td>Polarity</td><td>Negative-going</td><td>The direction of the spikes.</td></tr>
 <tr><td>Threshold</td><td>Auto (× noise SD), 5</td><td>Auto: the multiplier (3 to 8) × the noise level, median(|x|)/0.6745, taken as the median over up to 20 sweeps spread through the recording. One threshold serves every sweep, and the status line reports it. Manual value: a level in the primary channel's unit.</td></tr>
 <tr><td>Dead time (ms)</td><td>0.5</td><td>The pause after each spike, so one spike isn't counted twice. Keep it shorter than Refractory, or no refractory violation could be seen.</td></tr>
@@ -3616,8 +3673,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <h4>Review and edit the clusters</h4>
 <ul>
 <li>Waveforms: each cluster's waveforms on each channel. Show templates draws each cluster's average waveform over them.</li>
-<li>PC Scatter: the spikes' principal components. With a channel group, pick the channel and component for X and Y, or leave them on Auto (PC1 against PC2 of the selected cluster's best channel). To move spikes to the selected cluster, drag a rectangle around them.</li>
-<li>ISI: the interval histogram in 0.5 ms bins, with intervals inside the refractory period in red. Intervals are measured within each sweep, never across sweeps.</li>
+<li>PC Scatter: the spikes' principal components. With a channel group, pick the channel and component for X and Y, or leave them on Auto (PC1 against PC2 of the selected cluster's best channel). To move spikes to the selected cluster, drag a rectangle around them. Detect &amp; Sort selects the first unit; with no cluster selected, the scatter asks you to select one first.</li>
+<li>ISI: the selected cluster's interval histogram in 0.5 ms bins, with intervals inside the refractory period in red (with no cluster selected, every cluster's spikes pooled). Intervals are measured within each sweep, never across sweeps.</li>
 <li>Drift: spike amplitude against recording time, with the sweeps laid end to end.</li>
 <li>The Waveforms, PC Scatter and Drift views are scaled to the spikes not labeled Noise, so a few huge artifacts can't shrink the real units into a corner.</li>
 <li>In the Clusters list, rename a cluster, set its label (Unsorted, Good, MUA for multi-unit activity, or Noise), or select it and choose Merge with…, Split or Mark as Noise. A Noise cluster stays listed and is left out at Commit.</li>
@@ -3637,7 +3694,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Presence</td><td>The fraction of 60 s stretches of the recording in which the unit fired at least once, so a unit lost partway through reads low (the Allen Institute keeps units above 0.9). It needs a recording of at least 60 s.</td></tr>
 </tbody>
 </table></div>
-<p>The presence ratio, amplitude cutoff, firing rate, violation count, L-ratio and isolation distance are computed as SpikeInterface's quality metrics compute them (Buccino et al. 2020).</p>
+<p>The presence ratio, amplitude cutoff, firing rate, violation count, L-ratio and isolation distance are computed as SpikeInterface's quality metrics compute them (Buccino et al. 2020), except that the amplitude cutoff's smoothed counts stay real numbers (SpikeInterface rounds them down to whole numbers).</p>
 <h4>Template matching and collision resolution</h4>
 <div class="table"><table>
 <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
@@ -3656,10 +3713,10 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="tip">Automatic clustering and template matching are starting points. Review the waveforms, PC scatter and ISI histogram before committing, and check the ISI violations and SNR after each pass: a Match strength that is too low picks up noise, and one that is too high misses real spikes.</p>
 <h4>Save and commit</h4>
 <ul>
-<li>Save Sort State… saves the whole session (settings, clusters and every spike) to a .atgsort file, by default next to the recording, and Load Sort State… reopens one. Closing the window or quitting asks before discarding unsaved changes. A sort state saved from a different recording loads only after you confirm.</li>
+<li>Save Sort State… saves the whole session (the settings the sort was made with, its clusters and every spike) to a .atgsort file, by default next to the recording, and Load Sort State… reopens one. Closing the window or quitting asks before discarding unsaved changes. A sort state saved from a different recording loads only after you confirm.</li>
 <li>Commit Sorted Units makes one train for each kept cluster and sweep, including sweeps where the unit never fired, so a trial without spikes counts as zero in a PSTH. Spike times are on the recording's own time axis.</li>
 <li>The Data Log records how the units were made (Detect &amp; Sort's settings and counts, and each template-matching or collision pass), then a table of each unit's label, spike count, rate and quality measures.</li>
-<li>The AI Assistant can run the sorter too. It opens its result in a new window as an unreviewed first pass; review and commit it in the Spike Sorter.</li>
+<li>The AI Assistant can run the sorter too. It opens its units in a new raster window as an unreviewed first pass, which the Spike Sorter can't open. To review them, bring the recording to the front, choose Toolkits › Electrophysiology › Spike Sorter… and run Detect &amp; Sort with the settings the Assistant's reply and the Data Log give; then commit.</li>
 </ul>
 <h3>Membrane Test: Rₛ, Rₘ, and Cₘ</h3>
 <p>Measures series resistance (Rₛ), membrane resistance (Rₘ) and membrane capacitance (Cₘ) from the current response to a brief voltage step (typically 5–10 mV). It needs a voltage-clamp graph with that response.</p>
@@ -3856,7 +3913,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Choose Curves: One per sweep (the default) or One per group (replicates).</li>
 <li>Choose the Model (Michaelis–Menten by default) and fill in the fields it shows (see the table below).</li>
 <li>Choose Weighting: None (equal weights), the default; 1/Y² (relative); or 1/Y.</li>
-<li>Click Fit. Each curve's main constant (Km, Kᵢ, <em>K</em><sub>d</sub> or a rate constant) with its CI, its Vmax, Bmax or plateau, and R² show in the tab.</li>
+<li>Click Fit Model. Each curve's main constant (Km, Kᵢ, <em>K</em><sub>d</sub> or a rate constant) with its CI, its Vmax, Bmax or plateau, and R² show in the tab.</li>
 </ol>
 <div class="table"><table>
 <thead><tr><th>Model</th><th>Equation</th><th>Fields and results</th></tr></thead>
@@ -3905,7 +3962,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Choose AUC: Linear-up/log-down (the default) or Linear trapezoidal.</li>
 <li>For clearance and volumes, type the Dose (optional) and its unit.</li>
 <li>Choose λz from: Automatic (best adjusted R²), the default, or The points between the cursors.</li>
-<li>Click Analyze. The tab shows each profile's AUC0–∞, Cmax and half-life, and the λz line is drawn on each profile.</li>
+<li>Click Analyze Profiles. The tab shows each profile's AUC0–∞, Cmax and half-life, and the λz line is drawn on each profile.</li>
 <li>Click Log Y Axis to show concentrations on a log scale, where the terminal phase is straight.</li>
 </ol>
 <div class="table"><table>
@@ -3926,7 +3983,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>Open the wells as an X-Y graph and choose Pharmacology &amp; Biochemistry › qPCR &amp; Melt Curves.</li>
 <li>Choose Analysis: Amplification (Cq, efficiency), Melt curve (−dF/dT, Tm) or Thermal shift (DSF Tm).</li>
-<li>Set its options (below) and click Analyze.</li>
+<li>Set its options (below) and click Analyze Wells.</li>
 </ol>
 <h4>Amplification</h4>
 <div class="table"><table>
@@ -4015,7 +4072,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>The Results section shows a line with the channel measured and the number of lanes, bands and flagged bands, then the selected lane's bands. Each band has its size (or its band row) and the value chosen under Show: Rel. Quant., Normalized, Adj. Volume or Amount, whichever the measurement has. Values are shortened to fit (such as 4.75 M). Click a line to select its band, and hover over a flag for why it is there.</li>
 <li>Open Results Table opens every lane and column in a window that follows the measurement as you edit. Its numbers are rounded for reading: hover over one for its full value. Click a column's title to sort, and a row to select its band. Flagged rows are orange, or red when saturated.</li>
 <li>Copy Table copies the whole table as tab-separated text, and Open as Spreadsheet opens it in a new spreadsheet, both at full precision.</li>
-<li>Open as Chart charts one band row of the value chosen under Show: choose the row from its menu. The chart has a bar for each group with each lane as a point, and its Statistics compare the groups.</li>
+<li>Open as Chart charts one band row of the value chosen under Show: choose the row from its menu, which lists the rows that have that value (Rel. Quant. needs a control band in the row, Amount the standards). The chart has a bar for each group with each lane as a point, and its Statistics compare the groups.</li>
 <li>Open Profiles as Graph opens each lane's profile less its background (the raw profile under Border, whose background is one value per band), one sweep per lane against position along the lane.</li>
 </ul>
 <div class="table"><table>
@@ -4254,7 +4311,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <h4>Templates and plater files</h4>
 <ul>
 <li>Apply Template lays a saved layout over the plate. The built-in ELISA template for 96 wells has standards 1–7 in duplicate down columns 1–2 with blanks in row H, and samples 1–40 in duplicate. Save as Template… keeps the plate's layout for every plate map.</li>
-<li>Export Layout (plater CSV)… writes the layout and the values in plater's format (Hughes 2016), which R's plater::read_plate reads: one block per variable (Role, Group, Concentration, Dilution, Excluded, then each read). Import Layout… reads such a file back.</li>
+<li>Export Layout (plater CSV)… writes the layout and the values in plater's format (Hughes 2016), which R's plater::read_plate reads: one block per variable (Role, Group, Concentration, Dilution, Excluded, then each read). Import Layout… reads such a file's layout back, keeping the plate's reads; a read in the file is added only if you tick it.</li>
 </ul>
 <h3>Reading Plate Values</h3>
 <p>Read Values from File… and Paste Values find every plate-shaped block, wherever it is in the file, and list the blocks so that you can choose which to add. Each read takes the name the export gives it; the pencil beside it under Values renames it.</p>
@@ -4271,7 +4328,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Replace the plate's reads, in the sheet, takes out the reads the plate already has; turn it off to add to them.</li>
 <li>Text a reader writes in place of a number (OVRFLW, *****) is kept and shown, and the well has no value.</li>
 <li>The decimal mark is judged once for the whole file or paste: commas are decimal commas in numbers written like 0,125 and thousands separators in numbers written like 1,234,567. When every comma in the file could be either, as in 12,345, your Mac's number format decides. Numbers in an Excel workbook are read as Excel stores them.</li>
-<li>Reading a file of another plate size changes the plate to that size, keeping the layout of the wells both have.</li>
+<li>Reading a file of another plate size changes the plate to that size, keeping the layout of the wells both have; the plate's earlier reads are taken out, as Replace the plate's reads would (Edit › Undo brings them back).</li>
 <li>File › Open File… (or the Finder, or dropping the file on @Graph) opens an export that one of the named readers recognizes as a new Plate Map window named after the file, with the Read Values sheet showing. Click Open as Table Instead to open it as a table. Other files, including plater CSV files, open as tables: read them into a plate map with Read Values from File….</li>
 </ul>
 <h3>Analysis Settings</h3>
@@ -4391,7 +4448,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Well circle</td><td>60% of the spacing</td><td>The diameter of the circle read in each well, as a share of the distance between neighboring wells.</td></tr>
 <tr><td>Analyze</td><td>Absorbance</td><td>The read the Plate Map analyzes first. Every channel's values are sent as reads whichever you choose.</td></tr>
 <tr><td>Channel</td><td>Blue, in a color picture</td><td>A yellow product (TMB stopped with acid, <em>p</em>-nitrophenol) absorbs blue; a purple one (BCA, MTT formazan, crystal violet) absorbs green.</td></tr>
-<tr><td>I₀ from</td><td>Blank wells</td><td>Blank wells: the wells you type, drawn in blue-green on the image. ROIs on white: rectangle or ellipse ROIs drawn on a white or empty part of the plate or the light box. The image's white: the top of the image's scale.</td></tr>
+<tr><td>I₀ from</td><td>Blank wells</td><td>Blank wells: the wells you type, drawn in blue-green on the image. ROIs on white: every visible ROI other than a line (rectangles, ellipses, polygons, freehand shapes and background ROIs) drawn on a white or empty part of the plate or the light box. The image's white: the top of the image's scale.</td></tr>
 <tr><td>Decode sRGB before averaging</td><td>On</td><td>Converts each pixel to linear light first, as a camera's or phone's picture needs. Turn it off for a raw or linear image.</td></tr>
 <tr><td>Show the grid in exports</td><td>On</td><td>Draws the grid in exported and copied images.</td></tr>
 </tbody>
@@ -4418,7 +4475,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Open the picture. In the image inspector's Toolkits tab, choose Pharmacology &amp; Biochemistry › Colony Count.</li>
 <li>Click Find Dish. The dish's circle is drawn dashed in cyan, and a dotted circle inside it shows the rim margin left out. Drag the circle's center to move it, or its edge to resize it, or type the dish's center (X and Y in pixels from the photo's top left) and radius in the Dish fields.</li>
 <li>Under Settings, choose what to Measure, whether the Colonies are lighter or darker than the agar, the Threshold, and the limits on size, contrast and circularity (see the table below).</li>
-<li>Click Count. Each colony found is outlined in yellow and numbered, and the count is shown in the panel.</li>
+<li>Click Count. Each colony found is outlined in yellow and numbered, and the count is shown in the panel. If you click Count before Find Dish and no dish stands out, the colonies are counted in a circle centered on the picture, and the panel says so: drag the circle onto the dish and click Count Again.</li>
 <li>Check the count on the image. Turn on Edit by clicking, then click a colony to take it out of the count (dust, a bubble, a reflection), or click the agar where one was missed to add it (drawn in orange). Escape turns editing off.</li>
 <li>Under Results, click Open as Spreadsheet or Log Table.</li>
 </ol>
@@ -4508,7 +4565,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </tbody>
 </table></div>
 <ul>
-<li>Read LF and VLF only from recordings of at least 5 minutes, as the Task Force recommends; HF needs about 1 minute.</li>
+<li>VLF needs a recording of about 5 minutes, as the Task Force recommends; LF and LF/HF need about 2 minutes, and HF about 1 minute. At the other Fastest heart rate settings these lengths are scaled to the species' bands. On a shorter sweep VLF is left blank, and the panel says which measures to read with care.</li>
 <li>The nonlinear and geometric measures are computed on the NN intervals as NeuroKit2 computes them. The 1/128 s bins suit people: at a faster setting, compare the triangular index and TINN only within a species.</li>
 </ul>
 <h4>Frequency bands and pNN threshold by species</h4>
@@ -4526,14 +4583,15 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>VLF is 0.0033–0.04 Hz in people; at the other settings it runs from 0.0033 Hz (0.0056 Hz for the mouse) up to LF. The Data Log names the bands used with each run.</p>
 <h4>What you may see</h4>
 <ul>
-<li>When no sweep gives at least 3 beats at a rate a heart could keep (from 20 a minute up to the Fastest heart rate), the panel says the channel doesn't look like an ECG: choose the ECG channel. For a breathing trace, Go to Respiration switches to that tab.</li>
+<li>When no sweep gives at least 3 beats at a rate a heart could keep (from 20 a minute up to the Fastest heart rate), the panel says the channel doesn't look like an ECG: choose the ECG channel, or the Fastest heart rate for this heart. For a breathing trace, Go to Respiration switches to that tab.</li>
+<li>When more than a fifth of a sweep's beat intervals are irregular, the panel warns that the Fastest heart rate may be too fast for this heart (it then splits or misses beats), or that the channel isn't an ECG.</li>
 <li>When many tall complexes come too soon after a beat to count, the panel suggests a faster Fastest heart rate. At 1200/min it says when the recording is sampled below 2 kHz.</li>
 </ul>
 <h3>ECG Intervals</h3>
 <p>The Intervals section of the ECG / HRV tab measures the ECG's waves on a median beat, as clinical ECG programs do. It uses the Channel, R waves and Fastest heart rate settings at the top of the tab; Fastest heart rate chooses the rules (see Rules by species, below).</p>
 <ol>
 <li>When the file has several channels, choose Leads: This channel, or All leads (global). With All leads, check the channels to measure as ECG leads.</li>
-<li>Click Measure Intervals. The panel shows each sweep's PR, QRS, QT and QTc in ms, and the full table goes to the Data Log.</li>
+<li>Click Measure Intervals. The panel shows each sweep's PR, QRS, QT and QTc in ms (Fridericia's where it applies, else the heart's own correction), and the full table, with every correction, goes to the Data Log.</li>
 <li>Click Open Median Beat to see each median beat with its points marked, or Open QT Over Time to see each beat's QT against time.</li>
 </ol>
 <div class="table"><table>
@@ -4595,17 +4653,16 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>RSA is measured by the peak–valley method as Grossman, van Beek &amp; Wientjes (1990) specify it. The R peaks are found as in ECG / HRV, and each RR interval is timed at the R peak that ends it.</li>
 <li>In each breath, breathing in is the window for the shortest interval and breathing out the window for the longest. Both windows end 750 ms later, because heart period follows breathing with a lag; for a faster heart (Fastest heart rate above 200/min) the lag is scaled by heart period, 750 ms × 200 / that rate (250 ms for a rat, about 167 ms for a mouse), an approximation the results point out, since no lag has been measured on an animal's heart. A breath's RSA is the longest minus the shortest, in ms.</li>
-<li>The 750 ms lag is the one measured in people. With an animal's heart chosen in Fastest heart rate, RSA is measured with the same lag, and the panel and the Data Log say so: a small animal's breath is shorter than the lag, so RSA can read high. Compare it only within a species.</li>
 <li>The shortest counts only when the interval before it is longer, and the longest only when the interval before it is shorter. Otherwise the breath scores 0 (no respiratory modulation seen), and that 0 is averaged in. A breath whose overlapping windows make the difference negative also scores 0.</li>
 <li>Two steps are added to the published method: intervals flagged as ectopic or missed beats (as in ECG / HRV) are left out, and so is a breath that can't be judged (a window with no interval, or a flagged interval just before the shortest or longest).</li>
-<li>The first visible breathing sweep is paired with the first visible ECG sweep, and so on.</li>
+<li>Each breathing sweep is paired with the ECG sweep recorded at the same place (the first with the first, and so on); a breathing sweep whose ECG sweep is hidden or reviewed out gets no RSA.</li>
 <li>RSA changes with breathing rate and depth as well as with vagal tone, and it means little without heart rate (Grossman &amp; Taylor 2007). Report heart rate with RSA, and compare RSA across conditions only alongside the breathing rate and depth.</li>
 </ul>
 <h3>EEG Band Power</h3>
 <p>EEG Band Power measures the power in each of the classic EEG bands.</p>
 <ol>
 <li>In the inspector's Toolkits category, choose Biosignals › EEG Band Power, and the Channel.</li>
-<li>Choose Window: 1, 2 (the default), 4 or 8 s. Longer windows resolve frequency more finely but average fewer segments.</li>
+<li>Type the Window in seconds (2 by default); each segment is rounded to a power of 2 samples and shortened to fit the shortest sweep. Longer windows resolve frequency more finely but average fewer segments.</li>
 <li>Click Measure Band Powers. The panel shows each band's share of the total from 0.5 to 45 Hz; the Data Log also gives the absolute powers, in the channel's unit squared.</li>
 </ol>
 <ul>
@@ -4621,13 +4678,14 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Leave &quot;Band-pass 20–450 Hz first&quot; checked, or uncheck it to skip the band-pass.</li>
 <li>Choose Envelope: Moving RMS with its RMS window (50 ms by default), or Linear envelope (low-pass) with its Low-pass cutoff (6 Hz by default).</li>
 <li>Under Bursts, set the Baseline (the first 0.5 s by default), the Threshold (baseline mean + SD × 3 by default) and the Shortest burst and gap (50 ms by default).</li>
-<li>Click Make Envelope and Find Bursts. The Data Log lists each burst's onset, offset, duration, peak and mean.</li>
+<li>Click Make Envelope and Find Bursts. The panel gives the number of bursts and the threshold they rose above. The Data Log lists each burst's onset, offset, duration, peak and mean, with each sweep's threshold.</li>
 <li>Click Open Envelopes to see the envelopes in a new graph window on the sweeps' own time axis, where Measure and Peaks work on them.</li>
 </ol>
 <ul>
 <li>Each sweep is band-passed (zero-phase, kept below the Nyquist frequency), rectified, and smoothed by a moving RMS over the window or by a zero-phase low-pass at the cutoff.</li>
 <li>A burst is where the envelope stays above the mean + <em>k</em> SD of the quiet baseline at the start of the sweep for at least the shortest duration; gaps shorter than that are joined.</li>
 <li>A cutoff at or above the Nyquist frequency is refused, with a note in the panel.</li>
+<li>When no burst rises above the threshold, the panel names the threshold: check that the start of the sweep is quiet, or lower the threshold. A baseline as long as the sweep is noted too, since its threshold is then the whole sweep's.</li>
 </ul>
 <p class="top"><a href="#contents">Back to Contents</a></p>
 </section>
@@ -4670,6 +4728,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </tbody>
 </table></div>
 <ul>
+<li>When more peaks stand out than the most to fit, the most prominent are fitted, and the tab and the Data Log say how many were left out: raise the most to fit, or place the cursors around the peaks you want.</li>
 <li>A peak is found by its prominence, how far it stands above the lowest point between it and higher ground (as SciPy's find_peaks measures it). It must stand out by the percentage of the range you set and by more than the noise alone is likely to reach.</li>
 <li>That noise floor is 2σ√(2 ln <em>n</em>), twice Donoho and Johnstone's universal threshold for <em>n</em> points, with the noise SD σ estimated from the spectrum's second differences (1.4826 × their median absolute deviation, ÷ √6). It applies from 22 points.</li>
 <li>Each peak's height, position and width at half its prominence start the fit, which is by Levenberg–Marquardt on all peaks and the baseline together.</li>
@@ -4711,7 +4770,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </ul>
 <h4>How wavelength calibration works</h4>
 <ul>
-<li>The lamps' lines are from the NIST Atomic Spectra Database (Kramida, Ralchenko, Reader &amp; NIST ASD Team): each element's lines from 300 to 1100 nm with at least 1% of the strongest line's intensity. Except in thorium's lists, components within 0.1 nm of each other, which no arc spectrograph resolves, are one line at their intensity-weighted wavelength. Air wavelengths come from vacuum ones by the refractive index NIST uses (Peck &amp; Reeder 1972).</li>
+<li>The lamps' lines are from the NIST Atomic Spectra Database (Kramida, Ralchenko, Reader &amp; NIST ASD Team): each element's lines from 300 to 1100 nm with at least 1% of the strongest line's intensity. Except in the ThAr lamp's lists (thorium's and its argon's), components within 0.1 nm of each other, which no arc spectrograph resolves, are one line at their intensity-weighted wavelength. Air wavelengths come from vacuum ones by the refractive index NIST uses (Peck &amp; Reeder 1972).</li>
 <li>The arc's lines are found by their prominence above the noise and centered by a Gaussian on a straight baseline, as Peak Fitting fits peaks.</li>
 <li>Automatic and With a Hint each try two starts and keep the one that explains the arc's lines better: pairs of the arc's most prominent lines against pairs of the lamp's strongest, each giving a trial scale; and groups of four neighboring lines matched to the list by the ratios of their spacings. From a Saved Solution shifts the earlier scale by cross-correlating the two arcs.</li>
 <li>The start is then grown to the whole arc: the matched lines are fitted, the stretch they cover is widened by 5% each side, and lines there are matched to the list within 3 × the fit's RMS (at least a pixel), until the matches stop changing.</li>
@@ -4727,9 +4786,9 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>Open the picture. Use the camera's raw or least processed image when you can (a 16-bit TIFF or FITS frame). Keep the spectrum unsaturated: clipped lines can't be centered or measured.</li>
 <li>In the image inspector's Toolkits tab, choose Spectroscopy › Spectrum from Image from the menu at the top of the tab.</li>
-<li>Click Find Trace (check Curved first for a band that bends). Or draw a line along the spectrum with the Line tool (ROIs tab) and choose it under Use Line ROI; its width becomes the trace's.</li>
+<li>Click Find Trace (check Curved first for a band that bends). Or draw a line along the spectrum with the Line tool (ROIs tab) and choose it under Use Line ROI: the trace is centered on the band along the line, with a width of twice the band's width across (FWHM), as Find Trace sets it.</li>
 <li>Check the trace drawn on the image: its center and edges, the background strips beside it (shaded) and a dot at its start. Type Start, End or Width to adjust it, and click Reverse to run it the other way.</li>
-<li>Check the profile in the panel: the spectrum along the trace from its start (left), with its background dashed. Open Reading to change how the channels, the width and the background are read.</li>
+<li>Check the profile in the panel: the spectrum along the trace from its start (left), with its background dashed. Open Reading to change how the channels, Across (mean or sum) and the background are read.</li>
 <li>Under Wavelength scale, choose the lamp or source under Known lines and click Identify Lines. Or click each line on the profile to mark it, and choose its wavelength from the line's menu (or Type…).</li>
 <li>Check each line's residual in the table, then choose the Fit.</li>
 <li>Click Open Spectrum Graph. The spectrum opens as an X-Y graph against wavelength in air (nm), or against position along the trace (px) when there is no scale, at Peak Fitting. The Data Log gets how it was read, the wavelength scale and each line's residual.</li>
@@ -4737,6 +4796,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>Edits undo with ⌘Z. The trace, settings and lines are saved with the image (.@graph).</li>
 <li>Typing a trace end keeps the marked lines at their places on the image. A trace turned by more than 2° clears them, and the panel says so.</li>
+<li>Find Trace and Use Line ROI make a new trace, so they clear the marked lines (their positions along it differ), and the panel says how many. ⌘Z brings them back.</li>
 </ul>
 <h4>The trace</h4>
 <ul>
@@ -4795,7 +4855,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>In any window of the run, choose Spectroscopy › Ion Chromatograms in the inspector's Toolkits category.</li>
 <li>Choose Spectra: MS1 (the default), MS2, MS3 or Every level.</li>
 <li>Check Total ion current (TIC) (on by default) and Base peak as you need them.</li>
-<li>For extracted-ion chromatograms, type the XIC <em>m</em>/<em>z</em> values, separated by spaces, commas or semicolons, and the Tolerance ± in ppm (10 by default) or Da.</li>
+<li>For extracted-ion chromatograms, type the XIC <em>m</em>/<em>z</em> values, separated by spaces, commas or semicolons (spaces or semicolons where the comma is the decimal mark), and the Tolerance ± in ppm (10 by default) or Da.</li>
 <li>Choose Within the window: Sum the intensities (the default) or Largest intensity.</li>
 <li>Click Open Chromatograms. The chromatograms open in a new window against retention time, and a table goes to the Data Log.</li>
 </ol>
@@ -4814,7 +4874,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>A tolerance of 5–10 ppm suits high-resolution instruments (Orbitrap, TOF). Use Da for low-resolution ones (0.5 Da for a unit-resolution ion trap or quadrupole).</li>
 <li>To measure a peak's area, use the Measure tab on the new window.</li>
 <li>A spectrum with no points counts as 0 on every trace, in its place in the run.</li>
-<li>A run larger than the memory budget is read up to the first spectra that fit. The tab and the Data Log say how many.</li>
+<li>Ion Chromatograms reads every spectrum of a run of any size; a run too large to keep in memory is read again, spectrum by spectrum, for each request.</li>
 </ul>
 <h3>Isotope Pattern</h3>
 <ol>
@@ -4887,7 +4947,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Read each population's count and percent of parent in the Gates list, and its statistics in the table under the plots.</li>
 </ol>
 <ul>
-<li>Each data set of a file is a sample, read in full. A Beckman Coulter .lmd file, which holds the same events as FCS 2.0 and as FCS 3.0, gives one sample, its FCS 3.0 data set.</li>
+<li>Each data set of a file is a sample, read in full, named by its file without the extension, as FlowJo names samples. To change a name, right-click the sample and choose Rename…; a renamed sample shows its file under the name. A Beckman Coulter .lmd file, which holds the same events as FCS 2.0 and as FCS 3.0, gives one sample, its FCS 3.0 data set.</li>
 <li>The files are referred to, never copied or changed. Locate… reconnects a file that moved.</li>
 <li>Sample columns: the button by Samples opens your own columns for the samples (Group, Condition, Donor…), typed or taken From a Keyword (TUBE NAME, $DATE…). They head the statistics table and say which group each sample is in.</li>
 <li>The analyses below are in the panel on the right: click the Analyses button at the right of the toolbar, and choose one from the Analysis menu at the panel's top. Each runs in the background, one at a time, with a Stop button; stopping changes nothing.</li>
@@ -5005,7 +5065,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Set an analysis's settings (see the table below) and click Run FlowSOM or Run PhenoGraph. For an embedding, choose the Method and click Run UMAP or Run t-SNE; its two channels and a pseudocolor plot of them are added.</li>
 <li>Under Clusters, choose a set of clusters. Make Cluster Gates turns each cluster into a gate, whose counts go into the statistics. Open Heatmap shows each cluster's median of each marker as a clustered heatmap.</li>
 <li>To color a gate's or a cluster's events on the embedding, backgate it.</li>
-<li>To try other settings, run the analysis again. Gates made on the earlier run keep its events: its channels stay, named “(earlier run)”, with the plots that showed those gates, and the gate list marks them. Make Cluster Gates then makes the new run's gates.</li>
+<li>To try other settings, run the analysis again. Gates made on the earlier run keep its events: its channels stay, named “(earlier run)”, with the plots that showed those gates, and the gate list marks them. Its cluster gates take the same suffix (“Metacluster 1 (earlier run)”); a gate you renamed keeps your name. Make Cluster Gates then makes the new run's gates.</li>
 </ol>
 <div class="table"><table>
 <thead><tr><th>Analysis</th><th>Settings and method</th></tr></thead>
@@ -5077,7 +5137,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>A fluorescence-minus-one (FMO) control is stained with every antibody of the panel but one. Its events in that marker's channel show how far the other dyes' spread reaches there, which is where positive staining has to begin (Roederer 2001; Maecker &amp; Trotter 2006). The FMO analysis makes that boundary a gate.</p>
 <ol>
 <li>In the analyses panel, choose FMO, and choose the FMO tube. A tube named for its missing marker picks the Channel; check it.</li>
-<li>Choose the Parent population, gated the same way in every tube.</li>
+<li>Check the Parent population, gated the same way in every tube. It starts at the gate selected in the Gates list, else at the parent of the gates already on that channel (CD3+ for a CD4/CD8 quadrant). In All Events, debris and beads count too, and the message says so.</li>
 <li>Choose the Percentile (99.5 by default; 99 or 99.9, or type one).</li>
 <li>To gate each group of samples at its own group's FMO, choose a sample column (Day, Batch…) under Pair by. One FMO for all is the default.</li>
 <li>Click Make Gate from FMO. An interval gate &quot;marker+&quot;, from the FMO's percentile up, is added under the parent for every sample.</li>
@@ -5153,7 +5213,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <h2>Sky Coordinates and Regions</h2>
 <p class="toolkit">Part of the Astronomy toolkit.</p>
 <p>FITS images open in Image windows (a folder of frames as one time series), and FITS tables and light curves, such as Kepler or TESS light curves, open as spreadsheets and graphs. This page covers what a sky image shows: sky coordinates under the pointer, the pixel scale, the coordinate grid and DS9 regions.</p>
-<p>The toolkit's other tools have their own pages: Plate Solving, Calibrate Frames, Stack Frames, Aperture Photometry and Transit Fit, and Transit Search and Phase Fold. Toolkits: Overview lists where each is found. Batch Processing and Protocols run Transit Search and Transit Fit on every light curve, and Protocols also run Plate Solve, Calibrate Frames, Stack Frames and Aperture Photometry (see Batch Processing and Protocols).</p>
+<p>The toolkit's other tools have their own pages: Plate Solving, Calibrate Frames, Stack Frames, Aperture Photometry and Transit Fit, and Transit Search and Phase Fold. Toolkits: Overview lists where each is found. Batch Processing and Protocols run Transit Search on every light curve (on a photometry light curve, its relative fluxes, not the detrending curves) and Transit Fit on one (the light curve named, else the first rel_flux_T curve), and Protocols also run Plate Solve, Calibrate Frames, Stack Frames and Aperture Photometry (see Batch Processing and Protocols).</p>
 <h3>Sky Coordinates Under the Pointer</h3>
 <p>When a FITS image's header gives a World Coordinate System (WCS: the header cards that map each pixel to a place on the sky), the readout under the pointer shows the sky coordinates beside the pixel and its value. An image without a WCS gets one from Plate Solve (see Plate Solving).</p>
 <ul>
@@ -5186,7 +5246,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>@Graph loads SAOImage DS9 region files (.reg) as ROIs and saves ROIs as a region file.</p>
 <ol>
 <li>Open the image and go to the image inspector's ROIs tab.</li>
-<li>To load, choose DS9 › Load DS9 Regions… and pick the file. The regions are added to the image's ROIs, each named by its region's text, and the Data Log says which were left out.</li>
+<li>To load, choose DS9 › Load DS9 Regions… and pick the file. The regions are added to the image's ROIs, each named by its region's text. A message says which regions were left out, or that the file gave no ROI, and the Data Log keeps the list.</li>
 <li>To save the image's ROIs, choose DS9 › Save as DS9 Regions… and name the file.</li>
 </ol>
 <ul>
@@ -5220,13 +5280,13 @@ sub { font-size: 0.75em; line-height: 0; }
 </ol>
 <ul>
 <li>The solution is written into the image: its WCS and, in its FITS header, the WCS cards and a HISTORY record naming the services and the catalog. The original file is never changed.</li>
-<li>To take it back, choose Edit › Undo or click Restore Header WCS, which puts back the sky coordinates the header had (or none). On a series, every frame solved gets its own header's back.</li>
+<li>To take it back, choose Edit › Undo or click Restore Header WCS, which puts back the sky coordinates the header had (or none) and the pixel size the image had before the solve. On a series, every frame solved gets its own header's back.</li>
 <li>To keep it, save the image as a .@graph file, or click Save Solved Copy… to write the solved frame as a new FITS file with the solution in its header. On a series, that is the frame that was solved, whichever frame is shown. A color picture is written as the mean of its red, green and blue.</li>
 </ul>
 <p class="tip">A series of frames is solved one frame at a time: the frame shown. When each frame has its own header, the solution goes into that frame's header, and the pointer and grid on each frame use that frame's own sky coordinates; Aperture Photometry follows the stars from frame to frame as before.</p>
 <h3>Near and Blind Solving</h3>
 <ul>
-<li>Solve with Gaia: the Gaia DR3 stars around the hint are fetched from the service chosen under Catalog: the ESA Gaia archive (the default), VizieR at CDS in Strasbourg, or ESA's partner data center at ARI Heidelberg. All three hold the same catalog; if one is down or slow, choose another. An image that already has a WCS in ICRS or FK5 is refined from it, over the search Radius.</li>
+<li>Solve with Gaia: the Gaia DR3 stars around the hint are fetched from the service chosen under Catalog: the ESA Gaia archive (the default), VizieR at CDS in Strasbourg, or ESA's partner data center at ARI Heidelberg. All three hold the same catalog; if one is down or slow, choose another. An image that already has a WCS in ICRS or FK5 is refined from it when the catalog stars it places pass the same test as any match (How Plate Solving Works); otherwise the stars are searched for over the search Radius.</li>
 <li>Radius (1 field diagonal by default, 0.1 to 5) sets how far from the hint the center may be; a diagonal counts as at most 1°. Scale within ± (10% by default, 1% to 50%) sets how far the true pixel scale may be from the hint's; a focal reducer or binning changes it.</li>
 <li>Solve Blind…: astrometry.net's public service finds the field anywhere on the sky from the positions of the image's brightest stars. Set your key once with Set API Key… (sign in at nova.astrometry.net and copy the key from your account's API page); it is kept in your Keychain. The service may queue a request for a few minutes; Stop ends the wait.</li>
 <li>After a blind solve, refine it with Gaia (on by default) matches the blind solution to Gaia DR3 stars as a near solve does, which gives the matched-star table and a fit of the distortion you chose.</li>
@@ -5239,7 +5299,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>The line gives, as far as they are known: the star's proper name, its Gaia DR3 source_id, its Hipparcos (HIP), Tycho-2 (TYC) and 2MASS names, its G magnitude and BP−RP color, its distance or parallax, its proper motion (μα* = μα cos δ and μδ, in milliarcseconds a year) and, for a matched star, how far the fit is from it (in pixels). Names are written as SIMBAD writes them, so they can be searched there.</li>
 <li>The HIP, Tycho-2 and 2MASS names come from Gaia DR3's own cross-matches with those catalogs (Marrese et al. 2019): after the match, the stars' Gaia source IDs are sent to the same catalog service, which returns the names. The ESA Gaia archive and ARI Heidelberg have the cross-matches; VizieR's copy of Gaia DR3 doesn't, so a solve from VizieR names stars by their Gaia DR3 source_id only. Uncheck Ask for the stars' HIP, Tycho-2 and 2MASS names (under Search) to send no IDs. A close double can have two Tycho-2 entries for one Gaia star: both are given.</li>
-<li>Proper names are the IAU's (the Working Group on Star Names' Catalog of Star Names, which @Graph carries; about 640 names). A star is named by its Hipparcos number or, for names without one, by its position within 2″ (at J2000).</li>
+<li>Proper names are the IAU's (the Working Group on Star Names' Catalog of Star Names, which @Graph carries; about 650 names). A star is named by its Hipparcos number or, for names without one, by its position within 2″ (at J2000).</li>
 <li>Distance is 1000 ÷ parallax (in milliarcseconds), in parsecs, and is given only when the parallax is at least 5 times its error. Otherwise the parallax alone is shown, since inverting a poor parallax gives a badly biased distance (Bailer-Jones 2015).</li>
 <li>A blind solve keeps the frame's stars only when it is refined with Gaia. An image that shows no names was solved before @Graph kept them: solve it again.</li>
 <li>@Graph Reader shows the same line: on a Mac when pointing, on iPhone and iPad when tapping near a star.</li>
@@ -5262,7 +5322,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>The image's stars: the sky background is mapped and subtracted first, as SExtractor does (Bertin &amp; Arnouts 1996), so a gradient or an uncalibrated frame's glow isn't taken for stars. Up to 300 stars, brightest first, are found and centered by a 2-D Gaussian fit, as Stack Frames finds them. A one-shot color frame is read on its green pixels.</li>
 <li>The catalog: the brightest Gaia DR3 stars in a cone around the hint (half the field's diagonal plus the search radius). Each star is moved from Gaia's epoch (2016.0) to the image's date (DATE-OBS) by its proper motion (Butkevich &amp; Lindegren 2014), so fast-moving stars are where the image saw them.</li>
 <li>Matching: at trial centers around the hint, nearest first, the catalog stars are projected onto the image's pixels at the hint's scale. Triangles of the brightest stars, each star with its 4 nearest neighbors, are matched by their side ratios, as Stack Frames aligns frames (Beroiz, Cabral &amp; Sanchez 2020). A mirror image is tried too.</li>
-<li>Accepting a match: each candidate is tested as astrometry.net tests one (Lang et al. 2010). The odds that the match is real rather than chance must reach a billion to one.</li>
+<li>Accepting a match: each candidate is tested as astrometry.net tests one (Lang et al. 2010). The odds that the match is real rather than chance must reach a billion to one. A WCS the image already has, or astrometry.net's, is tested the same way before and after it is refined.</li>
 <li>The fit: a gnomonic (TAN) projection about the image's center (Calabretta &amp; Greisen 2002) and, when chosen, SIP distortion polynomials (Shupe et al. 2005), fitted by least squares to the matched stars. Pairs further than 3 × the RMS are left out and the fit is repeated until the pairs stop changing. The SIP inverse (AP, BP) is fitted too, so other programs read the WCS as @Graph does.</li>
 <li>The blind solve is astrometry.net's own: its service matches the star positions against its index of the sky and returns its WCS, which @Graph reads as it reads any FITS header.</li>
 </ul>
@@ -5305,7 +5365,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Overscan: Region</td><td>BIASSEC</td><td>The overscan strip: from the header's BIASSEC, Typed in FITS notation such as [2049:2080,1:4128], or None. It must span every row. When a header's doesn't, the window says so, and choosing Typed starts from a corrected one.</td></tr>
 <tr><td>Fit a polynomial of degree</td><td>Off</td><td>Subtracts a smooth fit to the rows' overscan values instead of each row's own.</td></tr>
 <tr><td>Trim: Keep</td><td>TRIMSEC</td><td>The part of the frame kept: from the header's TRIMSEC (else DATASEC), Typed, or None (the whole frame).</td></tr>
-<tr><td>Gain</td><td>From the header</td><td>Electrons per ADU, from GAIN or EGAIN, or Typed. A typed gain is written into the calibrated frames. Some cameras write a nominal value whatever their setting, so type the measured gain if you know it.</td></tr>
+<tr><td>Gain</td><td>From the header</td><td>Electrons per ADU, from the header's EGAIN, else its GAIN, or Typed. Capture programs such as ASIAIR, N.I.N.A. and SharpCap write the camera's gain setting in GAIN and the electrons per ADU in EGAIN; the window says which it used, and when a GAIN with no EGAIN looks like a gain setting. A typed gain is written into the calibrated frames. Some cameras write a nominal value whatever their setting, so type the measured gain if you know it.</td></tr>
 <tr><td>Convert the lights to electrons</td><td>Off</td><td>Multiplies the calibrated lights by the gain; their GAIN becomes 1.</td></tr>
 <tr><td>Scale darks by exposure</td><td>On</td><td>Subtracts the master dark scaled to each frame's exposure. It needs bias frames or an overscan, because a raw dark holds the bias level too, which doesn't grow with exposure. Without either, each frame uses the dark nearest its exposure, unscaled.</td></tr>
 <tr><td>Replace flat values below</td><td>Off (0.1)</td><td>Raises tiny flat values, such as in dark corners, to the minimum before dividing by them. The window suggests it when the master flat has values that would give huge or infinite results.</td></tr>
@@ -5381,7 +5441,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Add the frames: click Add Files… or Add Folder… (its subfolders too), or drop them on the window. Frames are listed in the order they were taken. Bias, dark and flat frames, masters and stacks aren't added.</li>
 <li>Click Measure and Align. Every frame is measured: its stars, their sharpness (FWHM, in pixels) and roundness, the sky's background level and its noise. The reference frame, marked with a star, is the one with the smallest weighted FWHM (sharp, with many stars). Every other frame is aligned to it.</li>
 <li>Read the table. A frame set aside is unticked and says why in orange: its stars didn't match, they are blurred, there are few of them (cloud), or its background is bright (the Moon, haze, dawn). Each frame is compared with the other frames of its filter; a color camera's frames are compared by their green. Tick or untick any frame yourself; the reference stays in.</li>
-<li>Check the settings at the right (see Settings). They are remembered between uses.</li>
+<li>Check the settings at the right (see Settings). They are remembered between uses; Restore Default Settings, at the end of them, brings back the defaults, the color picture's too.</li>
 <li>Click Stack… and choose a folder (New Folder makes one). If the frames haven't been measured and aligned yet, or the alignment settings changed, Stack… does that first. Each filter's frames are stacked, the summary goes to the Data Log, and the stacks open.</li>
 </ol>
 <p>To align to another frame, choose it under Reference and click Measure and Align (Stack… does it first).</p>
@@ -5395,7 +5455,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Interpolation</td><td>Lanczos-3</td><td>Lanczos-3 keeps stars sharpest, with their flux. Lanczos-3, Clamped (pictures) avoids dark rings around bright stars but adds a little to their flux. Also Bicubic, Bilinear and Nearest Pixel.</td></tr>
 <tr><td>Conserve flux</td><td>On</td><td>Keeps a star's total light when frames differ in scale (values × the change of pixel area).</td></tr>
 <tr><td>Combine by</td><td>Mean, with Rejection</td><td>Or Median, or Sum.</td></tr>
-<tr><td>Rejection, with Low (σ) and High (σ)</td><td>Winsorized Sigma Clipping, 3 and 3</td><td>How outlying values at a pixel are left out of the mean (see Rejection methods).</td></tr>
+<tr><td>Rejection, with Low (σ) and High (σ)</td><td>Winsorized Sigma Clipping, 3 and 3</td><td>How outlying values at a pixel are left out of the mean (see Rejection methods). Percentile Clipping has its own Low and High, fractions of the median (0.2 and 0.1), kept apart from the σ methods' limits.</td></tr>
 <tr><td>Normalization</td><td>Additive with Scaling</td><td>Additive with Scaling makes each frame's background and spread the reference's; Additive matches the background only; the Multiplicative ones divide instead. Or None.</td></tr>
 <tr><td>Statistics</td><td>IKSS</td><td>How background and spread are measured. Or Median and MAD (faster).</td></tr>
 <tr><td>Weights</td><td>Noise</td><td>How much each frame counts in the mean (see How Stacking Works). Also Star Count, Weighted FWHM and Equal.</td></tr>
@@ -5516,8 +5576,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Under Add to the light curve, check Comparison stars and click Open Light Curve. A comparison star whose curve isn't flat is variable: make it a check star or delete it, and measure the series again.</li>
 <li>To time the transit, go on to Time a Transit from One Night, below. To find a period from two transits or more, see Transit Search and Phase Fold.</li>
 </ol>
-<p>Measure Series needs a target and at least one comparison star. Changing an aperture or a setting clears the result, so measure the series again. The apertures and settings are saved with the image in its .@graph file, and a new image starts with the settings used last.</p>
-<p class="tip">Try it: in the Welcome window, More Samples › Transit Observation (FITS Frames), under Astronomy, makes a night's 160 frames of a made-up star field and opens them at Aperture Photometry with the target and four comparison stars already placed. Click Measure Series.</p>
+<p>Measure Series needs a target and at least one comparison star. Changing an aperture or a setting clears the result, so measure the series again; a series or frame still being measured when you change one is discarded when it ends, and the tab says so. The apertures and settings are saved with the image in its .@graph file, and a new image starts with the settings used last.</p>
+<p class="tip">Try it: in the Welcome window, More Samples › Transit Observation (FITS Frames), under Astronomy, makes a night's 160 frames of a made-up star field and opens them at Aperture Photometry with the target and four comparison stars already placed. Click Measure Series. Then, in the light curve's inspector, choose Toolkits › Astronomy › Transit Fit, type P (<em>d</em>) 2.8439, a/R★ 8.6 and b 0.4, choose Fixed u1, u2 with u1 0.44 and u2 0.24, and click Fit: T0 comes out near BJD_TDB 2461203.7799. The planet is made up, so no catalog lists these values; the tab's note gives them too.</p>
 <h4>Apertures</h4>
 <ul>
 <li>While Place apertures is on, clicks place apertures instead of selecting or drawing ROIs. When no star is found under a click, the aperture stays where you clicked and the tab says so.</li>
@@ -5550,7 +5610,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Sky</td><td>Sigma-clipped median (photutils)</td><td>How the sky per pixel is found from the annulus. Also Sigma-clipped mean; Mode, SExtractor (2.5 median − 1.5 mean); and AstroImageJ (2σ-rejected mean).</td></tr>
 <tr><td>Recenter on each star in every frame</td><td>On</td><td>Off: apertures stay where they were placed, moved only by the drift correction (Correct tab).</td></tr>
 <tr><td>Channel</td><td>The first</td><td>The channel measured, in an image with several.</td></tr>
-<tr><td>Detector › Gain</td><td>The header's GAIN or EGAIN; else 1 e⁻/ADU</td><td>Electrons per count. With 1 e⁻/ADU the errors are understated for most cameras.</td></tr>
+<tr><td>Detector › Gain</td><td>The header's EGAIN, else its GAIN; else 1 e⁻/ADU</td><td>Electrons per count. EGAIN comes first because capture programs such as ASIAIR, N.I.N.A. and SharpCap write the camera's gain setting in GAIN; a note says which was used, and when a GAIN with no EGAIN looks like a gain setting. With 1 e⁻/ADU the errors are understated for most cameras.</td></tr>
 <tr><td>Detector › Read noise</td><td>RDNOISE, READNOIS or RDNOIS; else 0</td><td>In electrons per pixel.</td></tr>
 <tr><td>Detector › Dark current</td><td>DARKCUR; else 0</td><td>Electrons per pixel per second. It adds noise even when the dark was subtracted.</td></tr>
 <tr><td>Detector › Saturation</td><td>SATURATE or SATLEVEL</td><td>A star whose peak reaches it is flagged. With none, integer frames take the 2ⁿ − 1 ceiling their values reach (4095 for 12-bit data), and the Data Log says so.</td></tr>
@@ -5783,7 +5843,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tbody>
 <tr><td>The Data Log or a text window</td><td>Select a table (one group per column, tabs or commas between the columns, an optional header row) and choose Text Tools › Statistics… (⌘T).</td></tr>
 <tr><td>A Spreadsheet window</td><td>Click Data Statistics. Select cells first to analyze only those.</td></tr>
-<tr><td>A chart</td><td>On the inspector's Statistics tab, click Open Full Statistics Window. The window is linked to the chart (see Statistics on a Chart › Linked to a Chart), and each chart has one: clicking again brings it forward.</td></tr>
+<tr><td>A chart</td><td>On the inspector's Statistics tab, click Open Full Statistics Window. The window is linked to the chart (see Statistics on a Chart › Linked to a Chart), and each chart has one: clicking again brings it forward. The window compares each group's individual values, so on a chart with one value (or a mean) per category the button is off, and the tab says why.</td></tr>
 <tr><td>A Graph window</td><td>On a Pharmacology tab that fits curves, click Open Full Statistics Window, which opens on a copy of the curves' data. For other measurements, select their table in the Data Log and press ⌘T.</td></tr>
 </tbody>
 </table></div>
@@ -6109,7 +6169,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td>Trend</td><td>None (any shape), the default: each group has its own mean at every condition. Linear trend, Quadratic trend or Cubic trend fits that curve to each group instead (orthogonal polynomials over the condition values), with fewer parameters and so more power when the profiles are smooth. The interaction then compares the groups' curve coefficients beyond the level.</td></tr>
-<tr><td>Covariance</td><td>Unstructured (MMRM), the default: every condition has its own variance and every pair its own correlation, so the tests hold whatever the true pattern. Random intercept: each subject has its own level. Random intercept + slope: its own linear trend too. Random intercept + AR(1): residuals correlated as ρ^(lag), fading with distance. The result shows the AIC of each structure that can be fitted (none when values past a limit are fitted), and names another structure when it fits clearly better.</td></tr>
+<tr><td>Covariance</td><td>Unstructured (MMRM), the default: every condition has its own variance and every pair its own correlation, so the tests hold whatever the true pattern. Random intercept: each subject has its own level. Random intercept + slope: its own linear trend too. Random intercept + AR(1): residuals correlated as ρ^(lag), fading with distance. The result shows the AIC of each structure (none when values past a limit are fitted), marks a structure that couldn't be fitted or used as such, and names another structure when it fits clearly better.</td></tr>
 <tr><td>Spreads</td><td>Assumed equal, the default: one covariance for every group. May differ, the repeated-measures counterpart of Welch's test: each group has its own residual SD or, with Unstructured, its own covariance. Choose it from the design, such as a treatment expected to change the variability.</td></tr>
 <tr><td>Fit on a log scale</td><td>Off by default. Fits the natural logs of the values, for data where effects multiply and spreads grow with the mean. Means read as geometric means and differences as ratios (1 is no difference). Every value must be above zero, and standardized effect sizes aren't offered.</td></tr>
 <tr><td>Fit values past a limit</td><td>Off by default. See Values past a limit, below.</td></tr>
@@ -6173,7 +6233,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>A second level, repeated measures in a long table, and the brackets a chart draws from this model are described under Statistics on a Chart › Values from the Same (Clustered Data).</li>
 </ul>
 <h4>The chart</h4>
-<p>With the Split-plot or Mixed model design, Make Chart opens a repeated-measures chart linked to this window, and the button then reads Show Chart. In a window opened from a chart of the same table, choosing either design turns that chart into the profile instead (Undo in the chart turns it back). The chart's brackets come from this model, its Statistics tab shows a MIXED MODEL zone in place of Compare, and the settings are shared both ways (see Statistics on a Chart › Repeated Measures by Group).</p>
+<p>With the Split-plot or Mixed model design, Make Chart opens a repeated-measures chart linked to this window, and the button then reads Show Chart. It draws one line per group, so it needs a group column and 2 or more conditions: with None (one group) or one value per row it is off, and a line under the group column says why. In a window opened from a chart of the same table, choosing either design turns that chart into the profile instead (Undo in the chart turns it back). The chart's brackets come from this model, its Statistics tab shows a MIXED MODEL zone in place of Compare, and the settings are shared both ways (see Statistics on a Chart › Repeated Measures by Group).</p>
 <h4>Method</h4>
 <ul>
 <li>Fitting: REML, as R's mmrm (Unstructured), lme4 (Random intercept, + slope) and nlme (+ AR(1)) fit it.</li>
@@ -6576,7 +6636,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>The &quot;Will run: …&quot; line names the model, fitted by REML with Satterthwaite df: in lme4's notation, value ~ category + (1 | source). The numbers equal those of the Statistics window's Mixed model with one value column (see Tests › Linear Mixed Model).</li>
 <li>Each bracket shows the effect size with its CI, and the <em>p</em> for the difference in model-based means. With 3 or more categories both are simultaneous over the comparisons (single-step, from the multivariate <em>t</em>).</li>
 <li>The Chart Legend states the model, the ICC (the share of the variance that lies between sources) and the counts of values and sources. With 3 or more categories, Header › Omnibus test adds the ICC and the counts above the brackets.</li>
-<li>Values from the same needs a table read as One Row per Value or Nested, and Compare set to Means. It compares the categories of one series, and can't be combined with Within category or 0/1 data; the Statistics tab says why.</li>
+<li>Values from the same needs a table read as One Row per Value or Nested, or one column per category with a column set to Where each row came from (Data Layout), and Compare set to Means. It compares the categories of one series, and can't be combined with Within category or 0/1 data; the Statistics tab says why.</li>
 </ul>
 <h5>Effect size and Spreads</h5>
 <ul>
@@ -6726,7 +6786,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <thead><tr><th>Control</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td>Use adjusted <em>p</em>-value for y-axis and thresholds</td><td>On by default. Turn it off to plot and threshold the unadjusted <em>p</em>-values. The Y axis title follows the choice (&quot;-Log10(Adjusted P-value)&quot; or &quot;-Log10(P-value)&quot;) unless you typed your own.</td></tr>
-<tr><td>Fold change</td><td>A feature is Up or Down only when its |log₂ fold change| is at or above this value (1 by default, a 2-fold change; 0 to 5)…</td></tr>
+<tr><td>|log₂ FC|</td><td>A feature is Up or Down only when its |log₂ fold change| is at or above this value (1 by default, a 2-fold change; 0 to 5)…</td></tr>
 <tr><td>Significance</td><td>…and its <em>p</em>-value is below this one (0.05 by default; 0.001 to 0.2).</td></tr>
 <tr><td>Up, Down, N.S., Size, Opacity</td><td>The three categories' colors, and the points' size and opacity.</td></tr>
 </tbody>
@@ -6877,7 +6937,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <thead><tr><th>Control</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td>Swap Rows and Columns</td><td>Exchanges features and groups.</td></tr>
-<tr><td>Order Groups by Similarity, Order Features by Similarity</td><td>Puts similar groups or features side by side, by hierarchical clustering (complete linkage, Euclidean distance) of their colors as drawn, as Seurat orders groups (Hao et al. 2024). Each is a one-time reorder, undone with ⌘Z; no tree is drawn.</td></tr>
+<tr><td>Order Groups by Similarity, Order Features by Similarity</td><td>Puts similar groups or features side by side, by hierarchical clustering (complete linkage, Euclidean distance) of their colors as drawn, as Seurat orders groups (Hao et al. 2024). Each is a one-time reorder, undone with ⌘Z; no tree is drawn. Each needs 3 or more groups (or features): with fewer its button is off, and the panel says why, as it says when the order already is the similarity order.</td></tr>
 <tr><td>Hide dots below size</td><td>Draws no dot for a size below this, in the size values' units, such as 5 for 5% (0 by default).</td></tr>
 <tr><td>Hide features and groups with no dots</td><td>Leaves out every feature and group whose sizes are all zero, missing or below that size (off by default). A note says how many are hidden; the table and exports keep them.</td></tr>
 <tr><td>Scale each feature (<em>z</em>-score)</td><td>On by default: each feature is colored by its <em>z</em>-score across the groups (SD with <em>n</em> − 1), clipped at ±2.5, on the Low, Mid and High colors centered on 0, so it shows where a feature is high or low whatever its level. Off: the values themselves, from light (Low values) to dark (High values). A feature with fewer than 2 values, or the same value in every group, has no <em>z</em>-score and is drawn gray.</td></tr>
@@ -7086,8 +7146,9 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Read the report at the bottom of the window. Click Save Report… to save its text, Save Table as CSV… to save its tables, or Show Saved Files to see the new files in the Finder.</li>
 </ol>
 <ul>
-<li>You can keep working in other windows during a run. Stop (⌘.) ends the run: the file under way stops at its next check (a file stopped partway reports nothing), and the rest are listed as not processed.</li>
+<li>You can keep working in other windows during a run. Stop (⌘.) ends the run: the file under way stops at its next check (a file stopped partway reports nothing; detection and the E-Phys analyses finish the file first), and the rest are listed as not processed.</li>
 <li>A file that can't be read or measured is reported as failed, with the reason, and the run goes on.</li>
+<li>A file that is measured but gives nothing (no fit, no events, nothing between the cursors) is counted as found nothing, not as completed. The report and the CSV's File and Status table give the reason.</li>
 </ul>
 <h4>Choosing Files</h4>
 <ul>
@@ -7120,7 +7181,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Microscopy</td><td>Protocols only: Shading Correction, Debayer, Subtract Background, Frame Quality, Registration, Channel Alignment, Average Frames</td><td>Imaging</td></tr>
 <tr><td>Pharm</td><td>Dose–Response, Initial Rates, Pharmacokinetics (NCA), qPCR Amplification</td><td>Curves on a Graph</td></tr>
 <tr><td>Pharm</td><td>Protocols only: Gel / Blot Lanes, Plate Map</td><td>Gels and Blots › Automate Gel / Blot Lanes; Plate Maps › Automate Plate Maps</td></tr>
-<tr><td>Bio</td><td>ECG / HRV, ECG Intervals, EEG Band Power, EMG Envelope &amp; Bursts, Respiration</td><td>Biosignals: ECG, Breathing, EEG and EMG</td></tr>
+<tr><td>Bio</td><td>ECG / HRV, ECG Intervals, EEG Band Power, EMG Envelope, Respiration</td><td>Biosignals: ECG, Breathing, EEG and EMG</td></tr>
 <tr><td>Spectra</td><td>Peak Fitting. Batch only: Apply Wavelength Solution. Protocols only: Calibrate Wavelengths.</td><td>Spectra on a Graph</td></tr>
 <tr><td>Flow</td><td>Population Statistics</td><td>Flow on X-Y Graphs</td></tr>
 <tr><td>Astro</td><td>Transit Search, Transit Fit</td><td>Transit Search and Phase Fold; Aperture Photometry and Transit Fit</td></tr>
@@ -7130,7 +7191,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </table></div>
 <ul>
 <li>In Batch, the Modify and Signal operations, LFP Power Spectral Density, Apply Wavelength Solution and Convert Format save a new file for each input. The others add a table for each file to the report; VI / IV Plot and Firing Properties can also save each plot or F–I curve as a .@graph file.</li>
-<li>Batch measures every sweep of each file, not only the sweeps a window would show. The Bio operations measure every sweep of the channel named. Firing Properties searches every sweep for spikes, including those of a group hidden in a saved graph, as Toolkits › Electrophysiology › Firing Properties does.</li>
+<li>Batch measures every sweep of each file, not only the sweeps a window would show. The Bio operations measure every sweep of the channel named. Firing Properties searches every sweep for spikes, including those of a group hidden in a saved graph, as Toolkits › Electrophysiology › Firing Properties… does.</li>
 <li>The Pharm, Bio, Spectra, Flow and Astro measurements run their inspector tab's calculation and give the table the tab writes. All but Bio's read X-Y files.</li>
 <li>Aperture Photometry and the other Protocols-only tools have no Batch operation. Gel / Blot Lanes can measure a folder of images itself (see Gels and Blots › Automate Gel / Blot Lanes).</li>
 <li>Competition binding isn't offered by the Dose–Response operation or step, since it needs each file's labeled ligand and its <em>K</em><sub>d</sub>. Fit it in the Dose–Response tab.</li>
@@ -7140,7 +7201,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <div class="table"><table>
 <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>Channel name</td><td>Blank</td><td>Blank measures every channel for the fits, Peak Measurement, Cursor Measurement and AP Detection, and the first channel for Synapse Detection and the Bio operations. Type a name as Show Channels lists it (the unit can be left off; an unnamed channel is &quot;Channel 2&quot;, say) to measure only that channel's sweeps, so a threshold in its unit applies to it alone. A file without the channel fails, with its list of channels.</td></tr>
+<tr><td>Channel name</td><td>Blank</td><td>Blank measures every channel for the fits, Peak Measurement and Cursor Measurement, every membrane potential for AP Detection (as the panel's Membrane potentials), and the first channel for Synapse Detection and the Bio operations. Type a name as Show Channels lists it (the unit can be left off; an unnamed channel is &quot;Channel 2&quot;, say) to measure only that channel's sweeps, so a threshold in its unit applies to it alone. A file without the channel fails, with its list of channels.</td></tr>
 <tr><td>Range</td><td>Full sweep</td><td>Or Between two times: From (ms) and to. For the fits, Peak Measurement and AP Detection.</td></tr>
 <tr><td>Junction potential</td><td>As each graph opens</td><td>For the operations that read membrane potential. The default measures each file with the correction its own graph opens with (Settings' default for a recording, a saved graph's own setting), so the numbers match each graph's panel. Or choose Not corrected, or Corrected by and a value for every file.</td></tr>
 <tr><td>Correct the voltage axis for Rₛ</td><td>As each saved graph sets it</td><td>IV Plot only. By default a saved graph whose Rₛ panel corrects its IV Plot uses its own Rₛ, and a recording is not corrected. Measured in each file finds Rₛ from each file's test pulse, as the Rₛ panel's Measure automatically does; a file whose Rₛ can't be measured fails. Or choose One value for every file, or Not corrected.</td></tr>
@@ -7163,13 +7224,13 @@ sub { font-size: 0.75em; line-height: 0; }
 <h5>Synapse Detection</h5>
 <ul>
 <li>Events go sets the direction. By default a current goes down (an inward EPSC) and anything else up.</li>
-<li>Spontaneous: choose the Method (Threshold, Template or Deconvolution) and its threshold. A channel's sweeps are joined into one recording, as in the panel's Continuous mode (sweep by sweep when their sample rates differ), and the frequency is the events divided by the time searched. The table has the same columns for every file, even one with no events (see Synapse Detection › Synaptic Summary).</li>
+<li>Spontaneous: choose the Method (Threshold, Template or Deconvolution) and its threshold. A blank amplitude threshold takes the channel's unit default, as the panel does: 10 pA on a current, 1 mV on a voltage. A channel's sweeps are joined into one recording, as in the panel's Continuous mode (sweep by sweep when their sample rates differ), and the frequency is the events divided by the time searched. The table has the same columns for every file, even one with no events (see Synapse Detection › Synaptic Summary).</li>
 <li>Evoked: type the Pulse times (ms, as the graph's X axis shows them, separated by commas) and the Onset threshold (in baseline SDs, 4 by default, or in the channel's unit with In baseline SDs unchecked). Choose the Stimulation type, which sets how long after each pulse to search, and set Ignore after pulse (1 ms by default). The report gives the panel's Per-Pulse Summary, a row per pulse.</li>
 <li>Charge is measured only on a current channel; on any other, the report leaves it out and says why. Evoked charge is integrated over a fixed Window after each pulse (50 ms by default) unless you choose onset to return.</li>
 <li>Settings not shown are as the Synapse Detection panel starts (see Synapse Detection).</li>
 </ul>
 <h5>Peak Measurement</h5>
-<p>Peak Measurement has the Peaks panel's settings (see Measuring &amp; Analysis › Peaks Panel: Peak Detection). For Which set to First or All, set the Threshold, Separate peaks by (50% of the threshold by default) and Min. spacing (0 ms by default: off). Area is a charge in pC on a current channel, and an area in the unit × s on any other.</p>
+<p>Peak Measurement has the Peaks panel's settings (see Measuring &amp; Analysis › Peaks Panel: Peak Detection). For Which set to First or All, set the Threshold, Separate peaks by (50% of the threshold by default) and Min. spacing (0 ms by default: off; on X-Y data, such as a spectrum, it is in the X unit). Area is a charge in pC on a current channel, and an area in the unit × s on any other.</p>
 <h5>Dose–Response</h5>
 <ul>
 <li>Check X is already log10(dose) when the doses are logarithms, as in the tab. Doses are also read as log10 when any is negative.</li>
@@ -7220,9 +7281,11 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Read each step's result under Results as it finishes. The tables also go to the Data Log, where every table names its window.</li>
 </ol>
 <ul>
-<li>A step that fails stops the run, and its message says why. Stop (⌘.) ends the run: the step under way stops at its next check and reports nothing, and the steps after it aren't run.</li>
+<li>A step that fails stops the run, and its message says why. Stop (⌘.) ends the run: most steps stop at their next check and report nothing, while detection and the E-Phys analyses finish first; the steps after it aren't run.</li>
+<li>A step that runs but finds nothing (no fit, no events, nothing between the cursors) is marked with an orange icon and the reason. The run goes on to the next step, and the line above Results names the steps that found nothing.</li>
+<li>If you edit the steps, choose another window or change that window's data after a run, Results are dimmed under &quot;The steps, the window or its data changed since this result: Run Protocol again.&quot;</li>
 <li>Changes a run makes to the chosen window's data are undone with ⌘Z in that window, a few at a time when fits, Detect Events or E-Phys steps come between them.</li>
-<li>File › Print… prints the steps and the last run's report.</li>
+<li>File › Print… prints the last run's own steps, the window it ran on and its report, with the same line when they have changed since. Before a run, it prints the steps.</li>
 </ul>
 <h4>What Each Step Does</h4>
 <ul>
@@ -7259,8 +7322,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Baseline Correction, Filter, Smoothing and Scale / Offset have a Channel (All channels, or one: then only its sweeps change) and Apply to: All sweeps (the default), Visible sweeps, Selected sweep, Selected group or All groups. Most other steps have the scope options of their on-screen tool.</li>
 <li>The fits, Peak Measurement, Cursor Measurement and AP Detection also have a Channel (All channels, or one: then only its sweeps within the scope are measured). A window without that channel stops the run, with its list of channels.</li>
 <li>Baseline Correction turns junction-potential correction off and sets the Y axis back to automatic, as the panel does. Measurements use the window's junction-potential correction, as the panels do.</li>
-<li>A Filter step starts at order 4, as the Filter panel does. An AP Detection step starts with the threshold method and dV/dt threshold set in Settings › Toolkits.</li>
-<li>Synapse Detection (Detect Events) detects spontaneous events on one channel, in every group of it the window shows (the panel searches the selected group; the two agree with one group per channel): Threshold, Template or Deconvolution, Continuous or Episodic, optionally within a window of each sweep. Its threshold is in the channel's unit as the window shows it; Template and Deconvolution take theirs in noise SDs. A template is set by its rise and decay times, so a saved protocol works on any recording. For evoked responses, use the panel or Batch Processing.</li>
+<li>A Filter step starts at order 4, as the Filter panel does; on X-Y data, which have no sample rate, only Boxcar, Median and Three-point run. A Smoothing step has a Window (ms) for recordings and a Window on X-Y data (points, 11 by default). An AP Detection step starts with the threshold method and dV/dt threshold set in Settings › Toolkits.</li>
+<li>Synapse Detection (Detect Events) detects spontaneous events on one channel, in every group of it the window shows (the panel searches the selected group; the two agree with one group per channel): Threshold, Template or Deconvolution, Continuous or Episodic, optionally within a window of each sweep. Its threshold is in the channel's unit as the window shows it, and a new step starts from that unit's default, as the panel does; Template and Deconvolution take theirs in noise SDs. A template is set by its rise and decay times, so a saved protocol works on any recording. For evoked responses, use the panel or Batch Processing.</li>
 <li>Cursor Measurement measures between the times saved in the step. The window's cursors aren't moved.</li>
 <li>The E-Phys steps measure the episodes the window shows, as the Toolkits menu commands do; Firing Properties still searches every sweep for spikes. The Pharm, Spectra, Flow and Astro measurements read every sweep's X and Y data, whatever the window shows, and the Bio steps measure the channel picked (the first when none is picked).</li>
 <li>A VI / IV Plot step corrects the IV axis for Rₛ when its window does. For a window that records only the response and has no protocol, the step can hold the first step, the increment, the holding level and, optionally, the times.</li>
@@ -7273,7 +7336,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>A step that opens a new window (Sample Rate, Integrate, Differentiate, Average Sweeps, Normalize Sweeps, Align Peaks, VI / IV Plot, LFP Power Spectral Density, Calibrate Wavelengths) has a Later steps run on choice, in its editor and beside it in the list. Then: this window, the default, keeps the later steps on the window chosen under Run. Then: new window makes them work on the result instead, for example Decimate → Filter → Detect Events on the decimated data. The list marks those steps &quot;→ new window of step N&quot;.</li>
 <li>A new window from Sample Rate, Integrate, Differentiate, Average Sweeps or Normalize Sweeps shows its source's times and keeps its X shift, cursors and X zoom, so the same times work on either window. After Align Peaks, 0 is the peak.</li>
 <li>A new window that the run goes on in opens when the run ends, already showing what the later steps did. Those changes have no Undo there (close the window to discard them), and the window chosen under Run keeps its own data.</li>
-<li>A VI / IV plot or a power spectrum isn't a recording. On one, only Linear Fit, Curve Fit, Exponential / Formula Fit, Peak Measurement and the toolkit steps that read X and Y can run, over the whole plot (it has no cursors). The list marks any other step after it in orange, and the run stops there with a message.</li>
+<li>A VI / IV plot or a spectrum (a power spectrum, or the spectra Calibrate Wavelengths makes) isn't a recording. On one, only Linear Fit, Curve Fit, Exponential / Formula Fit, Peak Measurement and the toolkit steps that read X and Y can run, over the whole plot (it has no cursors). The list marks any other step after it in orange, and the run stops there with a message.</li>
 </ul>
 <p class="top"><a href="#contents">Back to Contents</a></p>
 </section>
@@ -7283,7 +7346,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <h3>Turn On the Assistant and Ask a Question</h3>
 <ol>
 <li>In Settings › AI Assistant, check Enable AI Assistant.</li>
-<li>Choose Window › Open AI Assistant, or press ⌥⌘I from any window. The command is in the View menu too. The assistant opens in its own window, which you can keep beside your data.</li>
+<li>Choose Window › Open AI Assistant, or press ⌥⌘I from any window. The command is in the View menu too. The assistant opens in its own window, which you can keep beside your data. While the assistant is turned off, the item reads Turn On AI Assistant… and opens Settings › AI Assistant.</li>
 <li>At the top of the window, choose who answers in the AI service menu, and a model in the menu beside it (see Choosing Who Answers Your Questions).</li>
 <li>For Claude, ChatGPT, Gemini or Grok, click Get an API Key, create a key on that company's page, paste it into the field and click Save Key. Apple Private Cloud Compute needs no key.</li>
 <li>Read the consent sheet and click Allow (see Opting In to Data Sharing).</li>
@@ -7304,8 +7367,8 @@ sub { font-size: 0.75em; line-height: 0; }
 </table></div>
 <ul>
 <li>The model menu trades capability against speed and cost. It runs from that company's most capable model, which costs the most and can take minutes on a hard question, to the one marked &quot;faster, cheaper&quot;, the default, which handles most questions. Choose one above it for harder ones.</li>
-<li>Changing the model starts a new conversation. Switching to another service sets the conversation aside and brings it back when you switch back.</li>
-<li>Settings › AI Assistant › Default Backend sets the service (Backend) and Model the window starts with the first time you open it after launching @Graph. Until you choose one, it is Apple Private Cloud Compute, which is free, on a Mac that can use it, and Claude otherwise.</li>
+<li>Changing the model starts a new conversation: with a conversation on screen, @Graph asks first, and offers to copy it. The model menu is dimmed while a request runs. Switching to another service sets the conversation aside and brings it back when you switch back.</li>
+<li>Settings › AI Assistant › AI Service at Launch sets the AI service and Model the window starts with the first time you open it after launching @Graph. Until you choose one, it is Apple Private Cloud Compute, which is free, on a Mac that can use it, and Claude otherwise.</li>
 </ul>
 <h4>Where the model lists come from</h4>
 <ul>
@@ -7322,7 +7385,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>The first time you use a service, Apple Private Cloud Compute included, a consent sheet appears; nothing is sent until you click Allow. After that, @Graph also asks the service for its list of models; that request carries only your key (see Where the model lists come from). It lists:</p>
 <ul>
 <li>Provider: the company that receives the data.</li>
-<li>Data sent: your questions, and what the assistant's tools read to answer them: measurements, statistics and detected events from your open windows and files, and, when a tool reads one, a window's contents (a spreadsheet's cells, a text editor's text, a trace, a spike list). Window titles, and the names and paths of files and folders the tools read; a path can include your macOS user name and the names of your folders. If Attach window screenshots is on (off by default; the checkbox is at the top of the AI Assistant window, and in Settings › AI Assistant as Attach window screenshots automatically), pictures of the windows it works with are sent as well (never to Private Cloud Compute).</li>
+<li>Data sent: your questions, and what the assistant's tools read to answer them: measurements, statistics and detected events from your open windows and files, and, when a tool reads one, a window's contents (a spreadsheet's cells, a text editor's text, a trace, a spike list). Window titles, and the names and paths of files and folders the tools read; a path can include your macOS user name and the names of your folders. If Attach window screenshots is on (off by default; the checkbox is at the top of the AI Assistant window, and in Settings › AI Assistant), pictures of the windows it works with are sent as well (never to Private Cloud Compute).</li>
 <li>Purpose: the data are used to generate the analysis on the provider's servers.</li>
 <li>Your API key: stored in the macOS Keychain and sent directly to the provider, never through an @Graph server (for Private Cloud Compute, that no key is needed).</li>
 <li>Retention: a summary of that provider's data-retention policy, which differs between providers (for example, Google may use data sent with a free Gemini key to improve its products, but not with a paid key). Some of a provider's models may carry longer retention or other terms than its usual ones (Anthropic's Fable models always keep requests for 30 days); the provider's model pages say which.</li>
@@ -7368,7 +7431,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>The Basic Tools at the top of the list are always on: listing open windows, screenshots, the Data Log, saving results to a file, and saving, exporting, duplicating and renaming windows.</li>
 <li>If you ask for something that needs a group that is off, the assistant tells you which one to turn on.</li>
 <li>A toolkit hidden in Settings › Toolkits hides its group too: it isn't listed under Tools and its tools aren't sent. The list ends with the hidden toolkits and a link to Settings › Toolkits. Show the toolkit again and its group comes back as you left it.</li>
-<li>When the window you were working in uses a toolkit's tools whose group is off (a FITS image, a gel, a Plate Map, Calibrate Frames or Stack Frames, or a graph showing a toolkit's tab or Rₛ correction), a line under Tools names them, with Turn On. Nothing is turned on until you click it.</li>
+<li>When the window you were working in uses a toolkit's tools whose group is off (a FITS image, a gel, a Plate Map, Calibrate Frames or Stack Frames, a Cytometry window, an image with a plate photo or colony count, or a graph showing a toolkit's tab or using Electrophysiology, for its corrections), a line under Tools names them, with Turn On. Nothing is turned on until you click it.</li>
 <li>Private Cloud Compute uses only a few groups at a time (see Using Apple Private Cloud Compute).</li>
 </ul>
 <h4>What a request costs</h4>
@@ -7435,7 +7498,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Each person gets a daily number of requests, and every round of tool calls counts as one. The window shows when you're near or at the limit, with Apple's options for raising it (Show Options), and the message at the limit says when it resets.</li>
 </ul>
 <h3>Voice Input</h3>
-<p>Click the microphone button to dictate a question. The text appears as you speak, and recording stops when you finish or click the button again. Transcription happens entirely on your Mac: in your Mac's language when the Mac can recognize it by itself, and otherwise in US English. A Mac with no microphone connected says so instead of recording. The button is off while a request is running.</p>
+<p>Click the microphone button to dictate a question. The text appears as you speak, after anything you had already typed, and recording stops when you finish, click the button again, or send the question. Transcription happens entirely on your Mac: in your Mac's language when the Mac can recognize it by itself, and otherwise in US English. A Mac with no microphone connected says so instead of recording. While a request is running, the button can only stop a dictation.</p>
 <h3>Saved Prompts</h3>
 <p>To save a question you ask often (&quot;Detect APs on the visible sweep and summarize&quot;), type it and click the filled star beside the input field. The star menu on the left lists saved prompts: pick one to put it in the input field, where you can edit or send it, or use Remove… to delete one.</p>
 <p class="tip">Check a surprising number from the AI Assistant as you would any other measurement.</p>
@@ -7510,7 +7573,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <thead><tr><th>Setting</th><th>Default</th><th>What it changes</th></tr></thead>
 <tbody>
 <tr><td>Dark background</td><td>On</td><td>New graph windows open with a black background and white axes (on) or a white background and black axes (off). Changing it also updates open graph windows.</td></tr>
-<tr><td>Sweep color palette</td><td>Rainbow</td><td>The colors overlaid sweeps take while a graph's &quot;Use … spectrum for overlaid sweeps&quot; option (Plot Style) is on: Rainbow (red through the spectrum to purple), Warm (red → orange), Cool (cyan → blue), Monochrome (white → gray) or Viridis (purple → blue → green → yellow). Open graphs change at once.</td></tr>
+<tr><td>Sweep color palette</td><td>Rainbow</td><td>The colors overlaid sweeps take while a graph's &quot;Use … spectrum for overlaid sweeps&quot; option (Plot Style) is on: Rainbow (red through the spectrum to purple), Warm (red → orange), Cool (cyan → blue), Monochrome (white → gray on a dark background, black → gray on a light one) or Viridis (purple → blue → green → yellow). Open graphs change at once.</td></tr>
 <tr><td>Default sweep line width</td><td>1 pt (0.5–5 pt)</td><td>The line width new sweeps start with.</td></tr>
 <tr><td>Default axis line width</td><td>2.5 pt (0.5–5 pt)</td><td>The axis line width of new graphs.</td></tr>
 <tr><td>Default sweep line color, Default sweep symbol color</td><td>The built-in colors</td><td>The colors a new sweep starts with when the spectrum option is off. While it is on, the palette decides. Reset returns to the built-in color.</td></tr>
@@ -7536,8 +7599,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <tbody>
 <tr><td>Enable JP correction by default</td><td>Off</td><td>New graph windows open with junction potential correction on, and the JP Correction button in the status bar highlighted.</td></tr>
 <tr><td>Default JP value (mV)</td><td>12 mV (−100 to 100 mV)</td><td>The junction potential new windows start with, whether or not correction starts on. It is subtracted only from channels that look like a membrane potential. Typical patch-clamp values are 5–15 mV.</td></tr>
-<tr><td>Default dV/dt threshold (mV/ms)</td><td>20 mV/ms</td><td>The rate-of-rise threshold that the AP Detection panel, Batch Processing and Protocol steps start with. 20 mV/ms is the Allen Institute IPFX's value; typical values are 10–50 mV/ms.</td></tr>
-<tr><td>Default threshold method</td><td>Derivative threshold</td><td>The method AP Detection opens with, and that new Batch Processing and Protocols steps start with (see AP Detection › Threshold methods).</td></tr>
+<tr><td>Default dV/dt threshold (mV/ms)</td><td>20 mV/ms</td><td>The rate-of-rise threshold that the AP Detection panel, Batch Processing and Protocol steps start with. 20 mV/ms is the Allen Institute IPFX's value; typical values are 10–50 mV/ms. The panel keeps a value you change in it; changing this setting puts the panel back on it. Firing Properties finds spikes with AP Detection's last settings, this value included.</td></tr>
+<tr><td>Default threshold method</td><td>Derivative threshold</td><td>The method AP Detection opens with, and that new Batch Processing and Protocols steps start with (see AP Detection › Threshold methods). As with the threshold, the panel keeps a method you choose in it until this setting changes, and Firing Properties uses it too.</td></tr>
 <tr><td>Fit the line through the origin</td><td>Off</td><td>Input resistance from VI and IV Plots: fits the line through (0, 0) rather than with its own intercept.</td></tr>
 <tr><td>Allow for noise with 5 or 6 steps</td><td>Off</td><td>VI Plot only: allows for noise when finding the linear range from 5 or 6 current steps.</td></tr>
 <tr><td>Flag outlier sweeps with a robust fit</td><td>On</td><td>Leaves out sweeps that lie far off a robust fit of the whole curve.</td></tr>
@@ -7560,7 +7623,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <div class="table"><table>
 <thead><tr><th>Setting</th><th>Default</th><th>What it changes</th></tr></thead>
 <tbody>
-<tr><td>Default Hardware: Camera, Objective</td><td>None selected</td><td>The camera and objective the Microscopy Calculator opens with. Choosing others in the Calculator leaves these defaults as they are.</td></tr>
+<tr><td>Default Hardware: Camera, Objective</td><td>None selected</td><td>The camera and objective the Lab Tools › Microscopy Resolution calculator opens with. Choosing others in the calculator leaves these defaults as they are.</td></tr>
 <tr><td>Color Cameras: Each exposure opens as</td><td>One channel</td><td>How a color camera's exposure in an ND2 or CZI file opens. One channel: its red, green and blue added together, shown in the color that holds its signal, or in gray when none does (DIC, brightfield). Red, green and blue channels: its three colors separately, for a stained brightfield image whose colors are the data. Applies to files opened afterward.</td></tr>
 </tbody>
 </table></div>
@@ -7609,8 +7672,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <thead><tr><th>Setting</th><th>Default</th><th>What it changes</th></tr></thead>
 <tbody>
 <tr><td>Enable AI Assistant</td><td>Off</td><td>Turns on the AI Assistant window and menu (⌥⌘I).</td></tr>
-<tr><td>Default Backend: Backend, Model</td><td>Apple Private Cloud Compute where the Mac can use it, otherwise Claude</td><td>The Backend the AI Assistant starts with, and its Model when it offers more than one. Changing it doesn't change a conversation already open. Private Cloud Compute is free and needs macOS 27 or later with Apple Intelligence.</td></tr>
-<tr><td>Data Sharing: Attach window screenshots automatically</td><td>Off</td><td>Sends the AI Assistant a picture of each window it works with, not just the numbers.</td></tr>
+<tr><td>AI Service at Launch: AI service, Model</td><td>Apple Private Cloud Compute where the Mac can use it, otherwise Claude</td><td>The AI service the AI Assistant window starts with the first time you open it after launching @Graph, and its Model when it offers more than one. Changing it doesn't change a conversation already open, or the window's own menus. Private Cloud Compute is free and needs macOS 27 or later with Apple Intelligence.</td></tr>
+<tr><td>Data Sharing: Attach window screenshots</td><td>Off</td><td>Sends the AI Assistant a picture of each window it works with, not just the numbers.</td></tr>
 </tbody>
 </table></div>
 <ul>
@@ -7758,7 +7821,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <h4>Heart Rate and RR Interval</h4>
 <p>Converts between heart rate (beats/min) and the RR interval (ms): HR = 60000 / RR. Type the rate in beats/min, bpm or /min.</p>
 <h4>QTc</h4>
-<p>Corrects a QT interval for heart rate, from the QT interval and RR interval in ms, with the corrections the ECG / HRV tab's Intervals give the heart chosen under Heart (People to start).</p>
+<p>Corrects a QT interval for heart rate, from the QT interval and RR interval in ms, with the corrections the ECG / HRV tab's Intervals give the heart chosen under Heart (to start, Settings › Toolkits › Biosignals' Default heart, or People when that heart has no published QTc).</p>
 <div class="table"><table>
 <thead><tr><th>Heart</th><th>Corrections</th></tr></thead>
 <tbody>
@@ -8048,7 +8111,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>⌘Z</kbd> Undo: filtering, baseline, scale and offset, fits, Set X = 0, Rₛ and junction-potential correction, grouping, titles and units, style changes, ROIs and overlays, an image's display settings, and spreadsheet edits. To step back a zoom, double-click the plot</p>
 <p class="key"><kbd>⇧⌘Z</kbd> Redo</p>
 <p class="key"><kbd>⌘D / ⌘R</kbd> Fill Down / Fill Right: copy the selection's first row or column into the rest (spreadsheets)</p>
-<p class="key"><kbd>⌘F</kbd> Find…: the Data Log and Text Editors show a find bar; in this guide, ⌘F goes to its search field</p>
+<p class="key"><kbd>⌘F</kbd> Find…: the Data Log and Text Editors show a find bar; in this guide, ⌘F goes to its search field. It is off while a spreadsheet's cells have the focus, which it can't search</p>
 <p class="key"><kbd>⌥⌘F</kbd> Find and Replace…</p>
 <p class="key"><kbd>⌘G</kbd> Find Next. Find Previous is in Edit › Find, without a shortcut</p>
 <p class="key"><kbd>⌘E</kbd> Use Selection for Find</p>
@@ -8058,7 +8121,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>⇧⌘U</kbd> Show this User Guide, or hide it when it's in front</p>
 <p class="key"><kbd>⌘,</kbd> Settings…</p>
 <p class="key"><kbd>⌥⌘I</kbd> Open AI Assistant (after turning it on in Settings › AI Assistant)</p>
-<p class="key"><kbd>⌘I</kbd> Show / hide the inspector (Graph windows)</p>
+<p class="key"><kbd>⌘I</kbd> Show / hide the inspector (Graph, chart and image windows)</p>
 <p class="key"><kbd>⌘K</kbd> Show / hide cursors A and B (Graph windows)</p>
 <p class="key"><kbd>Tab / ⇧Tab</kbd> Step forward / back one sweep</p>
 <p class="key"><kbd>Space / ⇧Space</kbd> Add the next sweep to those shown / remove the last one added</p>
@@ -8101,13 +8164,16 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>⌥⌘P</kbd> Spectrum (PSD, or the periodogram of X–Y data) → new window</p>
 <h3>Graph Utilities</h3>
 <p class="key"><kbd>⌃⌘H</kbd> Convert to Histogram…</p>
+<p class="key"><kbd>⌃⌘M</kbd> Sweep Math: add, subtract, multiply or divide sweeps → new window</p>
 <p class="key"><kbd>⌥⌘C</kbd> Copy Style: copy the look of the front Graph, Chart or Image window</p>
 <p class="key"><kbd>⌥⌘V</kbd> Paste Style: apply the copied look to the front window of the same type</p>
 <h3>Image Windows</h3>
 <p class="key"><kbd>⌘S</kbd> Save the image as a .@graph file with its pixel data, ROIs, LUT, display range and analysis settings; it reopens without the original files</p>
 <p class="key"><kbd>⇧⌘K</kbd> Duplicate: a second view of the same image, with its ROIs and settings</p>
 <p class="key"><kbd>Space</kbd> Play / pause a time series; with one time point, step to the next ROI-trace sweep</p>
-<p class="key"><kbd>⌘= / ⌘− / ⌘0</kbd> Zoom in or out around the pointer, or back to fit (the ⌘-arrow keys zoom too)</p>
+<p class="key"><kbd>⌘= / ⌘− / ⌘0</kbd> Zoom in or out around the pointer, or back to fit, as View › Fit to Window does (the ⌘-arrow keys zoom too)</p>
+<p class="key"><kbd>⌘1</kbd> View › Actual Size (100%): one image pixel per screen point</p>
+<p class="key"><kbd>⌘I</kbd> Show or hide the inspector</p>
 <p class="key"><kbd>Pinch / two-finger double-tap</kbd> Zoom around the pointer; go between Fit and 100%</p>
 <p class="key"><kbd>Arrow keys, two-finger scroll</kbd> Pan the zoomed image</p>
 <p class="key"><kbd>N (hold)</kbd> Show the other view, Show Native Image's or the image's own, while held</p>
