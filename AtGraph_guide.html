@@ -1067,7 +1067,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Data Points is shown for Bar / Dot, Horizontal Bar, Box Plot and Estimation Plot charts; Mean / Bar for Bar / Dot and Horizontal Bar; Error Bars for those two and Line.</p>
 <h5>Data Points</h5>
 <ul>
-<li>Style: Beeswarm, the default, moves each point sideways just enough to clear the others; where a group is too crowded for its column, the extra points overlap and a note on the chart says how many (Largest That Fits, below, sets a size at which they all fit). Jitter gives a small random sideways spread, Strip puts all points in one line, and None hides them (the default for 0/1 data).</li>
+<li>Style: Beeswarm, the default, moves each point sideways just enough to clear the others; where a group is too crowded for its column, the extra points overlap and a note says how many, in the chart window only (Largest That Fits, below, sets a size at which they all fit). Jitter gives a small random sideways spread, Strip puts all points in one line, and None hides them (the default for 0/1 data).</li>
 <li>Symbol and Point color: see Data Point Symbol. Size is 12 by default.</li>
 <li>Largest That Fits (with Beeswarm) sets Size to the largest, from 2 to 20 pt, at which every group's swarm fits its column at the chart's current size, so no points overlap; the line under it names the size. Where even 2 pt is too large, it sets 2 pt and says so. It is one undo step, and the size stays as set when the chart is resized: click it again to fit the new size.</li>
 <li>Opacity: strip points, and an Estimation Plot's, start out lighter the more of them share a column. Moving the slider sets the opacity exactly; Automatic Opacity brings the thinning back.</li>
@@ -1118,6 +1118,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>Title, Axis Labels and Tick Values hold each text and its font, size and color. An axis title starts as the table's column header (&quot;Dose (mM)&quot;); a title you typed is never overwritten when the data are read again.</li>
 <li>Rescale units automatically (Tick Values; on by default): when an axis title ends with a unit in parentheses or brackets, such as &quot;Current (nA)&quot;, the axis switches to the prefix that avoids long decimals or long numbers, and the title changes to match: 0.02 nA reads 20 pA. It works for V, A, s, Ω (or ohm), M, mol, <em>g</em>, L, Hz, S, F, W and <em>m</em>; other units are left alone. Only the axis changes: the data, the Range fields and all statistics keep the unit you typed.</li>
+<li>A time axis in seconds always reads in the unit that suits the range shown, whatever that setting: µs or ms when zoomed in, then s, min, h, and days for a range of 5 days or more. X values you type are read in the unit the axis shows; the data stay in seconds.</li>
 <li>Axes &amp; Grid: the axis, tick and grid colors and sizes, Dashed grid, Grid lines (5 by default) and Show grid. Show sample size (<em>n</em>) (on by default) writes each group's number of data points by its label.</li>
 <li>Labels and Shape (Pie): Labels sets what each wedge shows (None, Name, Value, Percent, Name + %, the default, or Name + Value) and the labels' look. Shape sets Inner radius (for a donut), Explode and the wedges' stroke.</li>
 <li>Appearance: the legend (see Legend); Legend font, also the font of the text a chart adds itself, such as brackets; Size, which also sets a Venn Diagram's counts (Text size when its legend is hidden); and Background. If a new background crosses from dark to light or back, @Graph offers to invert the foreground colors.</li>
@@ -1377,7 +1378,9 @@ sub { font-size: 0.75em; line-height: 0; }
 <h4>Set the Frame Interval and Z Step</h4>
 <ul>
 <li>Interval (Channels tab): the time between frames, in seconds, read from the file when it records one. It sets the time axis of the traces, the time readout, Real time playback and the movie clock. Type a value to set or correct it.</li>
-<li>A file with no interval (such as a plain multi-page TIFF or a folder of TIFFs) shows &quot;not set&quot;. Its traces are plotted against frame number, counted from 1. There is no time readout, Time Window baselines and Real time playback are unavailable, and movies play at 10 fps.</li>
+<li>The time readout beside the frame counter shows seconds, or minutes, hours or days for a long series, so a 12-hour time-lapse reads <em>t</em> = 4.9167 h rather than <em>t</em> = 17700.000 s.</li>
+<li>A folder of @Cam time-lapse TIFF images opens with each image's recorded time from the start as its time axis.</li>
+<li>A file with no interval (such as a plain multi-page TIFF or a folder of TIFFs from another program) shows &quot;not set&quot;. Its traces are plotted against frame number, counted from 1. There is no time readout, Time Window baselines and Real time playback are unavailable, and movies play at 10 fps.</li>
 <li>Uneven frames: when a file records each frame's time and the frames are not evenly spaced (cycles with a pause between them, or phases at different rates), each time point keeps its own recorded time for the time readout, baselines, traces, Send to Graph, CSV export and movies. The Interval field then shows the median interval, marked &quot;median&quot;. Typing another Interval replaces the recorded times with even spacing.</li>
 <li>Treat T-series as Z-stack (Channels tab, for a plain time series): makes every frame a Z slice of one time point, for a Z-stack saved without Z information, such as a folder of TIFFs.</li>
 <li>Treat Z-stack as T-series (for a Z-stack of one time point): the reverse, for a time-lapse saved as a plain stack. Set the Interval above it.</li>
@@ -1604,8 +1607,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <tbody>
 <tr><td>First N Frames</td><td>The first N frames (10 by default).</td></tr>
 <tr><td>Frame Range</td><td>The frames from one number to another, inclusive, numbered from 1 as in the frame counter.</td></tr>
-<tr><td>Time Window</td><td>The frames whose time lies between two times in seconds, ends included, with the first frame at 0 s. Unevenly spaced frames use their recorded times. It needs a frame interval.</td></tr>
-<tr><td>Sliding Percentile</td><td>For each frame, a low percentile (the 8th by default) of the frames within half the Window (30 s by default; in frames when there is no frame interval) on either side. F₀ then follows slow drift and photobleaching (Dombeck et al. 2007).</td></tr>
+<tr><td>Time Window</td><td>The frames whose time lies between two times in seconds, ends included, with the first frame at 0 s (0–5 s by default, or the first 5 frames when the frames are more than 1.25 s apart). Unevenly spaced frames use their recorded times. It needs a frame interval.</td></tr>
+<tr><td>Sliding Percentile</td><td>For each frame, a low percentile (the 8th by default) of the frames within half the Window (30 s by default, or 20 frame intervals when the frames are more than 1.5 s apart; in frames when there is no frame interval) on either side. F₀ then follows slow drift and photobleaching (Dombeck et al. 2007).</td></tr>
 </tbody>
 </table></div>
 <ul>
@@ -1635,7 +1638,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>A frame whose plane, or any Z slice of it, can't be read is a gap in the trace, and the Data Log counts them.</li>
 </ul>
 <h4>The Sweep Graph</h4>
-<p>After Measure, the graph below the playback controls shows one sweep for each ROI, in the ROI's color. With more than one channel, each channel of an ROI has its own dash pattern (the first solid). The Y axis follows the Sweep Mode: F (ADU), ΔF/F₀, ΔF (ADU) or Z-score, with a.u. in place of ADU for a calibrated file. The X axis is time, or the frame number when the file has no frame interval.</p>
+<p>After Measure, the graph below the playback controls shows one sweep for each ROI, in the ROI's color. With more than one channel, each channel of an ROI has its own dash pattern (the first solid). The Y axis follows the Sweep Mode: F (ADU), ΔF/F₀, ΔF (ADU) or Z-score, with a.u. in place of ADU for a calibrated file. The X axis is time, or the frame number when the file has no frame interval. A long series' time axis reads in minutes, hours or days rather than thousands of seconds (a time-lapse every 5 minutes for 12 hours reads 0 to 12 h); the values and Send to Graph stay in seconds.</p>
 <div class="table"><table>
 <thead><tr><th>To</th><th>Do this</th></tr></thead>
 <tbody>
