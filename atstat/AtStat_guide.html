@@ -422,7 +422,21 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Fill: point at a cell that holds something and drag one of the dots on its edges to copy it into the cells you drag over. Edit › Fill Down (⌘D) copies the top row of a selected block into the rest of it, and Fill Right (⌘R) its left column. Formulas move their references ($ parts stay fixed); values are copied as they are, without continuing a series.</li>
 <li>Transpose Table swaps rows and columns. Clear All, in red at the right of the toolbar, empties every cell.</li>
 <li>Undo (⌘Z) and Redo (⇧⌘Z) step through up to 50 changes. While you are typing in a cell, ⌘Z undoes the typing first.</li>
-<li>Edit › Find doesn't search cells: it is off while the spreadsheet's cells have the focus. To find a value, sort its column (Rows, Columns and Sorting, below).</li>
+</ul>
+<h3>Find a Value in the Cells</h3>
+<ol>
+<li>Click a cell of the spreadsheet, then choose Edit › Find › Find… (⌘F). A find bar opens above the cells.</li>
+<li>Type what you are looking for. The bar says how many cells match, such as 12 matches, or No matches.</li>
+<li>Press Return, or choose Edit › Find › Find Next (⌘G), to select the next match and scroll to it. The bar then says which match it is, such as 3 of 12.</li>
+<li>Press Shift-Return, or choose Edit › Find › Find Previous (⇧⌘G), to go back. After the last match, Find Next goes round to the first.</li>
+<li>Click Done or press Escape to close the bar.</li>
+</ol>
+<ul>
+<li>Find looks for the text anywhere in a cell, ignoring case. For only whole cells, or for the exact case, click the magnifying glass in the bar and choose Match Whole Cells or Match Case.</li>
+<li>It matches what each cell shows: a percent-formatted 0.026 is found as 2.6%. The column names above the cells aren't searched.</li>
+<li>Find Next starts from the selected cell and goes across each row, then down. Edit › Find › Use Selection for Find (⌘E) looks for the selected cell's text.</li>
+<li>The same find bar works in a chart's or a heatmap's Data window, where a heatmap's row names are searched too. A large table is searched in the background; the bar says Searching… until it is done.</li>
+<li>While you are typing in a cell, Find is off. Press Return or Escape first.</li>
 </ul>
 <h3>Rows, Columns and Sorting</h3>
 <ul>
@@ -495,7 +509,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Style the chart in the Chart tab's Plot Style, Axes &amp; Labels and Range panels (see Chart Settings), and add statistics on the Statistics tab.</li>
 </ol>
 <ul>
-<li>A first column of row numbers or labels (such as Cell, Subject or ID) labels the rows and is not charted. A chart holds up to 2,000 data points: a larger table isn't opened as a chart, and an edit in the Chart Data window that would pass the limit isn't made. Chart a summary (one mean per group) or a smaller part of the data.</li>
+<li>A first column of row numbers or labels (such as Cell, Subject or ID) labels the rows and is not charted. A chart holds up to 10,000 data points: a larger table isn't opened as a chart, and an edit in the Chart Data window that would pass the limit isn't made. Chart a summary (one mean per group) or a smaller part of the data.</li>
 <li>A chart made from a spreadsheet follows the sheet as you edit it (see Spreadsheets); one made from text keeps its own copy of the data. Click Data to Chart again for another chart.</li>
 <li>File › Duplicate (⇧⌘K) opens an unsaved copy of the front chart. Data Statistics, beside Data to Chart, opens the Full Statistics window on the spreadsheet's data, with no chart needed.</li>
 </ul>
@@ -570,6 +584,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </ol>
 <ul>
 <li>Undo here undoes only the table's edits. In the chart window, ⌘Z takes back changes to the chart's settings and leaves alone a data edit made since.</li>
+<li>A table that would be more than 50 columns wide, such as a row per group with more than 50 values, is shown with its rows and columns swapped, one column per group, and a note above the table says so. Transpose is then off. Edits, Paste and Undo work as usual, and the chart's data doesn't change.</li>
 <li>When an edit leaves rows out of the chart, a note in the window says how many and why. When the table can no longer be read as a chart, the chart keeps the data from before.</li>
 <li>A Kaplan-Meier table's columns are its fields (Time, Status, Group, Stratum), so they can't be inserted, deleted or renamed. To add a Stratum column, paste the whole table with the Paste button.</li>
 </ul>
@@ -1037,6 +1052,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Columns that hold only 2 distinct values between them, such as 0 and 1, open on Categorical, with the matching test marked ✦ and the counts filled in (three or more independent 0/1 columns open on the chi-square test of independence). A window opened from a Scatter opens on Correlation.</li>
 <li>The Descriptive table and Normality tests buttons, in the DATA zone of every analysis, show those tables at any time. The Descriptive table gives <em>n</em>, mean, SD, SEM, median, IQR, min, max, skewness, kurtosis and the mean's CI for each column. With Paired / Repeated measures data on, the Normality table adds what the test assumes normal: the paired differences, or the subject + condition residuals with 3 or more conditions.</li>
 <li>Once a result is showing, changing a setting re-runs it. Choosing another Analysis or Design clears the result until you click Determine Effect.</li>
+<li>While a new run works, the earlier result stays on screen, dimmed, under Running…. Cancel stops the run and keeps the earlier result as it was, marked if the settings or the data changed since it was made. Send to Data Log, Export Report… and File › Print… use the result on screen.</li>
 </ul>
 <h3>Compare Designs</h3>
 <p>Compare shows the zones described under Statistics: Overview › The Zones, with a Design picker at the top of TEST. What a design needs from the data (μ₀, the levels of the two factors, the group column) is set in DATA; μ₀ can be typed with a decimal point or a comma.</p>
@@ -1075,7 +1091,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>Lay the table out with one row per subject: a group column, as codes (0, 1, 2…) or labels that repeat (WT, KO), and one column per condition.</li>
 <li>In TEST, set Design to Mixed model (repeated measures). When the checked columns look like this layout, DATA offers the design with a Use button.</li>
-<li>In DATA, check the condition columns and choose the group under Group column (between-subjects factor). For one group measured repeatedly, choose None (one group): the result then compares the conditions.</li>
+<li>In DATA, check the condition columns and choose the group under Group column (between-subjects factor). For one group measured repeatedly, choose None (one group): the result then compares the conditions, and Make Chart draws the group's profile. A column that was the group, holding codes that repeat, is unchecked, since with None every checked column is a condition.</li>
 <li>If several subjects come from one source, choose its column under Values from the same (see Nested data, below).</li>
 <li>In TEST, set Trend, Covariance and Spreads, then click Determine Effect.</li>
 </ol>
@@ -1151,7 +1167,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Pairs within a source: on a chart of one column per category with a column saying where each row came from (Data Layout), turning on Paired / Repeated makes each row the second level within its source, so the values in one row count as one pair. Nested tables work the same way, row by row down each subcolumn.</li>
 </ul>
 <h4>The chart</h4>
-<p>With the Split-plot or Mixed model design, Make Chart opens a repeated-measures chart linked to this window, and the button then reads Show Chart. It draws one line per group, so it needs a group column and 2 or more conditions: with None (one group) or one value per row it is off, and a line under the group column says why. In a window opened from a chart of the same table, choosing either design turns that chart into the profile instead (Undo in the chart turns it back). The chart's brackets come from this model, its Statistics tab shows a MIXED MODEL zone in place of Compare, and the settings are shared both ways (see Statistics on a Chart › Repeated Measures by Group).</p>
+<p>With the Split-plot or Mixed model design, Make Chart opens a repeated-measures chart linked to this window, and the button then reads Show Chart. It draws each group's mean ± error bars at each condition, joined, with each subject's own line faint behind them; with None (one group) it draws one series, All subjects, and every subject's line. It needs 2 or more conditions, and with Split-plot a group column: with one value per row or fewer than 2 conditions it is off, and a line under the group column says why. In a window opened from a chart of the same table, choosing either design turns that chart into the profile instead (Undo in the chart turns it back), and choosing None or a group column later redraws it. The chart's brackets come from this model, its Statistics tab shows a MIXED MODEL zone in place of Compare, and the settings are shared both ways (see Statistics on a Chart › Repeated Measures by Group).</p>
 <h4>Method</h4>
 <ul>
 <li>Fitting: REML, as R's mmrm (Unstructured), lme4 (Random intercept, + slope) and nlme (+ AR(1)) fit it.</li>
@@ -1382,6 +1398,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <h4>The MIXED MODEL zone</h4>
 <ul>
 <li>Brackets: Each condition (the default) draws a bracket for each pair of groups at each condition. Rate of change draws one per pair, for their difference in slope (below).</li>
+<li>A profile of one group (made with None in the Full Statistics window) has no brackets, since they compare groups: the zone keeps Trend, Covariance and Values from the same, and the Full Statistics window's result compares the conditions.</li>
 <li>Trend, Covariance, Values from the same, Fit on a log scale, Fit values past a limit and Spreads set the model, as in the Full Statistics window (see The Full Statistics Window › Linear Mixed Model).</li>
 <li>Effect size, for Each condition: Hedges' <em>g</em>* (bias-corrected), the default, Cohen's <em>d</em>*, or Δ, the difference in the data's units. On a log scale the brackets show the ratio of the groups' geometric means; with values past a limit they show Δ, and <em>p</em> reads <em>p</em> ≈.</li>
 </ul>
@@ -1702,9 +1719,10 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>⌥⌘C</kbd> Copy Style: copy the look of the front chart</p>
 <p class="key"><kbd>⌥⌘V</kbd> Paste Style: apply the copied look to the front chart</p>
 <p class="key"><kbd>⌘D / ⌘R</kbd> Fill Down / Fill Right: copy the selection's first row or column into the rest (spreadsheets)</p>
-<p class="key"><kbd>⌘F</kbd> Find…: the Data Log and Text Editors show a find bar; in this guide, ⌘F goes to its search field. It is off while a spreadsheet's cells have the focus, which it can't search</p>
+<p class="key"><kbd>⌘F</kbd> Find…: the Data Log, Text Editors and spreadsheets show a find bar; in this guide, ⌘F goes to its search field. It is off while you type in a cell</p>
 <p class="key"><kbd>⌥⌘F</kbd> Find and Replace…</p>
-<p class="key"><kbd>⌘G</kbd> Find Next. Find Previous is in Edit › Find, without a shortcut</p>
+<p class="key"><kbd>⌘G</kbd> Find Next</p>
+<p class="key"><kbd>⇧⌘G</kbd> Find Previous</p>
 <p class="key"><kbd>⌘E</kbd> Use Selection for Find</p>
 <h3>View &amp; Help</h3>
 <p class="key"><kbd>⌘L</kbd> Show the Data Log, or hide it when it's in front</p>
