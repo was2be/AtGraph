@@ -98,6 +98,7 @@ em { font-style: italic; }
 <li>The toolbar has Live, Snapshot, a handle for dragging the live image into another app, Record and the zoom.</li>
 <li>The histogram under the image shows the brightness of the live image, and sets the display's black and white points.</li>
 <li>The sidebar's tabs hold the controls. Sections a camera can't use are hidden: a webcam-style camera shows only the controls it reports, and has no Trigger &amp; I/O tab.</li>
+<li>Drag the border between the image and the sidebar to widen the sidebar. @Cam remembers its width.</li>
 </ul>
 <table>
 <thead><tr><th>Tab</th><th>What it holds</th></tr></thead>
@@ -122,13 +123,14 @@ em { font-style: italic; }
 <p>@Cam works with webcam-style and machine-vision cameras, and with other cameras through a bridge.</p>
 <h3>Which Cameras Work</h3>
 <ul>
-<li><em>Webcam-style (UVC) cameras</em>: most inexpensive microscope cameras (C-mount and eyepiece cameras from AmScope, OMAX, Swift, ToupTek's UVC models and others) work like a webcam. They give 8-bit color, or grayscale (Image tab › Format). Their controls appear when the camera reports them; a value under an automatic mode is grayed out until that mode is off.</li>
+<li><em>Webcam-style (UVC) cameras</em>: most inexpensive microscope cameras (C-mount and eyepiece cameras from AmScope, OMAX, Swift, ToupTek's UVC models and others) work like a webcam. They give 8-bit color, or grayscale (Image tab › Format). Their controls appear when the camera reports them; a value under an automatic mode is grayed out until that mode is off. Auto exposure can also override Gain. When @Cam can only reach a camera through macOS, Auto exposure offers Continuous or Locked instead of Off: Locked holds the exposure the camera last chose.</li>
 <li><em>Machine-vision cameras</em> (USB3 Vision and GigE Vision, through the open-source Aravis library): full control of exposure, gain, black level, bit depth (8 or 16-bit), binning, region of interest, triggering and I/O lines. @Cam shows monochrome formats (Mono8 to Mono16, including the bit-packed Mono10p, Mono12p and Mono12Packed) and color: Bayer formats, packed or not, converted to 8-bit color (bilinear); RGB and BGR, with or without alpha and up to 16 bits a channel; and YUV and YCbCr (4:1:1, 4:2:2 and 4:4:4). Polarization cameras (a polarizer on each pixel, in groups of four) show the unpolarized image: each group is averaged into one pixel, at half the width and height, and the scale counts it as 2 × 2 binning. Older cameras that use GigE Vision 1.x names (ExposureTimeAbs, GainRaw and others) get the same controls; a setting a camera counts in its own steps is labeled (camera steps). The All Settings tab lists every feature the camera describes (Beginner, Expert or Guru).</li>
 <li><em>Teledyne Lumenera INFINITY cameras</em> with USB3 Vision firmware, such as the INFINITY8-2. See Switch an INFINITY Camera's Mode, below.</li>
 <li><em>The Mac's own camera</em> and an <em>iPhone</em> (Continuity Camera) work too, with the automatic settings macOS gives them.</li>
 <li><em>Any other camera</em>, through a bridge: a program that serves it to @Cam over the network (see Bridges: Other Cameras).</li>
 <li><em>Test Pattern</em>, built into @Cam, for trying everything without a camera. Its Exposure time sets the brightness (10 ms is the pattern as designed). Choose it from the camera menu; @Cam never opens it by itself.</li>
 </ul>
+<p class="tip">@Cam shows the controls a camera says it has and sends your settings to it, but what the camera does with them is up to its maker. Some cameras list a control they don't use, or use only in some modes, so moving it changes nothing. That comes from the camera, and @Cam can't change it. Where a camera is known to ignore a control, @Cam leaves the control out.</p>
 <p>With several cameras attached, @Cam opens the one you last chose, otherwise a machine-vision camera, then a bridge or an external webcam-style camera, then the built-in one. Choose another from the camera menu in the toolbar or from the Camera menu.</p>
 <h3>The Camera Tab</h3>
 <table>
@@ -719,7 +721,8 @@ em { font-style: italic; }
 <tr><td>Saved camera-values images look dark</td><td>They keep the camera's own values: a dim 8-bit image may use only a few dozen of its 256 levels, and 12-bit values in a 16-bit file look dark too. Fiji and @Graph open a TIFF with the black and white points it was taken with; Preview and Finder thumbnails show the values as they are. For more levels, lengthen the exposure or raise the gain, or choose a 12- or 16-bit format (Image tab › Format) where the camera offers one. For a picture to show, save PNG, JPEG or TIFF as displayed.</td></tr>
 <tr><td>Low frame rate</td><td>Long exposures limit it, and Auto exposure may lower it. Choose a lower resolution or binning, a smaller region of interest, or turn off Smooth live view and focus peaking.</td></tr>
 <tr><td>Measurements are in pixels</td><td>Set the objective, adapter and pixel size in View tab › Scale Bar, or calibrate with a stage micrometer. A camera whose pixel size isn't set, or one set to Optics › Camera lens, measures in pixels and saves no scale.</td></tr>
-<tr><td>A camera control is missing</td><td>@Cam shows only the controls a camera reports. Webcam-style cameras through macOS have only the automatic modes macOS offers.</td></tr>
+<tr><td>A control doesn't change the image</td><td>Check that it isn't grayed out and that its automatic mode (Auto exposure, Auto white balance, Autofocus) is Off. If it still changes nothing, the camera lists the control but doesn't use it. That comes from the camera, and @Cam can't change it.</td></tr>
+<tr><td>A camera control is missing</td><td>@Cam shows only the controls a camera reports, and leaves out a control the camera is known to ignore. Webcam-style cameras through macOS have only the automatic modes macOS offers.</td></tr>
 <tr><td>Mosaic tiles don't line up</td><td>Use manual exposure, overlap fields by about a third, and avoid fields of empty background.</td></tr>
 </tbody>
 </table>
