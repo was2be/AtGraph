@@ -117,7 +117,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tbody>
 <tr><td>Spreadsheet</td><td>Type, paste or open a table, tidy it, then click Data to Chart, Kaplan-Meier or Data Statistics.</td><td>Spreadsheets</td></tr>
 <tr><td>Chart</td><td>Draw a figure of the table. The inspector's Chart tab sets its type and look, and its Statistics tab adds effect sizes and tests as brackets. The Chart Data window edits the chart's own data.</td><td>Charts; Statistics on a Chart</td></tr>
-<tr><td>Full Statistics window</td><td>Run any analysis (Compare, Categorical, Correlation or Regression) and save its report.</td><td>The Full Statistics Window</td></tr>
+<tr><td>Full Statistics window</td><td>Run any analysis (Compare, Categorical, Correlation or Regression), save the window, and export its report.</td><td>The Full Statistics Window</td></tr>
 <tr><td>Data Log and Text Editors</td><td>Keep results as text: statistics arrive in the Data Log when you click Send to Data Log. You can also type or paste data, then select a table and chart it.</td><td>Data Log &amp; Text Editors</td></tr>
 </tbody>
 </table></div>
@@ -132,7 +132,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <h3>Undo, Save and Close</h3>
 <ul>
 <li>Undo and Redo (⌘Z and ⇧⌘Z, or the toolbar buttons) go back up to 50 steps. In a chart window, ⌘Z also undoes changes made in the Chart and Statistics tabs; undo data edits in the Chart Data window.</li>
-<li>Save (⌘S) and Save As… (⇧⌘S) write a chart or spreadsheet to a .@graph file.</li>
+<li>Save (⌘S) and Save As… (⇧⌘S) write a chart, spreadsheet or Full Statistics window to a .@graph file.</li>
 <li>A • after a window's title means unsaved changes. Closing the window or quitting asks whether to save them, and Review Changes… goes through each window in turn.</li>
 </ul>
 <h3>Where to Find Things</h3>
@@ -201,9 +201,10 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>What opens depends on the file:</p>
 <ul>
 <li>A data file opens in a new Spreadsheet window, ready for Data to Chart. See Supported File Formats for every format and what is read from it.</li>
-<li>A .@graph file opens as a Chart or Spreadsheet window, whichever it was saved as.</li>
+<li>A .@graph file opens as a Chart, Spreadsheet or Full Statistics window, whichever it was saved as.</li>
 <li>A .txt or .rtf file, or another plain-text file such as .log or .md, opens in a Text Editor window. Select a table in it and choose Text Tools › Chart Selection… or Send to Spreadsheet…. Save (⌘S) writes plain text; an RTF file's text is saved to a new file, so the original keeps its formatting.</li>
 <li>A text file dropped onto an empty Spreadsheet window loads there as a table instead, split at tabs, semicolons, commas or runs of spaces, whichever its lines use.</li>
+<li>A file saved without its extension, or with a dot in its name (&quot;Trial 2.5 results&quot;), opens by what it holds, in any format @Stat reads. Choose it in File › Open File…, or drop it on the Welcome window or the @Stat Dock icon. A file of another kind is named in an alert and opens no window.</li>
 <li>Several files open as tabs or as separate windows, as set in Settings › General › File Handling.</li>
 </ul>
 <h3>Choosing Sheets and Tables</h3>
@@ -271,7 +272,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <div class="table"><table>
 <thead><tr><th>Extension</th><th>Format</th><th>What is read</th></tr></thead>
 <tbody>
-<tr><td>.@graph</td><td>@Graph Files</td><td>Spreadsheets, and charts of the 8 types @Stat makes (see Charts), saved by @Stat or @Graph. File › Save (⌘S) writes a Chart or Spreadsheet window as a .@graph file.</td></tr>
+<tr><td>.@graph</td><td>@Graph Files</td><td>Spreadsheets, Full Statistics windows, and charts of the 8 types @Stat makes (see Charts), saved by @Stat or @Graph. File › Save (⌘S) writes a Chart, Spreadsheet or Full Statistics window as a .@graph file.</td></tr>
 </tbody>
 </table></div>
 <h3>Tables and Text</h3>
@@ -405,8 +406,9 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>Data to Chart opens a chart window named after the spreadsheet, such as Spreadsheet 1 Chart. A column name typed over several lines keeps its lines: the chart stacks them under the bar.</li>
 <li>Kaplan-Meier builds a survival curve from columns in this order: Time, Status (1 = event, 0 = censored), and optionally Group and Stratum (see Charts).</li>
-<li>Data Statistics opens the Full Statistics window with the table. Click it again to bring that window forward.</li>
-<li>A chart or Statistics window made from the sheet follows the sheet as you edit it. Each Data to Chart opens its own chart, and asks &quot;How Should This Table Be Read?&quot; when the table can be read more than one way. An edit made in a chart's own Chart Data window lasts until its cells are next edited in the sheet.</li>
+<li>Data Statistics opens the Full Statistics window with the table.</li>
+<li>Each of these takes a copy of the table as it is when you click. Later edits in the sheet don't change the chart or Full Statistics window: to update one, edit the sheet and click again. Each click opens its own window, and Data to Chart and Data Statistics ask &quot;How Should This Table Be Read?&quot; when the table can be read more than one way.</li>
+<li>A chart, its Chart Data window and its Full Statistics window share one copy of the data: an edit in one shows in the others, and saving the chart saves them together. A Full Statistics window, its Edit as Spreadsheet… window and the chart its Make Chart opens share one copy the same way.</li>
 <li>All three use the whole sheet. Whether rows are the same subject measured repeatedly is set afterward, with Paired / Repeated (see Statistics on a Chart).</li>
 <li>Opening a CSV, TSV, Excel, Numbers, Stata, Prism, JSON, SAS transport, SPSS, Parquet, Apache Arrow or Feather, NumPy or FCS file fills a new Spreadsheet window with its data (see Supported File Formats). A file dropped onto a spreadsheet that already has data opens in its own window.</li>
 <li>Export… (also File › Export…, ⇧⌘E) writes the sheet as CSV, TSV or Excel (.xlsx), and can open it in Numbers (see Getting Started).</li>
@@ -433,9 +435,9 @@ sub { font-size: 0.75em; line-height: 0; }
 </ol>
 <ul>
 <li>Find looks for the text anywhere in a cell, ignoring case. For only whole cells, or for the exact case, click the magnifying glass in the bar and choose Match Whole Cells or Match Case.</li>
-<li>It matches what each cell shows: a percent-formatted 0.026 is found as 2.6%. The column names above the cells aren't searched.</li>
+<li>It matches what each cell shows: a percent-formatted 0.026 is found as 2.6%. The column names above the cells are searched too: a name found selects its column.</li>
 <li>Find Next starts from the selected cell and goes across each row, then down. Edit › Find › Use Selection for Find (⌘E) looks for the selected cell's text.</li>
-<li>The same find bar works in a chart's or a heatmap's Data window, where a heatmap's row names are searched too. A large table is searched in the background; the bar says Searching… until it is done.</li>
+<li>The same find bar works in a chart's or a heatmap's Data window, where a chart's column titles and a heatmap's row names are searched too. A large table is searched in the background; the bar says Searching… until it is done.</li>
 <li>While you are typing in a cell, Find is off. Press Return or Escape first.</li>
 </ul>
 <h3>Rows, Columns and Sorting</h3>
@@ -510,7 +512,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </ol>
 <ul>
 <li>A first column of row numbers or labels (such as Cell, Subject or ID) labels the rows and is not charted. A chart holds up to 10,000 data points: a larger table isn't opened as a chart, and an edit in the Chart Data window that would pass the limit isn't made. Chart a summary (one mean per group) or a smaller part of the data.</li>
-<li>A chart made from a spreadsheet follows the sheet as you edit it (see Spreadsheets); one made from text keeps its own copy of the data. Click Data to Chart again for another chart.</li>
+<li>A chart has its own copy of the data it was made from, whether from a spreadsheet or from text: later edits in the spreadsheet don't change it. To chart the edited table, click Data to Chart again (see Spreadsheets).</li>
 <li>File › Duplicate (⇧⌘K) opens an unsaved copy of the front chart. Data Statistics, beside Data to Chart, opens the Full Statistics window on the spreadsheet's data, with no chart needed.</li>
 </ul>
 <p class="tip">Double-click the chart's title, an axis title or a category label to edit it, and an axis's tick values to set its range. Click a data point to see its value.</p>
@@ -622,7 +624,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>The first row is always the header: if it looks like a subject (a time and a status), the Data Log says it was left out. Rows that can't be read are skipped, and the Data Log says how many.</li>
 <li>From a Spreadsheet window the column names are the header row; unnamed columns are called Time, Status, Group and Stratum.</li>
-<li>A chart holds up to 5,000 subjects; above that it shows a message instead.</li>
+<li>A chart holds up to 10,000 subjects: a larger table isn't opened as a chart, and a message says why.</li>
 </ul>
 <h3 class="part">Chart Settings</h3>
 <p>In the Chart tab, the three icons under Data Layout choose a panel: Plot Style (how the data are drawn), Axes &amp; Labels (titles, fonts, grid and legend) or Range. Controls that don't apply to the chart's type are hidden, and an Estimation Plot's own settings are on the Statistics on a Chart page. To give another chart the same look, use Edit › Copy Style (⌥⌘C) and Paste Style (⌥⌘V) (see Exporting Results).</p>
@@ -1053,6 +1055,19 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>The Descriptive table and Normality tests buttons, in the DATA zone of every analysis, show those tables at any time. The Descriptive table gives <em>n</em>, mean, SD, SEM, median, IQR, min, max, skewness, kurtosis and the mean's CI for each column. With Paired / Repeated measures data on, the Normality table adds what the test assumes normal: the paired differences, or the subject + condition residuals with 3 or more conditions.</li>
 <li>Once a result is showing, changing a setting re-runs it. Choosing another Analysis or Design clears the result until you click Determine Effect.</li>
 <li>While a new run works, the earlier result stays on screen, dimmed, under Running…. Cancel stops the run and keeps the earlier result as it was, marked if the settings or the data changed since it was made. Send to Data Log, Export Report… and File › Print… use the result on screen.</li>
+</ul>
+<h3>Save the Window</h3>
+<ol>
+<li>Choose File › Save (⌘S) in the Full Statistics window.</li>
+<li>Name the file. The .@graph file holds the window's data, its design and choices, and the report on screen.</li>
+<li>To work on it again, open the file. The Full Statistics window opens as it was saved and runs the analysis again.</li>
+</ol>
+<ul>
+<li>File › Save As… (⇧⌘S) saves it under a new name, and ⌘S saves there from then on.</li>
+<li>A window opened from a chart, or linked to one with Make Chart, is saved with that chart: ⌘S saves the chart, and the chart's file keeps the window. Opening the chart's file opens both.</li>
+<li>Closing a window with unsaved changes asks whether to save them. The title shows • until it is saved.</li>
+<li>Export Report… and File › Export… (⇧⌘E) save the report alone, as a text or PDF file.</li>
+<li>A version of @Stat or @Graph without this feature opens the file as a bar chart of the same data.</li>
 </ul>
 <h3>Compare Designs</h3>
 <p>Compare shows the zones described under Statistics: Overview › The Zones, with a Design picker at the top of TEST. What a design needs from the data (μ₀, the levels of the two factors, the group column) is set in DATA; μ₀ can be typed with a decimal point or a comma.</p>
@@ -1603,6 +1618,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>The panel starts from the format, size, resolution and background set in Settings › Export (PNG, 1200 × 800 pt, 144 dpi and not transparent unless you changed them).</li>
 <li>The file shows the figure as it was when you clicked Export…, even if you change it meanwhile.</li>
 <li>If an export takes more than a moment, a progress indicator appears. Click Cancel to stop it; no file is written.</li>
+<li>When the export finishes, the chart window's subtitle says &quot;Exported&quot; and the file's name for a few seconds.</li>
 </ul>
 <h3>Copy as PDF</h3>
 <ol>
@@ -1627,11 +1643,12 @@ sub { font-size: 0.75em; line-height: 0; }
 <h3>Save a Statistics Report</h3>
 <ol>
 <li>Run the analysis in the Full Statistics window (see The Full Statistics Window › Run an Analysis).</li>
-<li>Click Export Report….</li>
+<li>Click Export Report…, or choose File › Export… (⇧⌘E).</li>
 <li>Choose Text or PDF from Format, then name the file.</li>
 </ol>
 <ul>
 <li>Send to Data Log adds the same report to the Data Log instead.</li>
+<li>To keep the window itself, with its data and choices, save it (see The Full Statistics Window › Save the Window).</li>
 <li>After a regression, Export Plots saves the four residual plots as a PDF or PNG.</li>
 </ul>
 <h3>Print</h3>
@@ -1688,6 +1705,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </section>
 <section class="page" id="keyboard-shortcuts">
 <h2>Keyboard Shortcuts</h2>
+<p>Help › Keyboard Shortcuts opens this page.</p>
 <h3>@Stat</h3>
 <p class="key"><kbd>⌘,</kbd> Settings…</p>
 <h3>File</h3>
@@ -1700,11 +1718,11 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>⇧⌘X</kbd> Transpose Table</p>
 <p class="key"><kbd>⇧⌘R</kbd> Reverse List Order</p>
 <p class="key"><kbd>⇧⌘T</kbd> List Stats</p>
-<p class="key"><kbd>⌘S</kbd> Save: Chart and Spreadsheet windows as .@graph; Text Editor and Data Log windows as plain text; in a Statistics window, exports the report</p>
+<p class="key"><kbd>⌘S</kbd> Save: Chart, Spreadsheet and Full Statistics windows as .@graph; Text Editor and Data Log windows as plain text</p>
 <p class="key"><kbd>⇧⌘S</kbd> Save As…</p>
 <p class="key"><kbd>⇧⌘K</kbd> Duplicate: open an unsaved copy of the chart (Chart windows)</p>
 <p class="key"><kbd>⌃⌘R</kbd> Rename…: rename the front window, as double-clicking its title bar does</p>
-<p class="key"><kbd>⇧⌘E</kbd> Export…: a Chart window as an image; a Spreadsheet as CSV, TSV or Excel</p>
+<p class="key"><kbd>⇧⌘E</kbd> Export…: a Chart window as an image; a Spreadsheet as CSV, TSV or Excel; a Full Statistics window's report as text or PDF</p>
 <p class="key"><kbd>⇧⌘P</kbd> Page Setup…</p>
 <p class="key"><kbd>⌘P</kbd> Print…</p>
 <p class="key"><kbd>⌘W</kbd> Close: the front tab or window</p>
@@ -1757,7 +1775,9 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>Enter (keypad)</kbd> Evaluate the whole line with the Math Evaluator</p>
 <h3>Statistics Window</h3>
 <p class="key"><kbd>Return</kbd> Determine Effect</p>
-<p class="key"><kbd>⌘S</kbd> Export Report…</p>
+<p class="key"><kbd>⌘S</kbd> Save the window as a .@graph file (one opened from a chart saves with the chart)</p>
+<p class="key"><kbd>⇧⌘S</kbd> Save As…</p>
+<p class="key"><kbd>⇧⌘E</kbd> Export Report…</p>
 <p class="key"><kbd>⌘P</kbd> Print the results</p>
 <p class="top"><a href="#contents">Back to Contents</a></p>
 </section>
