@@ -780,7 +780,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Find Next starts from the selected cell and goes across each row, then down. Edit › Find › Use Selection for Find (⌘E) looks for the selected cell's text.</li>
 <li>The same find bar works in the Graph spreadsheet, a chart's or a heatmap's Data window. There a chart's column titles are searched too, and a title found selects its column; a heatmap's row names are searched too. A large table is searched in the background; the bar says Searching… until it is done.</li>
 <li>While you are typing in a cell, Find is off. Press Return or Escape first.</li>
-<li>In a spreadsheet, ⇧⌘G is Find Previous; elsewhere it is Graph Selected Text….</li>
+<li>In a spreadsheet or this guide, ⇧⌘G is Find Previous; elsewhere it is Graph Selected Text….</li>
 </ul>
 <h4>Rows, columns and sorting</h4>
 <ul>
@@ -2932,6 +2932,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tbody>
 <tr><td>FITS image windows</td><td>Sky coordinates under the pointer, coordinate grids and DS9 regions</td><td>Sky Coordinates and Regions</td></tr>
 <tr><td>Toolkits menu</td><td>Calibrate Frames…, for raw bias, dark, flat and light frames</td><td>Calibrate Frames</td></tr>
+<tr><td>Toolkits menu</td><td>Measure Camera Gain…, for the gain, read noise and photon-transfer curve from bias and flat frames</td><td>Calibrate Frames</td></tr>
 <tr><td>Toolkits menu</td><td>Stack Frames…, for aligning and stacking calibrated lights and making color pictures</td><td>Stack Frames</td></tr>
 <tr><td>Image windows</td><td>Plate Solve, which finds where a sky image points</td><td>Plate Solving</td></tr>
 <tr><td>Image windows</td><td>Aperture Photometry, for light curves and for measuring the stars in one image</td><td>Aperture Photometry and Transit Fit</td></tr>
@@ -5533,7 +5534,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Overscan: Region</td><td>BIASSEC</td><td>The overscan strip: from the header's BIASSEC, Typed in FITS notation such as [2049:2080,1:4128], or None. It must span every row. When a header's doesn't, the window says so, and choosing Typed starts from a corrected one.</td></tr>
 <tr><td>Fit a polynomial of degree</td><td>Off</td><td>Subtracts a smooth fit to the rows' overscan values instead of each row's own.</td></tr>
 <tr><td>Trim: Keep</td><td>TRIMSEC</td><td>The part of the frame kept: from the header's TRIMSEC (else DATASEC), Typed, or None (the whole frame).</td></tr>
-<tr><td>Gain</td><td>From the header</td><td>Electrons per ADU, from the header's EGAIN, else its GAIN, or Typed. Capture programs such as ASIAIR, N.I.N.A. and SharpCap write the camera's gain setting in GAIN and the electrons per ADU in EGAIN; the window says which it used. A GAIN with no EGAIN that looks like a gain setting (a whole number above 20, as @Cam writes it) isn't used: hot pixels are then judged in ADU per second and the frames stay in ADU, so type the gain. A typed gain is written into the calibrated frames' GAIN (and EGAIN, if they have one), and the camera's gain setting is kept as GAINSET. Some cameras write a nominal value whatever their setting, so type the measured gain if you know it.</td></tr>
+<tr><td>Gain</td><td>From the header</td><td>Electrons per ADU, from the header's EGAIN, else its GAIN, or Typed. Capture programs such as ASIAIR, N.I.N.A. and SharpCap write the camera's gain setting in GAIN and the electrons per ADU in EGAIN; the window says which it used. A GAIN with no EGAIN that looks like a gain setting (a whole number above 20, as @Cam writes it) isn't used: hot pixels are then judged in ADU per second and the frames stay in ADU, so type the gain. A typed gain is written into the calibrated frames' GAIN (and EGAIN, if they have one), and the camera's gain setting is kept as GAINSET. Some cameras write a nominal value whatever their setting: Measure from Flats and Biases… measures it (see Measure the Camera's Gain).</td></tr>
 <tr><td>Convert the lights to electrons</td><td>Off</td><td>Multiplies the calibrated lights by the gain; their GAIN becomes 1, and a gain setting is kept as GAINSET.</td></tr>
 <tr><td>Scale darks by exposure</td><td>On</td><td>Subtracts the master dark scaled to each frame's exposure. It needs bias frames or an overscan, because a raw dark holds the bias level too, which doesn't grow with exposure. Without either, each frame uses the dark nearest its exposure, unscaled.</td></tr>
 <tr><td>Replace flat values below</td><td>Off (0.1)</td><td>Raises tiny flat values, such as in dark corners, to the minimum before dividing by them. The window suggests it when the master flat has values that would give huge or infinite results.</td></tr>
@@ -5549,6 +5550,47 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Each light is written as &quot;name calibrated.fits&quot;: a 32-bit floating-point FITS file with the raw header, plus HISTORY records naming each step and the master it used.</li>
 <li>Each calibrated light also carries the keywords ccdproc writes for its steps (SUBOSCAN, TRIMIM, GAINCOR, SUBBIAS, SUBDARK, FLATCOR), BUNIT (adu or electron), and SATURATE and DARKCUR for the calibrated values (see How Calibration Works). Its GAIN is 1 in electrons, or the gain typed; a GAIN that held the camera's gain setting is kept as GAINSET.</li>
 <li>The raw frames are never changed, and a calibrated frame is never written over one.</li>
+</ul>
+<h3>Measure the Camera's Gain</h3>
+<p>The gain (electrons per ADU) turns a frame's counts into the electrons the sensor collected, which photometry's errors, hot-pixel limits and cosmic-ray detection all need. Headers often get it wrong: some cameras write a nominal value whatever their setting. Measure Camera Gain measures it, with the read noise, from two bias frames and two flats taken one after the other at the same exposure (the photon-transfer method). The flats' brightness doesn't need to be known: two frames of the same light differ only by their noise, and how much they differ gives the gain.</p>
+<ol>
+<li>Open Measure Camera Gain: in Calibrate Frames, click Measure from Flats and Biases… under Gain (it brings the window's biases and flats, overscan and trim), or choose Toolkits › Astronomy › Measure Camera Gain…, or use Find a Tool (type &quot;gain&quot; or &quot;photon transfer&quot;).</li>
+<li>Add the frames: click Add Files… or Add Folder…, or drop them on the window. Each frame's role comes from its IMAGETYP; change it with the menu beside the frame (Bias, Flat or Not used). Use raw frames: masters and calibrated frames are refused.</li>
+<li>Check the settings: the overscan and trim as in Calibrate Frames, the box size and clipping limit, and Count neighbors' covariances (on).</li>
+<li>Click Measure. The gain and read noise appear with their uncertainties, a row for each flat pair, the map of boxes and the notes. The summary goes to the Data Log; Copy Results copies it as text.</li>
+<li>Read the notes. They say when the flats are too faint or too bright, when one flat of a pair is brighter than the other, when boxes disagree with the rest, and when the frames don't match (binning, gain setting, temperature).</li>
+<li>To calibrate with the result, click Use in Calibrate Frames. It types the gain and read noise in Calibrate Frames' settings, and each calibrated light's HISTORY then says they were measured and how. The raw frames are never changed.</li>
+</ol>
+<h4>Frames to take</h4>
+<ul>
+<li>At least two bias frames, as for calibration.</li>
+<li>Two flats one after the other at the same exposure, filter and gain setting, exposed to about a third to two thirds of full scale. A light panel is steadiest; twilight flats change between exposures, and the second flat is scaled to the first's level before they are compared.</li>
+<li>For the photon-transfer curve, flat pairs at three or more exposures, from faint to past saturation (for example 8 to 12 exposures, each doubling or adding to the last). A flat with no partner at its exposure is used only for linearity.</li>
+<li>A color camera is measured on its raw mosaic, each color apart (from BAYERPAT); the colors share one amplifier, so their gains should agree.</li>
+</ul>
+<h4>The photon-transfer curve</h4>
+<p>With flat pairs at three or more exposures, the window also shows the camera's photon-transfer curve (EMVA 1288; Janesick 2007), and four buttons open its parts as graphs, which you can style and export like any other graph:</p>
+<div class="table"><table>
+<thead><tr><th>Graph</th><th>What it shows</th></tr></thead>
+<tbody>
+<tr><td>Photon Transfer Curve</td><td>The total, shot and fixed-pattern noise against the signal, on log axes. Read noise is the flat part at the left, shot noise rises with a slope of ½, the fixed pattern with a slope of 1.</td></tr>
+<tr><td>Variance and Gain</td><td>The shot-noise variance against the signal, with the line whose slope is 1 ÷ gain. Pairs above 70% of the top are left out of the line.</td></tr>
+<tr><td>Linearity</td><td>The signal against the exposure, with a line through 5% to 95% of saturation.</td></tr>
+<tr><td>Linearity Deviation</td><td>Each point's distance from that line, in percent.</td></tr>
+</tbody>
+</table></div>
+<p>The window lists the gain from the curve, the full well (where the variance turns down as pixels fill), the linearity error, the pixel non-uniformity (PRNU) and the dynamic range (full well ÷ read noise). When the curve is measured, Use in Calibrate Frames uses the gain from the curve.</p>
+<ul>
+<li>AI Assistant: ask it to measure the gain from a folder of bias and flat frames, to open the curves, or to use the result in Calibrate Frames.</li>
+</ul>
+<h4>How the Gain Is Measured</h4>
+<ul>
+<li>Each frame has its overscan taken out and is trimmed, as in Calibrate Frames, then measured in boxes (100 × 100 pixels by default) over the frame. The result is the median over the boxes, and its uncertainty is the standard error of that median. Boxes more than 3 robust standard deviations from the median are marked on the map; boxes with more than 1% saturated pixels are left out.</li>
+<li>In each box, the two flats are differenced, which cancels the fixed pattern (the pixels' differing sensitivity), and the two biases likewise. Pixels farther than the clipping limit (5σ by default, σ from the median absolute deviation) are left out: cosmic rays and hot pixels.</li>
+<li>Gain = (F̄₁ + F̄₂ − B̄₁ − B̄₂) ÷ (σ²(F₁ − F₂) − σ²(B₁ − B₂)), where F̄ and B̄ are the flats' and biases' mean levels and σ² is a difference's variance (Janesick 2007; Howell 2006). When the flats' levels differ, the second is scaled to the first's before differencing. Read noise = gain × σ(B₁ − B₂) ÷ √2.</li>
+<li>Neighbors' covariances: many sensors share charge between neighboring pixels, or their readout blurs the noise slightly, so each pixel shows less noise than it collected and the gain reads too high. With Count neighbors' covariances on, each difference's variance includes its covariance with the eight nearest pixels (Astier et al. 2019), measured over the frame; the notes say how much this changed the gain. The covariances are themselves measured from the frames, so the gain's uncertainty includes theirs; on a small frame (a few hundred pixels across) it is noticeably larger with them counted.</li>
+<li>A color camera's red, green and blue pixels are measured apart and combined, each weighted by its uncertainty.</li>
+<li>The curve: the gain is the slope of shot-noise variance against signal below 70% of the top; the full well is where the variance falls by more than 10% from its peak; the linearity error is half the spread of the deviations from the line through 5% to 95% of the top (EMVA 1288).</li>
 </ul>
 <h3>Remove Cosmic Rays</h3>
 <p>Cosmic rays leave sharp spots and short streaks in single frames. Combining already leaves them out of the masters. To take them out of the lights:</p>
@@ -8278,7 +8320,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>⌘N</kbd> New Data Importer: a drop zone that lists the files @Graph opens</p>
 <p class="key"><kbd>⇧⌘N</kbd> New Text Editor</p>
 <p class="key"><kbd>⌥⌘N</kbd> New Spreadsheet</p>
-<p class="key"><kbd>⇧⌘G</kbd> Graph Selected Text…: graph the numbers selected in the Data Log or a Text Editor</p>
+<p class="key"><kbd>⇧⌘G</kbd> Graph Selected Text…: graph the numbers selected in the Data Log or a Text Editor (in a spreadsheet or this guide, ⇧⌘G is Find Previous)</p>
 <p class="key"><kbd>⇧⌘H</kbd> Chart Selection…: chart the table selected in the Data Log or a Text Editor</p>
 <p class="key"><kbd>⌥⌘L</kbd> Volcano Plot from Selected Text… (File › Omics Plot)</p>
 <p class="key"><kbd>⌥⌘M</kbd> Heatmap from Selected Text… (File › Omics Plot)</p>
@@ -8305,8 +8347,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>⌘D / ⌘R</kbd> Fill Down / Fill Right: copy the selection's first row or column into the rest (spreadsheets)</p>
 <p class="key"><kbd>⌘F</kbd> Find…: the Data Log, Text Editors and spreadsheets show a find bar; in this guide, ⌘F goes to its search field. It is off while you type in a cell</p>
 <p class="key"><kbd>⌥⌘F</kbd> Find and Replace…</p>
-<p class="key"><kbd>⌘G</kbd> Find Next</p>
-<p class="key"><kbd>⇧⌘G</kbd> Find Previous, in a spreadsheet (elsewhere ⇧⌘G is Graph Selected Text…, below). In the Data Log and Text Editors, Find Previous is in Edit › Find</p>
+<p class="key"><kbd>⌘G</kbd> Find Next; in this guide, the next place on the page with your search (Return in the search field too)</p>
+<p class="key"><kbd>⇧⌘G</kbd> Find Previous, in a spreadsheet or this guide (elsewhere ⇧⌘G is Graph Selected Text…, below). In the Data Log and Text Editors, Find Previous is in Edit › Find</p>
 <p class="key"><kbd>⌘E</kbd> Use Selection for Find</p>
 <h3>View &amp; Navigation</h3>
 <p class="key"><kbd>⌘L</kbd> Show the Data Log, or hide it when it's in front</p>
@@ -8428,6 +8470,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Algina J, Keselman HJ &amp; Penfield RD (2005). An alternative to Cohen's standardized mean difference effect size: a robust parameter and confidence interval in the presence of outliers. <em>Psychological Methods</em>, 10(3):317–328. <a href="https://doi.org/10.1037/1082-989X.10.3.317">https://doi.org/10.1037/1082-989X.10.3.317</a>. AKP robust <em>d</em>.</p>
 <p>Amarasingham A, Harrison MT, Hatsopoulos NG &amp; Geman S (2012). Conditional modeling and the jitter method of spike resampling. <em>Journal of Neurophysiology</em>, 107(2):517–531. <a href="https://doi.org/10.1152/jn.00633.2011">https://doi.org/10.1152/jn.00633.2011</a>. The spike CCG's jitter bands, and pattern jitter for bursting neurons.</p>
 <p>Aru J, Aru J, Priesemann V, Wibral M, Lana L, Pipa G, Singer W &amp; Vicente R (2015). Untangling cross-frequency coupling in neuroscience. <em>Current Opinion in Neurobiology</em>, 31:51–61. <a href="https://doi.org/10.1016/j.conb.2014.08.002">https://doi.org/10.1016/j.conb.2014.08.002</a>. Pitfalls of phase–amplitude coupling, surrogates, and amplitude bandwidth.</p>
+<p>Astier P, Antilogus P, Juramy C, Le Breton R, Le Guillou L &amp; Sepulveda E (2019). The shape of the photon transfer curve of CCD sensors. <em>Astronomy &amp; Astrophysics</em>, 629:A36. <a href="https://doi.org/10.1051/0004-6361/201935508">https://doi.org/10.1051/0004-6361/201935508</a>. Neighbors' covariances in Measure Camera Gain.</p>
 <p>Baek S-J, Park A, Ahn Y-J &amp; Choo J (2015). Baseline correction using asymmetrically reweighted penalized least squares smoothing. <em>Analyst</em>, 140(1):250–257. <a href="https://doi.org/10.1039/C4AN01061B">https://doi.org/10.1039/C4AN01061B</a>. arPLS.</p>
 <p>Bagwell CB (1993). Theoretical aspects of flow cytometry data analysis. In Bauer KD, Duque RE &amp; Shankey TV (eds.), <em>Clinical Flow Cytometry: Principles and Application</em>, 41–61. Williams &amp; Wilkins.</p>
 <p>Bagwell CB (2005). Hyperlog: a flexible log-like transform for negative, zero, and positive valued data. <em>Cytometry A</em>, 64(1):34–42.</p>
@@ -8502,6 +8545,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Eisenhart C (1939). The interpretation of certain regression methods and their use in biological and industrial research. <em>Annals of Mathematical Statistics</em>, 10(2):162–186.</p>
 <p>Ekanadham C, Tranchina D &amp; Simoncelli EP (2014). A unified framework and method for automatic neural spike identification. <em>Journal of Neuroscience Methods</em>, 222:47–55. <a href="https://doi.org/10.1016/j.jneumeth.2013.10.001">https://doi.org/10.1016/j.jneumeth.2013.10.001</a>. The Spike Sorter's handling of overlapping spikes as sums of templates.</p>
 <p>Emmaneel A, Quintelier K, Sichien D et al. (2022). PeacoQC: Peak-based selection of high quality cytometry data. <em>Cytometry A</em>, 101(4):325–338.</p>
+<p>European Machine Vision Association (2021). <em>EMVA Standard 1288: Standard for Characterization of Image Sensors and Cameras</em>, Release 4.0. The photon-transfer curve in Measure Camera Gain.</p>
 <p>Fabricius C, Høg E, Makarov VV, Mason BD, Wycoff GL &amp; Urban SE (2002). The Tycho double star catalogue. <em>Astronomy &amp; Astrophysics</em>, 384:180–189. The Tycho-2 names of close doubles (Plate Solving).</p>
 <p>Fagerland MW, Lydersen S &amp; Laake P (2014). Recommended tests and confidence intervals for paired binomial proportions. <em>Statistics in Medicine</em>, 33(16):2850–2875. Recommends the exact McNemar test and, for the difference of paired proportions (Δ<em>p</em>), Tango's score interval among others.</p>
 <p>Fagerland MW, Lydersen S &amp; Laake P (2015). Recommended confidence intervals for two independent binomial proportions. <em>Statistical Methods in Medical Research</em>, 24(2):224–254. Newcombe's interval among those recommended for a difference of independent proportions.</p>
@@ -8560,6 +8604,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>International Council for Harmonisation (2022). ICH guideline M10 on bioanalytical method validation and study sample analysis.</p>
 <p>International Telecommunication Union (2015). Recommendation ITU-R BT.709-6: Parameter values for the HDTV standards for production and international programme exchange. Luminance weights.</p>
 <p>Iversen PW, Beck B, Chen YF et al. (2012). HTS assay validation. In <em>Assay Guidance Manual</em>, Markossian S et al., eds. Eli Lilly &amp; Company and the National Center for Advancing Translational Sciences.</p>
+<p>Janesick JR (2007). <em>Photon Transfer: DN → λ</em>. SPIE Press. <a href="https://doi.org/10.1117/3.725073">https://doi.org/10.1117/3.725073</a>. Measure Camera Gain.</p>
 <p>Jaeckel LA (1971). Some flexible estimates of location. <em>Annals of Mathematical Statistics</em>, 42(5), 1540–1552. Choosing the trimming by estimated variance, and the margin the Compare suggestion uses (p. 1545).</p>
 <p>Johnson PCD (2014). Extension of Nakagawa &amp; Schielzeth's R²GLMM to random slopes models. <em>Methods in Ecology and Evolution</em>, 5(9):944–946.</p>
 <p>Karch JD (2021). Psychologists should use Brunner-Munzel's instead of Mann-Whitney's <em>U</em> test as the default nonparametric procedure. <em>Advances in Methods and Practices in Psychological Science</em>, 4(2). <a href="https://doi.org/10.1177/2515245921999602">https://doi.org/10.1177/2515245921999602</a>. Brunner-Munzel as the test for Ranks.</p>
