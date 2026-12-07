@@ -127,7 +127,7 @@ em { font-style: italic; }
 <h3>Which Cameras Work</h3>
 <ul>
 <li><em>Microscopy cameras</em>: USB3 Vision and GigE Vision machine-vision cameras (including Teledyne Vision Solutions INFINITY cameras with a USB3 Vision mode, such as the INFINITY8-2: their manuals may not mention it, but @Cam turns it on for you), USB microscope and eyepiece cameras, and ToupTek and XIMEA cameras through ready-made bridges (see Microscopy Cameras).</li>
-<li><em>Astronomy cameras</em>: ZWO (ASI) and Player One cameras built in, and QHYCCD cameras through a ready-made bridge (see Astronomy Cameras).</li>
+<li><em>Astronomy cameras</em>: ZWO (ASI) and Player One cameras built in, and QHYCCD and ToupTek cameras through ready-made bridges (see Astronomy Cameras).</li>
 <li><em>Webcams and iPhones</em>: the Mac's own camera, USB webcams and an iPhone through Continuity Camera (see Webcams &amp; iPhones).</li>
 <li><em>Any other camera</em>, through a bridge you write: a program that serves it to @Cam over the network (see Camera Bridges).</li>
 <li><em>Test Pattern</em>, built into @Cam, for trying everything without a camera. Its Exposure time sets the brightness (10 ms is the pattern as designed). Choose it from the camera menu; @Cam never opens it by itself.</li>
@@ -181,7 +181,7 @@ em { font-style: italic; }
 <ul>
 <li><em>Machine-vision cameras</em> (USB3 Vision and GigE Vision, through the open-source Aravis library): full control of exposure, gain, black level, bit depth (8 or 16-bit), binning, region of interest, triggering and I/O lines. @Cam shows monochrome formats (Mono8 to Mono16, including the bit-packed Mono10p, Mono12p and Mono12Packed) and color: Bayer formats, packed or not, converted to 8-bit color (bilinear); RGB and BGR, with or without alpha and up to 16 bits a channel; and YUV and YCbCr (4:1:1, 4:2:2 and 4:4:4). Polarization cameras (a polarizer on each pixel, in groups of four) show the unpolarized image: each group is averaged into one pixel, at half the width and height, and the scale counts it as 2 × 2 binning. Older cameras that use GigE Vision 1.x names (ExposureTimeAbs, GainRaw and others) get the same controls; a setting a camera counts in its own steps is labeled (camera steps). The All Settings tab lists every feature the camera describes (Beginner, Expert or Guru).</li>
 <li><em>USB microscope and eyepiece cameras</em>: most inexpensive microscope cameras (C-mount and eyepiece cameras from AmScope, OMAX, Swift, ToupTek's UVC models and others) work like a webcam, through macOS. Their controls are those of a webcam-style camera (see Webcams &amp; iPhones).</li>
-<li><em>ToupTek and XIMEA cameras</em>, including cameras ToupTek makes for other brands, through ready-made bridges (see Connect a ToupTek or XIMEA Camera, below).</li>
+<li><em>ToupTek and XIMEA cameras</em>, through ready-made bridges (see Connect a ToupTek or XIMEA Camera, below). Cameras ToupTek makes for other brands may work too, if ToupTek's own SDK recognizes them.</li>
 <li><em>Teledyne Vision Solutions INFINITY cameras</em> (Teledyne Lumenera) with a USB3 Vision mode, such as the INFINITY8-2. Their manuals may not mention USB3 Vision: plug the camera in, and @Cam names it in the Welcome window with a button to switch it (see Switch an INFINITY Camera's Mode, below).</li>
 </ul>
 <h3>Set the Scale and Measure</h3>
@@ -232,11 +232,12 @@ em { font-style: italic; }
 </section>
 <section class="page" id="astronomy-cameras">
 <h2>Astronomy Cameras</h2>
-<p>@Cam drives astronomy cameras from ZWO, Player One and QHYCCD: exposures from a fraction of a millisecond to many minutes, the cooler, and FITS files with the header keys that calibration and stacking read, such as @Graph's Calibrate Frames and Stack Frames.</p>
+<p>@Cam drives astronomy cameras from ZWO, Player One, QHYCCD and ToupTek: exposures from a fraction of a millisecond to many minutes, the cooler, and FITS files with the header keys that calibration and stacking read, such as @Graph's Calibrate Frames and Stack Frames.</p>
 <h3>Which Cameras Work</h3>
 <ul>
 <li><em>ZWO (ASI) and Player One cameras</em> are built in: @Cam includes each maker's own camera library, so there is nothing to install. Plug the camera in and choose it.</li>
 <li><em>QHYCCD cameras</em> work through the QHYCCD bridge in the Camera Bridges kit, with QHYCCD's own SDK for Macs with Apple silicon (see Connect a QHYCCD Camera, below).</li>
+<li><em>ToupTek's astronomy cameras</em> work through the ToupTek bridge in the same kit, with ToupTek's own SDK: exposure within the camera's range, gain, the sensor temperature and, on cooled models, the cooler and fan. It is set up as for ToupTek's microscopy cameras (see Microscopy Cameras › Connect a ToupTek or XIMEA Camera). Cameras ToupTek makes for other brands may work too, if ToupTek's own SDK recognizes them. The warming before closing described below is for ZWO, Player One and QHYCCD cameras.</li>
 <li>Monochrome and color (Bayer) models, cooled or not. These makers' filter wheels, focusers and guide ports aren't supported.</li>
 </ul>
 <p>ZWO's and Player One's libraries are included as their makers distribute them, under their makers' licenses. The license texts are in @Cam › About @Cam › Acknowledgments.</p>
@@ -379,7 +380,7 @@ em { font-style: italic; }
 <h2>Camera Bridges</h2>
 <p>A bridge is a separate program that drives a camera @Cam has no driver for and serves its controls and frames to @Cam over the network. @Cam treats a bridged camera like any other, so live view, calibration, corrections, snapshots, time-lapse, movies, mosaics and two-camera views all work with it. A bridge can run on this Mac or on another computer, in any language, using whatever software the camera's maker provides for it.</p>
 <h3>Ready-Made Bridges</h3>
-<p>atcam-bridges.zip on the @Cam website has bridges for ToupTek and XIMEA cameras (see Microscopy Cameras › Connect a ToupTek or XIMEA Camera) and for QHYCCD's astronomy cameras (see Astronomy Cameras › Connect a QHYCCD Camera). They run on Macs with Apple silicon, with the camera maker's own library.</p>
+<p>atcam-bridges.zip on the @Cam website has bridges for ToupTek cameras, microscopy and astronomy, and XIMEA cameras (see Microscopy Cameras › Connect a ToupTek or XIMEA Camera) and for QHYCCD's astronomy cameras (see Astronomy Cameras › Connect a QHYCCD Camera). They run on Macs with Apple silicon, with the camera maker's own library.</p>
 <h3>Use a Bridge</h3>
 <ol>
 <li>For a ready-made bridge, install the camera maker's software first: ToupTek's SDK, XIMEA's macOS package, or QHYCCD's Mac Arm SDK.</li>
