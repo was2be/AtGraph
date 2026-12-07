@@ -7,7 +7,7 @@
   <title>@Cam — Live Microscope Camera Imaging for macOS</title>
   <meta
     name="description"
-    content="@Cam by @Graph is a native macOS application for live view, measurement, and capture with microscope cameras, from research USB3 Vision and GigE Vision cameras to USB eyepiece cameras and webcams."
+    content="@Cam by @Graph is a native macOS application for live view, measurement, and capture with microscope and astronomy cameras, from research USB3 Vision and GigE Vision cameras to USB eyepiece cameras, webcams, and ZWO, Player One, and QHYCCD astronomy cameras."
   >
   <link rel="canonical" href="https://atgraph.app/atcam/">
   <style>
@@ -198,6 +198,8 @@
           cameras. Connect a scientific camera or an inexpensive USB microscope
           camera, and @Cam recognizes it, shows only the controls it actually
           has, in plain language, and turns it into a complete imaging station.
+          It drives astronomy cameras too, with long exposures, the cooler,
+          and FITS files ready for calibration and stacking.
         </p>
       </section>
       <!-- FEATURES -->
@@ -205,22 +207,39 @@
         <h2 id="features-heading">Features</h2>
         <div class="features">
           <article class="card">
-            <h3>Works with the cameras you have</h3>
+            <h3>Works with microscopy cameras</h3>
             <p>
-              USB3 Vision and GigE Vision cameras, USB microscope and eyepiece
-              cameras, webcams, and compatible iPhones. ToupTek and XIMEA cameras
-              connect through ready-made bridge programs, and others through a
-              bridge you write (some programming required):
+              USB3 Vision and GigE Vision cameras, and USB microscope and
+              eyepiece cameras. ToupTek and XIMEA cameras connect through
+              ready-made bridge programs, and others
+              through a bridge you write (some programming required):
               <a href="/atcam/atcam-bridges.zip">download the bridges and guide</a>.
             </p>
           </article>
           <article class="card">
-            <h3>Only the controls your camera has</h3>
+            <h3>Works with astronomy cameras</h3>
+            <p>
+              ZWO (ASI) and Player One cameras work directly, with their
+              makers&rsquo; libraries built in; QHYCCD cameras connect through a
+              ready-made <a href="/atcam/atcam-bridges.zip">bridge</a>. Long exposures, cooler control, and FITS files
+              ready for calibration and stacking in @Graph or other apps.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Works with webcams and iPhones</h3>
+            <p>
+              Your Mac&rsquo;s built-in camera, USB webcams, and an iPhone through
+              Continuity Camera work too: a webcam with the controls it offers,
+              such as brightness, contrast, and sharpness, and an iPhone with
+              the automatic settings macOS gives it.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Every control your camera has</h3>
             <p>
               Exposure, gain, white balance, focus, resolution, and frame rate,
               with friendly labels. Features a camera lacks stay out of the way.
-              One-click presets switch the camera settings, display, color table,
-              and scale bar between setups, such as 4× brightfield and 60× fluorescence.
+              One-click presets let you change application-specific settings on the fly.
             </p>
           </article>
           <article class="card">
@@ -242,18 +261,24 @@
             <h3>Measure and annotate</h3>
             <p>
               Calibrate with a stage micrometer, then measure lengths, angles, and
-              areas, count cells, and add labels, arrows, and a scale bar. Copy
-              results into @Graph or @Stat.
+              areas, count cells, and add labels, arrows, and a scale bar.
             </p>
           </article>
           <article class="card">
             <h3>Capture everything</h3>
             <p>
-              Raw 8- or 16-bit TIFF or images as displayed, a color camera&rsquo;s
-              raw Bayer mosaic at full bit depth, frame averaging, time-lapse
-              with movie and TIFF stack, focus stacks, movies in H.264, HEVC,
-              or ProRes, and mosaics: live as you move the stage, or stitched
-              from up to 400 image files you drop in.
+              Raw 8- or 16-bit TIFF or images as displayed, and a color
+              camera&rsquo;s raw Bayer mosaic at full bit depth, as images or
+              movies in H.264, HEVC, or ProRes.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Advanced imaging tools</h3>
+            <p>
+              Frame averaging, time-lapse as a movie or TIFF stack, mosaics
+              (live as you move the stage or stitched from image files you drop
+              in), and control of camera I/O (e.g., triggering), according to
+              camera capabilities.
             </p>
           </article>
           <article class="card">

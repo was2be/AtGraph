@@ -60,8 +60,10 @@ em { font-style: italic; }
 <ol>
 <li><a href="#getting-started">Getting Started</a></li>
 <li><a href="#cameras">Cameras</a></li>
-<li><a href="#bridges-other-cameras">Bridges: Other Cameras</a></li>
+<li><a href="#microscopy-cameras">Microscopy Cameras</a></li>
 <li><a href="#astronomy-cameras">Astronomy Cameras</a></li>
+<li><a href="#webcams-iphones">Webcams &amp; iPhones</a></li>
+<li><a href="#camera-bridges">Camera Bridges</a></li>
 <li><a href="#live-view-display">Live View &amp; Display</a></li>
 <li><a href="#scale-bar-calibration">Scale Bar &amp; Calibration</a></li>
 <li><a href="#image-corrections">Image Corrections</a></li>
@@ -116,20 +118,18 @@ em { font-style: italic; }
 </tbody>
 </table>
 <p class="tip">Display settings (contrast, color tables, the histogram's levels) change only what you see and the &quot;as displayed&quot; captures. Camera-values TIFF and OME-TIFF snapshots always keep the camera's own values, so measurements stay true.</p>
-<p>This guide is Help › @Cam User Guide (⇧⌘U). Search it with the field above the list of pages, print it with the Print menu below the list, or open it in your browser with Help › Open User Guide in Browser.</p>
+<p>This guide is Help › @Cam User Guide (⇧⌘U). Search it with the field at the top right: the list shows only the pages that mention your words, and the page shows the first place it finds them, marked, with the count of places above it. Press Return or ⌘G for the next place and ⇧⌘G for the one before; after a page's last place, ⌘G goes on to the next page in the list. Print it with the Print menu below the list, or open it in your browser with Help › Open User Guide in Browser.</p>
 <p class="top"><a href="#contents">Back to Contents</a></p>
 </section>
 <section class="page" id="cameras">
 <h2>Cameras</h2>
-<p>@Cam works with webcam-style, machine-vision and astronomy cameras, and with other cameras through a bridge.</p>
+<p>@Cam works with microscopy cameras, astronomy cameras, webcams and iPhones, and with other cameras through a bridge. This page covers what all of them share; each kind has its own page.</p>
 <h3>Which Cameras Work</h3>
 <ul>
-<li><em>Webcam-style (UVC) cameras</em>: most inexpensive microscope cameras (C-mount and eyepiece cameras from AmScope, OMAX, Swift, ToupTek's UVC models and others) work like a webcam. They give 8-bit color, or grayscale (Image tab › Format). Their controls appear when the camera reports them; a value under an automatic mode is grayed out until that mode is off. Auto exposure can also override Gain. When @Cam can only reach a camera through macOS, Auto exposure offers Continuous or Locked instead of Off: Locked holds the exposure the camera last chose.</li>
-<li><em>Machine-vision cameras</em> (USB3 Vision and GigE Vision, through the open-source Aravis library): full control of exposure, gain, black level, bit depth (8 or 16-bit), binning, region of interest, triggering and I/O lines. @Cam shows monochrome formats (Mono8 to Mono16, including the bit-packed Mono10p, Mono12p and Mono12Packed) and color: Bayer formats, packed or not, converted to 8-bit color (bilinear); RGB and BGR, with or without alpha and up to 16 bits a channel; and YUV and YCbCr (4:1:1, 4:2:2 and 4:4:4). Polarization cameras (a polarizer on each pixel, in groups of four) show the unpolarized image: each group is averaged into one pixel, at half the width and height, and the scale counts it as 2 × 2 binning. Older cameras that use GigE Vision 1.x names (ExposureTimeAbs, GainRaw and others) get the same controls; a setting a camera counts in its own steps is labeled (camera steps). The All Settings tab lists every feature the camera describes (Beginner, Expert or Guru).</li>
-<li><em>Astronomy cameras</em> from ZWO and Player One, through their makers' libraries included in @Cam, and from QHYCCD through a bridge: long exposures, the cooler and FITS files (see Astronomy Cameras).</li>
-<li><em>Teledyne Lumenera INFINITY cameras</em> with USB3 Vision firmware, such as the INFINITY8-2. See Switch an INFINITY Camera's Mode, below.</li>
-<li><em>The Mac's own camera</em> and an <em>iPhone</em> (Continuity Camera) work too, with the automatic settings macOS gives them.</li>
-<li><em>Any other camera</em>, through a bridge: a program that serves it to @Cam over the network (see Bridges: Other Cameras).</li>
+<li><em>Microscopy cameras</em>: USB3 Vision and GigE Vision machine-vision cameras (including Teledyne Vision Solutions INFINITY cameras with a USB3 Vision mode, such as the INFINITY8-2: their manuals may not mention it, but @Cam turns it on for you), USB microscope and eyepiece cameras, and ToupTek and XIMEA cameras through ready-made bridges (see Microscopy Cameras).</li>
+<li><em>Astronomy cameras</em>: ZWO (ASI) and Player One cameras built in, and QHYCCD cameras through a ready-made bridge (see Astronomy Cameras).</li>
+<li><em>Webcams and iPhones</em>: the Mac's own camera, USB webcams and an iPhone through Continuity Camera (see Webcams &amp; iPhones).</li>
+<li><em>Any other camera</em>, through a bridge you write: a program that serves it to @Cam over the network (see Camera Bridges).</li>
 <li><em>Test Pattern</em>, built into @Cam, for trying everything without a camera. Its Exposure time sets the brightness (10 ms is the pattern as designed). Choose it from the camera menu; @Cam never opens it by itself.</li>
 </ul>
 <p class="tip">@Cam shows the controls a camera says it has and sends your settings to it, but what the camera does with them is up to its maker. Some cameras list a control they don't use, or use only in some modes, so moving it changes nothing. That comes from the camera, and @Cam can't change it. Where a camera is known to ignore a control, @Cam leaves the control out.</p>
@@ -158,6 +158,49 @@ em { font-style: italic; }
 <li>Snapshots and movies record the combined image as displayed. With a camera-values format chosen, each camera's own image is saved as well (_camera1, _camera2), and the description records how old camera 2's frame was (Camera2Age=).</li>
 <li>A snapshot opened in a window to review offers only the as-displayed formats for the combined image. Its Open in @Graph sends each camera's values.</li>
 </ul>
+<h3>USB Devices</h3>
+<p>Camera › USB Devices… lists the camera-like USB devices attached to the Mac and the mode each is in. @Cam reads only the standard description every USB device gives of itself; it writes nothing to any device. Show all USB devices adds hubs, keyboards, disks and the like. Copy Descriptor Report copies a device's IDs, names, configurations and interfaces (not its serial number), to send to the camera's maker or with Help › Report a Problem….</p>
+<table>
+<thead><tr><th>Mode</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>USB3 Vision</td><td>A machine-vision camera @Cam can open. Choose it in the camera menu.</td></tr>
+<tr><td>USB3 Vision, not in use</td><td>The device has USB3 Vision interfaces, but in a configuration that isn't in use, so it can't be opened as a USB3 Vision camera. @Cam doesn't change the configuration.</td></tr>
+<tr><td>Webcam-style (UVC)</td><td>A USB Video Class camera, which @Cam uses through macOS.</td></tr>
+<tr><td>Lumenera Infinity (Lucam) mode</td><td>An INFINITY or other Lumenera camera in Teledyne's own mode, listed with Switch to USB3 Vision Mode…. The switch changes nothing if the camera has no USB3 Vision mode.</td></tr>
+<tr><td>ZWO astronomy camera, Player One astronomy camera</td><td>A camera @Cam opens through its maker's library, included in @Cam. Choose it in the camera menu.</td></tr>
+<tr><td>Photo transfer (PTP)</td><td>A camera or phone that transfers photos but doesn't send a live image over USB.</td></tr>
+<tr><td>Vendor-specific (unknown)</td><td>A device that uses its maker's own protocol. It may or may not be a camera.</td></tr>
+</tbody>
+</table>
+<p class="top"><a href="#contents">Back to Contents</a></p>
+</section>
+<section class="page" id="microscopy-cameras">
+<h2>Microscopy Cameras</h2>
+<p>@Cam works with research machine-vision cameras and with the inexpensive USB cameras made for microscopes and eyepieces.</p>
+<h3>Which Cameras Work</h3>
+<ul>
+<li><em>Machine-vision cameras</em> (USB3 Vision and GigE Vision, through the open-source Aravis library): full control of exposure, gain, black level, bit depth (8 or 16-bit), binning, region of interest, triggering and I/O lines. @Cam shows monochrome formats (Mono8 to Mono16, including the bit-packed Mono10p, Mono12p and Mono12Packed) and color: Bayer formats, packed or not, converted to 8-bit color (bilinear); RGB and BGR, with or without alpha and up to 16 bits a channel; and YUV and YCbCr (4:1:1, 4:2:2 and 4:4:4). Polarization cameras (a polarizer on each pixel, in groups of four) show the unpolarized image: each group is averaged into one pixel, at half the width and height, and the scale counts it as 2 × 2 binning. Older cameras that use GigE Vision 1.x names (ExposureTimeAbs, GainRaw and others) get the same controls; a setting a camera counts in its own steps is labeled (camera steps). The All Settings tab lists every feature the camera describes (Beginner, Expert or Guru).</li>
+<li><em>USB microscope and eyepiece cameras</em>: most inexpensive microscope cameras (C-mount and eyepiece cameras from AmScope, OMAX, Swift, ToupTek's UVC models and others) work like a webcam, through macOS. Their controls are those of a webcam-style camera (see Webcams &amp; iPhones).</li>
+<li><em>ToupTek and XIMEA cameras</em>, including cameras ToupTek makes for other brands, through ready-made bridges (see Connect a ToupTek or XIMEA Camera, below).</li>
+<li><em>Teledyne Vision Solutions INFINITY cameras</em> (Teledyne Lumenera) with a USB3 Vision mode, such as the INFINITY8-2. Their manuals may not mention USB3 Vision: plug the camera in, and @Cam names it in the Welcome window with a button to switch it (see Switch an INFINITY Camera's Mode, below).</li>
+</ul>
+<h3>Set the Scale and Measure</h3>
+<p>Any microscopy camera can give measurements in µm and a scale bar on the image and in captures:</p>
+<ol>
+<li>In View tab › Scale Bar, type the Objective and Camera adapter magnifications and the camera's Sensor pixel size (see Scale Bar &amp; Calibration › Set the Scale), or click Calibrate… to measure it on a stage micrometer (see Scale Bar &amp; Calibration › Calibrate With a Stage Micrometer).</li>
+<li>Turn on Show scale bar (⌘B), and set its length, position and color if you like (see Scale Bar &amp; Calibration › The Scale Bar). It is drawn on the live image and burned into as-displayed snapshots and movies, and every image @Cam saves records the scale for Fiji, QuPath and @Graph.</li>
+<li>Keep a preset button for each objective, so the scale follows the objective you use (see Snapshots &amp; Movies › Presets).</li>
+</ol>
+<p>With the scale set, measure lengths, angles and areas, count cells and annotate (see Measuring &amp; Annotating), find and count particles (see Finding Particles), correct uneven illumination (see Image Corrections › Correct Shading With a Flat Field), and take focus stacks, time-lapses and mosaics (see Time-lapse, Focus Stacks &amp; Merging and Mosaics (Stitching)). Live View &amp; Display › Eyepiece Overlay draws a graticule or grid over the live image.</p>
+<h3>Connect a ToupTek or XIMEA Camera</h3>
+<p>The ToupTek and XIMEA bridges in atcam-bridges.zip on the @Cam website run each maker's own library on Macs with Apple silicon and serve the camera to @Cam (see Camera Bridges). Each gives @Cam the sensor's raw values, monochrome or color at 8 bits or the sensor's full depth, with exposure, gain, binning and region of interest, and the camera's own color, resolution and trigger.</p>
+<ol>
+<li>Download atcam-bridges.zip from the @Cam website and unzip it.</li>
+<li>Install the camera maker's software: ToupTek's SDK or XIMEA's macOS package.</li>
+<li>Quit any other program that uses the camera, and plug the camera in.</li>
+<li>Start the bridge in Terminal. Its README says how, step by step.</li>
+<li>In @Cam, choose the camera from the camera menu (see Camera Bridges › Use a Bridge).</li>
+</ol>
 <h3>Trigger a Machine-Vision Camera</h3>
 <ol>
 <li>In Trigger &amp; I/O tab › Trigger, set Trigger mode to On and Source to Software.</li>
@@ -182,49 +225,9 @@ em { font-style: italic; }
 </ol>
 <p>Camera › Switch to Infinity Mode… switches it back for INFINITY ANALYZE.</p>
 <p class="tip">Don't unplug the camera while @Cam switches its mode.</p>
-<h3>USB Devices</h3>
-<p>Camera › USB Devices… lists the camera-like USB devices attached to the Mac and the mode each is in. @Cam reads only the standard description every USB device gives of itself; it writes nothing to any device. Show all USB devices adds hubs, keyboards, disks and the like. Copy Descriptor Report copies a device's IDs, names, configurations and interfaces (not its serial number), to send to the camera's maker or with Help › Report a Problem….</p>
-<table>
-<thead><tr><th>Mode</th><th>What it means</th></tr></thead>
-<tbody>
-<tr><td>USB3 Vision</td><td>A machine-vision camera @Cam can open. Choose it in the camera menu.</td></tr>
-<tr><td>USB3 Vision, not in use</td><td>The device has USB3 Vision interfaces, but in a configuration that isn't in use, so it can't be opened as a USB3 Vision camera. @Cam doesn't change the configuration.</td></tr>
-<tr><td>Webcam-style (UVC)</td><td>A USB Video Class camera, which @Cam uses through macOS.</td></tr>
-<tr><td>Lumenera Infinity (Lucam) mode</td><td>An INFINITY or other Lumenera camera in Teledyne's own mode, listed with Switch to USB3 Vision Mode…. The switch changes nothing if the camera has no USB3 Vision mode.</td></tr>
-<tr><td>ZWO astronomy camera, Player One astronomy camera</td><td>A camera @Cam opens through its maker's library, included in @Cam. Choose it in the camera menu.</td></tr>
-<tr><td>Photo transfer (PTP)</td><td>A camera or phone that transfers photos but doesn't send a live image over USB.</td></tr>
-<tr><td>Vendor-specific (unknown)</td><td>A device that uses its maker's own protocol. It may or may not be a camera.</td></tr>
-</tbody>
-</table>
 <h3>Disclaimer</h3>
-<p>@Cam is an independent product of AtGraph LLC. It is not made, endorsed or supported by Teledyne Vision Solutions. INFINITY is a trademark of its owner.</p>
+<p>@Cam is an independent product of AtGraph LLC. It is not made, endorsed or supported by Teledyne Vision Solutions. Teledyne, Lumenera and INFINITY are trademarks of their owners.</p>
 <p>@Cam controls INFINITY cameras over the USB3 Vision standard, including switching a camera's firmware mode where you ask it to. Use it at your own risk. To the extent permitted by law, AtGraph LLC is not responsible for any damage to or malfunction of a camera, loss of data, or any effect on a manufacturer's warranty that results from using @Cam. Check your camera's warranty terms before use.</p>
-<p class="top"><a href="#contents">Back to Contents</a></p>
-</section>
-<section class="page" id="bridges-other-cameras">
-<h2>Bridges: Other Cameras</h2>
-<p>A bridge is a separate program that drives a camera @Cam has no driver for and serves its controls and frames to @Cam over the network. @Cam treats a bridged camera like any other, so live view, calibration, corrections, snapshots, time-lapse, movies, mosaics and two-camera views all work with it. A bridge can run on this Mac or on another computer, in any language, using whatever software the camera's maker provides for it.</p>
-<h3>Ready-Made Bridges</h3>
-<p>atcam-bridges.zip on the @Cam website has bridges for ToupTek cameras (including cameras ToupTek makes for other brands), XIMEA cameras and QHYCCD's astronomy cameras, which run natively on Macs with Apple silicon. Each gives @Cam the sensor's raw values, monochrome or color at 8 bits or the sensor's full depth, with exposure, gain, binning, region of interest and, on cooled cameras, the cooler. The ToupTek and XIMEA bridges also give the camera's own color, resolution and trigger. For QHYCCD cameras, see Astronomy Cameras › Connect a QHYCCD Camera.</p>
-<h3>Use a Bridge</h3>
-<ol>
-<li>For a ready-made bridge, install the camera maker's software first: ToupTek's SDK, XIMEA's macOS package, or QHYCCD's Mac Arm SDK.</li>
-<li>Start the bridge in Terminal. Its README says how, step by step.</li>
-<li>If the bridge doesn't announce itself on the network, type its address under @Cam › Settings… › Cameras › Camera Bridges, as host:port (for example localhost:48620 for the reference bridge on this Mac), and click Add.</li>
-<li>Choose the bridge from the camera menu, where it appears under its own name next to the cameras plugged into the Mac. The first time, macOS asks whether @Cam may look for devices on the local network.</li>
-</ol>
-<ul>
-<li>The Camera, Image and Trigger &amp; I/O tabs show the bridge's controls under the usual labels when the bridge uses the standard names (exposure time, gain, automatic modes, trigger mode, software trigger and so on). Anything else is in the All Settings tab. The Info tab names the bridge.</li>
-<li>A bridge that stops answering is reported as disconnected and left out of the camera menu until you pick it again or add it again. In Settings, a bridge added by address is marked &quot;not answering&quot;, with a Retry button.</li>
-</ul>
-<h3>Write a Bridge</h3>
-<p>The protocol is small: one TCP connection, with messages that are a line of JSON (and, for frames, the pixels after it). The full description (PROTOCOL.md) and a reference bridge in Python with a simulated camera (atcam_bridge.py) are in atcam-bridges.zip on the @Cam website.</p>
-<ul>
-<li>Run the reference bridge with python3 atcam_bridge.py: a simulated camera with exposure, gain, frame rate, a trigger and several pixel formats, for trying @Cam without hardware or testing a setup.</li>
-<li>To bridge a real camera, subclass its Camera class: list the controls, and return frames from the maker's software.</li>
-<li>Frames can be 8- or 16-bit monochrome, Bayer (@Cam converts them to color, and can save the raw mosaic) or RGB.</li>
-</ul>
-<p class="tip">Bridges are also how Micro-Manager's camera adapters can reach @Cam: a bridge on pymmcore, Micro-Manager's Python interface, can serve whatever camera Micro-Manager drives on that computer.</p>
 <p class="top"><a href="#contents">Back to Contents</a></p>
 </section>
 <section class="page" id="astronomy-cameras">
@@ -252,7 +255,7 @@ em { font-style: italic; }
 <li>Unplugging the camera during an exposure leaves no image from that exposure.</li>
 </ul>
 <h3>Connect a QHYCCD Camera</h3>
-<p>A QHYCCD camera reaches @Cam through a bridge (see Bridges: Other Cameras): a program in the Camera Bridges kit that runs QHYCCD's own library and serves the camera to @Cam. It needs Python 3.9 or later (python3 in Terminal).</p>
+<p>A QHYCCD camera reaches @Cam through a bridge (see Camera Bridges): a program in the Camera Bridges kit that runs QHYCCD's own library and serves the camera to @Cam. It needs Python 3.9 or later (python3 in Terminal).</p>
 <ol>
 <li>Download atcam-bridges.zip from the @Cam website and unzip it.</li>
 <li>Download QHYCCD's SDK for Macs with Apple silicon (the Mac Arm SDK, not the Mac x64 one) from QHYCCD's website, and unpack it, in Downloads say. You don't need to run its install.sh.</li>
@@ -349,6 +352,53 @@ em { font-style: italic; }
 <li>Click Open Stack Frames…, which brings the calibrated lights with it, then click Stack….</li>
 </ol>
 <p>@Graph's User Guide explains each step and its settings, under Calibrate Frames and Stack Frames. Stack Frames is also in @Graph's Toolkits › Astronomy menu, for lights calibrated earlier.</p>
+<p class="top"><a href="#contents">Back to Contents</a></p>
+</section>
+<section class="page" id="webcams-iphones">
+<h2>Webcams &amp; iPhones</h2>
+<p>The Mac's own camera, USB webcams and an iPhone through Continuity Camera work with @Cam through macOS. So do most inexpensive microscope cameras, which work like a webcam. This guide calls them all webcam-style (UVC) cameras.</p>
+<h3>Choose the Camera</h3>
+<ul>
+<li>A USB webcam or microscope camera appears in the camera menu when it is plugged in. The first time, macOS asks whether @Cam may use the camera: click Allow.</li>
+<li>An iPhone that macOS offers as a Continuity Camera appears in the camera menu like any other camera, with the automatic settings macOS gives it.</li>
+<li>With several cameras attached, @Cam opens an external camera before the Mac's built-in one (see Cameras › Which Cameras Work).</li>
+</ul>
+<h3>What a Webcam-Style Camera Offers</h3>
+<ul>
+<li>8-bit color, or grayscale (Image tab › Format).</li>
+<li>The controls the camera reports, and only those. A value under an automatic mode is grayed out until that mode is off. Auto exposure can also override Gain.</li>
+<li>When @Cam can only reach a camera through macOS, Auto exposure offers Continuous or Locked instead of Off: Locked holds the exposure the camera last chose.</li>
+<li>Brightness, Contrast, Gamma, Saturation, Hue and Sharpness, when the camera has them, in Image tab › In-Camera Processing (see Image Corrections).</li>
+<li>Restore Camera Defaults in Info tab › Maintenance, for cameras that offer it.</li>
+<li>No Trigger &amp; I/O tab: triggers and light outputs need a machine-vision camera (see Microscopy Cameras).</li>
+</ul>
+<p class="tip">A webcam or an iPhone has its own lens, so it has no fixed scale: see Scale Bar &amp; Calibration › A Camera With an Ordinary Lens. A microscope camera's scale is kept for each resolution you calibrate.</p>
+<p class="top"><a href="#contents">Back to Contents</a></p>
+</section>
+<section class="page" id="camera-bridges">
+<h2>Camera Bridges</h2>
+<p>A bridge is a separate program that drives a camera @Cam has no driver for and serves its controls and frames to @Cam over the network. @Cam treats a bridged camera like any other, so live view, calibration, corrections, snapshots, time-lapse, movies, mosaics and two-camera views all work with it. A bridge can run on this Mac or on another computer, in any language, using whatever software the camera's maker provides for it.</p>
+<h3>Ready-Made Bridges</h3>
+<p>atcam-bridges.zip on the @Cam website has bridges for ToupTek and XIMEA cameras (see Microscopy Cameras › Connect a ToupTek or XIMEA Camera) and for QHYCCD's astronomy cameras (see Astronomy Cameras › Connect a QHYCCD Camera). They run on Macs with Apple silicon, with the camera maker's own library.</p>
+<h3>Use a Bridge</h3>
+<ol>
+<li>For a ready-made bridge, install the camera maker's software first: ToupTek's SDK, XIMEA's macOS package, or QHYCCD's Mac Arm SDK.</li>
+<li>Start the bridge in Terminal. Its README says how, step by step.</li>
+<li>If the bridge doesn't announce itself on the network, type its address under @Cam › Settings… › Cameras › Camera Bridges, as host:port (for example localhost:48620 for the reference bridge on this Mac), and click Add.</li>
+<li>Choose the bridge from the camera menu, where it appears under its own name next to the cameras plugged into the Mac. The first time, macOS asks whether @Cam may look for devices on the local network.</li>
+</ol>
+<ul>
+<li>The Camera, Image and Trigger &amp; I/O tabs show the bridge's controls under the usual labels when the bridge uses the standard names (exposure time, gain, automatic modes, trigger mode, software trigger and so on). Anything else is in the All Settings tab. The Info tab names the bridge.</li>
+<li>A bridge that stops answering is reported as disconnected and left out of the camera menu until you pick it again or add it again. In Settings, a bridge added by address is marked &quot;not answering&quot;, with a Retry button.</li>
+</ul>
+<h3>Write a Bridge</h3>
+<p>The protocol is small: one TCP connection, with messages that are a line of JSON (and, for frames, the pixels after it). The full description (PROTOCOL.md) and a reference bridge in Python with a simulated camera (atcam_bridge.py) are in atcam-bridges.zip on the @Cam website.</p>
+<ul>
+<li>Run the reference bridge with python3 atcam_bridge.py: a simulated camera with exposure, gain, frame rate, a trigger and several pixel formats, for trying @Cam without hardware or testing a setup.</li>
+<li>To bridge a real camera, subclass its Camera class: list the controls, and return frames from the maker's software.</li>
+<li>Frames can be 8- or 16-bit monochrome, Bayer (@Cam converts them to color, and can save the raw mosaic) or RGB.</li>
+</ul>
+<p class="tip">Bridges are also how Micro-Manager's camera adapters can reach @Cam: a bridge on pymmcore, Micro-Manager's Python interface, can serve whatever camera Micro-Manager drives on that computer.</p>
 <p class="top"><a href="#contents">Back to Contents</a></p>
 </section>
 <section class="page" id="live-view-display">
@@ -824,7 +874,7 @@ em { font-style: italic; }
 <thead><tr><th>Section</th><th>What it sets</th></tr></thead>
 <tbody>
 <tr><td>Choosing a Camera</td><td>Forget My Camera Choice: @Cam then picks the camera to open by itself (see Cameras › Which Cameras Work).</td></tr>
-<tr><td>Camera Bridges</td><td>The addresses of bridges that don't announce themselves (see Bridges: Other Cameras).</td></tr>
+<tr><td>Camera Bridges</td><td>The addresses of bridges that don't announce themselves (see Camera Bridges).</td></tr>
 <tr><td>Remembered for Each Camera</td><td>The sensor pixel size, orientation, white balance, shading correction, the sliders' tops, a frame rate above 30 fps you chose and the Optics choice (Camera lens or Microscope) are kept for each camera, and two cameras' alignment for each pair. Reset for All Cameras… removes all but the alignments.</td></tr>
 </tbody>
 </table>
@@ -903,7 +953,8 @@ em { font-style: italic; }
 <h3>Find</h3>
 <p class="key"><kbd>⌘F</kbd> Edit › Find…: in the guide, go to its search field</p>
 <p class="key"><kbd>⌥⌘F</kbd> Find and Replace…</p>
-<p class="key"><kbd>⌘G</kbd> Find Next</p>
+<p class="key"><kbd>⌘G</kbd> Find Next; in the guide, the next place with your search, then on to the next page</p>
+<p class="key"><kbd>⇧⌘G</kbd> Find Previous; in the guide, the place before, then back to the page before</p>
 <p class="key"><kbd>⌘E</kbd> Use Selection for Find</p>
 <h3>Measuring</h3>
 <p class="key"><kbd>⌫</kbd> Delete the selected measurement or annotation</p>
