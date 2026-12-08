@@ -2950,7 +2950,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>Hiding a toolkit only hides it. Nothing is removed or turned off: Find a Tool still finds every tool, and a hidden toolkit's Batch Processing and Protocol steps still work.</li>
 <li>Two lists leave a hidden toolkit out. Statistics › Regression leaves out the Pharmacology &amp; Biochemistry models. The AI Assistant leaves a hidden toolkit's tool group out of its Tools list and its requests, to keep them small (see AI Assistant › Choosing Tool Groups).</li>
-<li>Hiding applies to windows opened afterward. A graph or image window that is already open keeps the toolkits it opened with. Lab Tools, the Welcome window's More Samples and the Regression list follow at once, and the Toolkits menu follows the graph window in front. Showing a toolkit adds it everywhere at once.</li>
+<li>Hiding or showing a toolkit applies at once, in windows already open as well as new ones: the inspector, image tools, Lab Tools, the Welcome window's More Samples, the Regression list and the Toolkits menu.</li>
 <li>A graph that uses a toolkit's tools, such as one saved with an Rₛ or junction-potential correction, shows that toolkit even when it's hidden, so you can see and change what was applied.</li>
 <li>The keyboard shortcuts of a hidden toolkit's tabs (⇧⌘J for AP Detection, ⇧⌘I for Rₛ Correction) do nothing until it's shown again.</li>
 <li>A guide page that belongs to a hidden toolkit says so, with a button to show it.</li>
@@ -3779,13 +3779,19 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Limit recovery search to a maximum duration</td><td>Off</td><td>Off, the search for recovery runs to the end of the sweep or to the next train.</td></tr>
 <tr><td>Model</td><td>Single exponential</td><td>The recovery fit: Single exponential or Double exponential.</td></tr>
 <tr><td>Fit start delay (ms after peak)</td><td>400</td><td>A single exponential skips the fast early part of the recovery. Choosing Double exponential sets the delay to 0, since it needs that part for its fast τ.</td></tr>
+<tr><td>Resting level</td><td>Free</td><td>Where the fitted curve levels off. Free fits it. Pre-train baseline fixes it at the baseline, assuming full recovery. End of the trace fixes it at the trace's mean over the last part of the recovery window, assuming the trace has settled there.</td></tr>
+<tr><td>Last (ms) of the recovery window</td><td>2000</td><td>For End of the trace: the stretch whose mean is the level. It is held to half the fitted span at most, so the decay itself is fitted.</td></tr>
 <tr><td>Recovery fraction (%)</td><td>95</td><td>Recovery time is when the fit reaches this fraction of the way back to baseline.</td></tr>
 </tbody>
 </table></div>
 <ul>
 <li>The peak found within 100 ms of the step's end is what many studies call the medium AHP (mAHP), and the fixed-latency value the slow AHP (sAHP). Both are measured from the baseline before the train, not from the spike threshold as AP Detection's AHP is.</li>
-<li>The recovery is fitted on the trace averaged into 1 ms bins. A time constant shorter than two bins or longer than three times the fitted span is reported as &quot;not determined&quot;, and fewer than 10 points give no fit.</li>
-<li>If the fit is already past the recovery fraction where it starts, the recovery time is read from the trace smoothed over ±10 ms. If it never gets there, the result says &quot;not reached&quot; and how far it recovered.</li>
+<li>The recovery is fitted on the trace averaged into 1 ms bins; fewer than 10 points give no fit. Each train's row gives the time constant (Tau), or for a double exponential Tau fast, Tau slow and Tau weighted, beside the peak, recovery time and integrals, with — where it isn't determined. Tau weighted is the amplitude-weighted mean of the two, (|A1|·τ1 + |A2|·τ2)/(|A1| + |A2|) (Colquhoun &amp; Sigworth 1995), one number to compare with a single exponential's τ.</li>
+<li>With the resting level Free, a time constant shorter than two bins or longer than half the fitted span is reported as &quot;not determined&quot;: over less than two time constants the level and τ trade off, and a slow drift moves τ far.</li>
+<li>A recovery too slow to finish within the sweep can still give a time constant with a fixed resting level. Fixed, τ comes from the shape of the decay toward a known level, so a recording of a third of τ is enough; one longer than half the fitted span is marked as resting on that level. The result is only as good as the level: Pre-train baseline assumes the cell returns all the way, End of the trace that it has settled where the sweep ends.</li>
+<li>With a fixed level, the Data Log checks the end of the trace. From how much the trace still falls between the two halves of the level's window, it estimates where the trace would settle. End of the trace warns when that is more than 5% of the AHP away from the level, and gives τ refitted at that projected level when it differs by more than 2%, to show how much τ depends on the level. Pre-train baseline warns when the trace would settle more than 5% of the AHP away from the baseline.</li>
+<li>Each train is also fitted from the peak with both a single and a double exponential, with the same resting level. When the model chosen isn't the one the data support, the Data Log says so for those trains and gives both fits. A double exponential is supported when its time constants are at least fivefold apart, each component holds at least 10% of the amplitude, both are determined, and it leaves at most 80% of the single exponential's residual. No F test or AIC is used: thousands of 1 ms bins with correlated noise make any test favor two components.</li>
+<li>If the fit is already past the recovery fraction where it starts, the recovery time is read from the trace smoothed over ±10 ms. If it never gets there, the result says &quot;not reached&quot; and how far it recovered, and says when the fitted curve levels off short of the recovery fraction, so a longer window would not help. Tau can still be given then: it describes the approach to the curve's own resting level.</li>
 <li>Each train's windows (recovery, fit, integral and fixed latency) end before the next train's onset or the next spike of any kind.</li>
 <li>The Data Log gives each train's baseline window and warns when it holds a spike, overlaps a train, was cut short or drifts by more than 0.5 mV.</li>
 <li>When the peak is within 10 ms of the search window's end, or the trace keeps falling past it, the Data Log warns that the true peak may lie beyond: a slow AHP often peaks several hundred ms after the train, so lengthen the window or use the fixed-latency value. A trace above baseline at the peak is flagged too.</li>
@@ -8347,7 +8353,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>⌘D / ⌘R</kbd> Fill Down / Fill Right: copy the selection's first row or column into the rest (spreadsheets)</p>
 <p class="key"><kbd>⌘F</kbd> Find…: the Data Log, Text Editors and spreadsheets show a find bar; in this guide, ⌘F goes to its search field. It is off while you type in a cell</p>
 <p class="key"><kbd>⌥⌘F</kbd> Find and Replace…</p>
-<p class="key"><kbd>⌘G</kbd> Find Next; in this guide, the next place on the page with your search (Return in the search field too)</p>
+<p class="key"><kbd>⌘G</kbd> Find Next; in this guide, the next place with your search, then on to the next page (Return in the search field too)</p>
 <p class="key"><kbd>⇧⌘G</kbd> Find Previous, in a spreadsheet or this guide (elsewhere ⇧⌘G is Graph Selected Text…, below). In the Data Log and Text Editors, Find Previous is in Edit › Find</p>
 <p class="key"><kbd>⌘E</kbd> Use Selection for Find</p>
 <h3>View &amp; Navigation</h3>
@@ -8516,6 +8522,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Cochran WG (1954). Some methods for strengthening the common χ² tests. <em>Biometrics</em>, 10(4):417–451. <a href="https://doi.org/10.2307/3001616">https://doi.org/10.2307/3001616</a>. The expected-count rule for the χ² test.</p>
 <p>Cochran WG (1977). <em>Sampling Techniques</em>, 3rd ed. New York: Wiley. The rule of thumb <em>n</em> ≥ 25 × skewness² for a reliable mean, behind the Compare suggestion at large <em>n</em>.</p>
 <p>Cohen J (1988). <em>Statistical Power Analysis for the Behavioral Sciences</em>, 2nd edition. Hillsdale, NJ: Lawrence Erlbaum Associates. Cohen's h for a difference in proportions.</p>
+<p>Colquhoun D &amp; Sigworth FJ (1995). Fitting and statistical analysis of single-channel records. In Sakmann B &amp; Neher E (eds.), <em>Single-Channel Recording</em>, 2nd ed., 483–587. New York: Plenum. The amplitude-weighted time constant of a double exponential in Slow AHP Analysis.</p>
 <p>Collins KA, Kielkopf JF, Stassun KG &amp; Hessman FV (2017). AstroImageJ: image processing and photometric extraction for ultra-precise astronomical light curves. <em>The Astronomical Journal</em>, 153:77.</p>
 <p>Cook RD (1977). Detection of influential observation in linear regression. <em>Technometrics</em>, 19(1):15–18. <a href="https://doi.org/10.1080/00401706.1977.10489493">https://doi.org/10.1080/00401706.1977.10489493</a>. Cook's distance.</p>
 <p>Cossarizza A, Chang HD, Radbruch A et al. (2021). Guidelines for the use of flow cytometry and cell sorting in immunological studies (third edition). <em>European Journal of Immunology</em>, 51(12):2708–3145.</p>
