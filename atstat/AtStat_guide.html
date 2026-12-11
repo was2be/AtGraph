@@ -204,7 +204,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>A .@graph file opens as a Chart, Spreadsheet or Full Statistics window, whichever it was saved as.</li>
 <li>A .txt or .rtf file, or another plain-text file such as .log or .md, opens in a Text Editor window. Select a table in it and choose Text Tools › Chart Selection… or Send to Spreadsheet…. Save (⌘S) writes plain text; an RTF file's text is saved to a new file, so the original keeps its formatting.</li>
 <li>A text file dropped onto an empty Spreadsheet window loads there as a table instead, split at tabs, semicolons, commas or runs of spaces, whichever its lines use.</li>
-<li>A file saved without its extension, or with a dot in its name (&quot;Trial 2.5 results&quot;), opens by what it holds, in any format @Stat reads. Choose it in File › Open File…, or drop it on the Welcome window or the @Stat Dock icon. A file of another kind is named in an alert and opens no window.</li>
+<li>A file saved without its extension, or with a dot in its name (&quot;Trial 2.5 results&quot;), opens by what it holds, in any format @Stat reads. Choose it in File › Open File…, or drop it on the @Stat Dock icon or any @Stat window. A file of another kind is named in an alert and opens no window.</li>
 <li>Several files open as tabs or as separate windows, as set in Settings › General › File Handling.</li>
 </ul>
 <h3>Choosing Sheets and Tables</h3>
@@ -351,6 +351,19 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Results reach the log only when you click Send to Data Log.</li>
 <li>@Stat itself adds short notes, such as when a chart leaves out part of your data, or how many formulas came in from an Excel or Numbers file.</li>
 <li>Settings › General › Data Log has &quot;Timestamp each log entry&quot; (off by default), which adds the time to each entry; &quot;Log routine file and window activity&quot; (on), which records routine notes such as exports; and Default font size (13 pt), for new Text Editor windows and for the Data Log the next time it opens.</li>
+</ul>
+<h3>Log Shorter Results (Concise)</h3>
+<p>A result is logged in one of two forms. Verbose, the form the Data Log starts in, has everything. Concise has every number and every note about the run, without the explanations of methods, so the numbers are easier to find in a long log.</p>
+<ol>
+<li>In the Data Log's toolbar, click Concise, or choose View › Concise Data Log. The button stays lit, and the menu item checked, while Concise is on.</li>
+<li>In the Full Statistics window, click Send to Data Log.</li>
+<li>For the full entry, click Concise again to turn it off, and click Send to Data Log again.</li>
+</ol>
+<ul>
+<li>The text that goes with a result has two labels. Note is about this run: a warning, rows left out, a method your data forced, a number that goes with them. Method explains how a number is defined or computed, and reads the same whatever the data.</li>
+<li>Concise keeps every number and every Note and leaves the Method text out. The entry's last line says so, so a reader of a saved log knows the explanations exist.</li>
+<li>The choice applies to results logged from then on. Entries already in the log stay as they were written, and the choice is kept between launches.</li>
+<li>Export Report… and File › Print… in the Full Statistics window always write the full result, Method text included. So does the window itself.</li>
 </ul>
 <h3>Text Editors</h3>
 <ul>
@@ -515,7 +528,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>A chart has its own copy of the data it was made from, whether from a spreadsheet or from text: later edits in the spreadsheet don't change it. To chart the edited table, click Data to Chart again (see Spreadsheets).</li>
 <li>File › Duplicate (⇧⌘K) opens an unsaved copy of the front chart. Data Statistics, beside Data to Chart, opens the Full Statistics window on the spreadsheet's data, with no chart needed.</li>
 </ul>
-<p class="tip">Double-click the chart's title, an axis title or a category label to edit it, and an axis's tick values to set its range. Click a data point to see its value.</p>
+<p class="tip">Double-click the chart's title, an axis title or a category label to edit it, and an axis's tick values to set its range. Click a data point to see its value. Drag a rectangle in the plot to zoom.</p>
 <h3 class="part">Chart Types</h3>
 <p>Chart Type, in the Chart tab, lists 8 types under Basic and Statistical; click a heading to show its types. A type that can't show the chart's data is grayed out; point at it to see what it needs. Switching type keeps the data.</p>
 <div class="table"><table>
@@ -697,6 +710,18 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Automatic range: a chart with filled bars always includes zero, because a bar's length is its value. Other marks show a value as a position, so zero is included only when it is close to the data. Line charts pad around the data.</li>
 <li>Show percentages as appears for a chart of values written as percentages, such as 45% or a spreadsheet's percent cells (in the Data Layout box for a pie; on a scatter it applies to both axes). 45%, the default, plots them as percentages (45) and adds (%) to the value-axis title once; 0.45 plots them as fractions. Only values written with % change: plain numbers plot as typed, and editing the axis title or its unit never changes the data.</li>
 </ul>
+<h5>Zoom by dragging</h5>
+<ol>
+<li>Drag a rectangle in the plot. The chart zooms to it when you let go.</li>
+<li>To zoom one axis only, drag along that axis's tick values.</li>
+<li>To zoom back out, double-click an empty part of the plot, or click Reset Zoom at the top right of the chart.</li>
+</ol>
+<ul>
+<li>A zoom sets the Min and Max under Range, so it is saved with the chart, appears in what you print or export, and is undone with ⌘Z. Reset Zoom clears them, also when you typed them yourself.</li>
+<li>A Scatter (X,Y) chart zooms both axes. A rectangle's side shorter than 10 points leaves its axis alone, so a flat rectangle zooms X only and a narrow one Y only.</li>
+<li>Bar / Dot, Box Plot, Line and Horizontal Bar charts zoom their value axis, and a Kaplan-Meier plot its time axis. The Estimation Plot and the pie don't zoom.</li>
+<li>Text labels, lines, arrows and legends on the chart still drag as before, and a click on a point still shows its value.</li>
+</ul>
 <h4>Logarithmic Axes</h4>
 <p>Logarithmic scale, in the Range panel, draws the value axis, or a scatter's X axis, on a base-10 log scale. It is offered for Bar / Dot, Horizontal Bar, Box Plot, Line and Scatter (X,Y) charts.</p>
 <ul>
@@ -726,6 +751,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>The box runs from the first to the third quartile, with a line at the median. Quartiles use the (<em>n</em> + 1) rule (Hyndman–Fan type 6), as in GraphPad Prism and Excel's QUARTILE.EXC; R's ggplot2 and NumPy default to type 7. The rule decides which points count as outliers, so state it in your methods: Copy Chart Legend (Statistics tab) writes the sentence.</li>
 <li>Whiskers reach the most extreme value within 1.5 × IQR (the interquartile range) of the box, Tukey's convention. Points beyond them are drawn as outliers. A category with a single value is drawn as a flat tick.</li>
 <li>Notches narrow each box at median ± 1.58 × IQR/√<em>n</em> (McGill, Tukey &amp; Larsen 1978), using the IQR of the box drawn. Boxes whose notches don't overlap suggest that their medians differ, at roughly 95% confidence: an informal guide, not a test. With small samples a notch can reach past its box; it is then drawn folded outward, as R's boxplot draws it, and a note says so.</li>
+<li>A Box Plot made in @Graph from a sample's summary (its Sample Distributions chart of more than 100 samples) opens here too. Each box was computed from all of its values, but only its statistics were kept: the chart has no values to test, to show in the Chart Data window or to draw as another chart type, and when a box had more outliers than the chart has room for, some are drawn, evenly spaced and including the most extreme. Its caption says so.</li>
 </ul>
 <h4>Violins</h4>
 <p>A violin is a kernel density estimate of each group's values (Gaussian kernel), cut off at the smallest and largest values and scaled to its own widest point, so violins compare in shape. The bandwidth is Silverman's rule, 0.9 × min(SD, IQR/1.34) × <em>n</em>^(−1/5), as in R: because it uses the smaller of the SD and the IQR, an outlier or a second peak does not smooth away the real shape. The solid line marks the median and the dashed lines the quartiles, the same quartiles as Box Plot.</p>
@@ -1055,6 +1081,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>The Descriptive table and Normality tests buttons, in the DATA zone of every analysis, show those tables at any time. The Descriptive table gives <em>n</em>, mean, SD, SEM, median, IQR, min, max, skewness, kurtosis and the mean's CI for each column. With Paired / Repeated measures data on, the Normality table adds what the test assumes normal: the paired differences, or the subject + condition residuals with 3 or more conditions.</li>
 <li>Once a result is showing, changing a setting re-runs it. Choosing another Analysis or Design clears the result until you click Determine Effect.</li>
 <li>While a new run works, the earlier result stays on screen, dimmed, under Running…. Cancel stops the run and keeps the earlier result as it was, marked if the settings or the data changed since it was made. Send to Data Log, Export Report… and File › Print… use the result on screen.</li>
+<li>Text under a result is labeled Note or Method. A Note is about this run: a warning, rows left out, a method your data forced. Method explains how a number is defined or computed. With Concise on in the Data Log, Send to Data Log leaves the Method text out (see Data Log &amp; Text Editors › Log Shorter Results (Concise)).</li>
 </ul>
 <h3>Save the Window</h3>
 <ol>
@@ -1494,6 +1521,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>The curve models are fitted by nonlinear least squares and report each parameter's SE and CI and R² (and AICc, for the unweighted Michaelis–Menten, inhibition and binding fits).</li>
 <li>Constraints: the dose-response fit can hold Bottom, Top or Hill slope at a value you type (such as Bottom = 0 and Top = 100 for percent data), and the competition fit Bottom and Top. A fixed parameter has no SE or CI, and its degree of freedom goes back to the residuals.</li>
+<li>Bottom is fitted unless you hold it. When a fit with Bottom fitted doesn't converge, or leaves Bottom with a CI wider than half the range of the responses, the result says that a known Bottom can be held: 0 for baseline-subtracted or normalized responses.</li>
 <li>Weighting: the dose-response, kinetics, binding and standard-curve fits can be weighted by 1/Y² or 1/Y. The weights come from the fitted curve, re-estimated until they settle (iteratively reweighted least squares; Carroll &amp; Ruppert 1988); R², SEs, CIs and tests then use the weighted sum of squares. A program that takes them from each point's own response, as R's nls(weights = 1/y²) does, gives slightly different numbers.</li>
 <li>Replicates test for lack of fit: offered for the dose-response, kinetics and binding fits when some dose or concentration is repeated.</li>
 <li>Compare, for dose-response, fits 2 or more data sets (each checked column against X, or checked X,Y column pairs) and asks whether one curve fits all, or whether LogEC50, Bottom, Top or Hill slope differs. It gives each data set's LogEC50 difference from the first, with its CI and EC50 ratio, then the extra sum-of-squares <em>F</em> test and, if checked, AICc.</li>
@@ -1535,7 +1563,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <thead><tr><th>Setting</th><th>Default</th><th>What it changes</th></tr></thead>
 <tbody>
 <tr><td>App appearance</td><td>Dark</td><td>Dark, Light or System Default, for menus, panels and windows. It takes effect at once, and View › Dark Mode, Light Mode and System Default set it too.</td></tr>
-<tr><td>Show a line under the front tab</td><td>On</td><td>A thin line in your accent color under the front tab of a window with tabs, also when the window is in the background.</td></tr>
+<tr><td>Mark the front tab in background windows</td><td>On</td><td>When a window with tabs is in the background, its front tab's title turns bold, with a dot in your accent color, so you can see which tab was in front.</td></tr>
 </tbody>
 </table></div>
 <h4>Numbers</h4>
@@ -1739,14 +1767,14 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>⌘D / ⌘R</kbd> Fill Down / Fill Right: copy the selection's first row or column into the rest (spreadsheets)</p>
 <p class="key"><kbd>⌘F</kbd> Find…: the Data Log, Text Editors and spreadsheets show a find bar; in this guide, ⌘F goes to its search field. It is off while you type in a cell</p>
 <p class="key"><kbd>⌥⌘F</kbd> Find and Replace…</p>
-<p class="key"><kbd>⌘G</kbd> Find Next; in this guide, the next place on the page with your search (Return in the search field too)</p>
-<p class="key"><kbd>⇧⌘G</kbd> Find Previous; in this guide, the place before</p>
+<p class="key"><kbd>⌘G</kbd> Find Next; in this guide, the next place with your search, then on to the next page (Return in the search field too)</p>
+<p class="key"><kbd>⇧⌘G</kbd> Find Previous; in this guide, the place before, then back to the page before</p>
 <p class="key"><kbd>⌘E</kbd> Use Selection for Find</p>
 <h3>View &amp; Help</h3>
 <p class="key"><kbd>⌘L</kbd> Show the Data Log, or hide it when it's in front</p>
 <p class="key"><kbd>⌘@</kbd> Show the Welcome window, or hide it when it's in front</p>
 <p class="key"><kbd>⇧⌘U</kbd> Show this User Guide, or hide it when it's in front</p>
-<p>The View menu also has Dark Mode, Light Mode and System Default, with no shortcuts. Window › Merge All Windows gathers every kind of window at once, each kind into its own tabbed window (charts with charts, spreadsheets with spreadsheets, text editors with text editors; not the Data Log, Settings, Welcome or the User Guide). Window › Move Tab to New Window, or dragging a tab out of the tab bar, makes a tab a window again.</p>
+<p>The View menu also has Concise Data Log (see Data Log &amp; Text Editors › Log Shorter Results (Concise)), Dark Mode, Light Mode and System Default, with no shortcuts. Window › Merge All Windows gathers every kind of window at once, each kind into its own tabbed window (charts with charts, spreadsheets with spreadsheets, text editors with text editors; not the Data Log, Settings, Welcome or the User Guide). Window › Move Tab to New Window, or dragging a tab out of the tab bar, makes a tab a window again.</p>
 <h3>Chart Windows</h3>
 <p class="key"><kbd>⌘I</kbd> Show / hide the inspector (as the Sidebar icon in the toolbar does)</p>
 <p class="key"><kbd>Export button</kbd> Same as File › Export…</p>
