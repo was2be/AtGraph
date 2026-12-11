@@ -224,7 +224,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </section>
 <section class="page" id="getting-started">
 <h2>Getting Started</h2>
-<p>This page takes you through a first session: open a file, look around a graph window, measure, make a chart, run a statistic, then save and export. Each part points to the page that covers it in full.</p>
+<p>This page takes you through a first session: open a file, look around a graph window, measure, make a chart, run a statistic, measure a movie of images, then save and export. Each part points to the page that covers it in full.</p>
 <h3>The Welcome Window</h3>
 <p>The Welcome to @Graph window opens at launch. It lists your recent files beside these buttons:</p>
 <div class="table"><table>
@@ -235,13 +235,13 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Open Data Log</td><td>Brings the Data Log to the front.</td></tr>
 <tr><td>User Guide</td><td>Opens this guide.</td></tr>
 <tr><td>Sample Graph, Sample Chart, Sample T-Series</td><td>Open a generated recording, a small bar chart and a simulated calcium-imaging movie, so you can try @Graph without a file of your own.</td></tr>
-<tr><td>More Samples</td><td>Lists samples for microscopy and for each toolkit that isn't hidden. Each opens at the tool that analyzes it.</td></tr>
+<tr><td>More Samples</td><td>Opens a menu of further samples, in a submenu each for Microscopy, for Omics and for every toolkit that isn't hidden. Each sample opens at the tool that analyzes it.</td></tr>
 </tbody>
 </table></div>
 <ul>
 <li>Drop a file anywhere on the window to open it, or click a recent file. To see which files @Graph opens, click &quot;a file&quot; in the line &quot;Drop a file anywhere on this window to open it&quot;.</li>
 <li>The window closes once a file opens. A file @Graph can't open is named in an alert, and a recent file that has been moved or deleted is taken off the list.</li>
-<li>Every sample is made by @Graph, not recorded, and is the same each time. Each button's tooltip says what the sample holds.</li>
+<li>The samples are made by @Graph, not recorded, and are the same each time. The exceptions are the three RNA-seq samples under More Samples › Omics, which hold published data (Fu et al. 2015; see Omics Visualization › Try the Omics Samples). Each button's tooltip, and each menu item's, says what the sample holds.</li>
 <li>To skip the window at launch, uncheck &quot;Show this window at launch&quot; (the same setting as Settings › General › Session › Show Welcome window at launch). To hide the sample buttons, turn off Show sample data buttons there.</li>
 <li>Help › Welcome to @Graph… (⌘@) brings the window to the front, or hides it when it is already in front. Help › @Graph User Guide (⇧⌘U) does the same for this guide.</li>
 <li>With no window open, click the @Graph icon in the Dock to bring the Welcome window back.</li>
@@ -280,6 +280,15 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>For the full tables, or for correlation, regression and categorical tests, click Open Full Statistics Window, set the analysis up and click Determine Effect.</li>
 </ol>
 <p>See Charts › Make a Chart, Statistics on a Chart and Statistics: Overview.</p>
+<h3>Measure a Time Series of Images</h3>
+<ol>
+<li>Click Sample T-Series in the Welcome window: a simulated calcium-imaging movie of one neuron, 86 frames at 20 frames a second. To use your own images, drag an image file, or a folder of TIFFs, onto @Graph. An Image window opens with the image on the left, its playback controls below it and the inspector on the right.</li>
+<li>Press Space to play the movie, and Space again to pause. Drag the scrubber below the image to go to a frame.</li>
+<li>In the toolbar, click Ellipse, then drag over the cell to draw a region of interest (ROI). Draw as many as you like; each gets its own color.</li>
+<li>Click the inspector's Analyze tab. Sweep Mode starts at ΔF/F₀, the change from the baseline as a fraction of it. Click Measure.</li>
+<li>Each ROI's trace appears in a graph below the image, in the ROI's color. Click Send to Graph in that graph's header to open the traces in a Graph window, and measure them there as in Look Around a Graph and Measure, above.</li>
+</ol>
+<p>See Imaging for channels and Z-stacks, detecting ROIs automatically, the background and bleaching corrections, and registration. More Samples › Microscopy has three more images, for the Correct tab and Find Spots.</p>
 <h3>Save and Export</h3>
 <ol>
 <li>Press ⌘S (File › Save) to save a graph, chart or spreadsheet as a .@graph file, which keeps your analysis and the figure's look. Saving never changes your original recording.</li>
@@ -533,13 +542,13 @@ sub { font-size: 0.75em; line-height: 0; }
 <div class="table"><table class="formats">
 <tbody>
 <tr><td><code>.h5 / matrix.mtx</code></td><td><strong>10x Genomics and Matrix Market</strong><br><span class="note">Cell Ranger's feature-barcode matrices open as a heatmap, genes as rows and cells (barcodes) as columns: from the .h5 file (Cell Ranger 2 and later), from the filtered_feature_bc_matrix folder, or from its matrix.mtx or matrix.mtx.gz with features.tsv (or genes.tsv) and barcodes.tsv beside it, gzipped or not (@Graph asks for the folder). Genes are named by their symbols, repeats made unique with -1, -2. A file that counts several kinds of feature (Gene Expression, Antibody Capture, CRISPR guides) or several genomes asks which to open. Any other Matrix Market file opens with numbered rows and columns; complex values report an error.</span></td></tr>
-<tr><td><code>.h5ad</code></td><td><strong>AnnData (H5AD)</strong><br><span class="note">Single-cell matrices, dense or sparse, with their gene and cell names. A file holding several matrices (X, raw/X, layers such as counts) asks which to open, with X, the main one, selected; raw counts are usually in layers/counts or raw/X.</span></td></tr>
+<tr><td><code>.h5ad</code></td><td><strong>AnnData (H5AD)</strong><br><span class="note">Single-cell matrices, dense or sparse, with their gene and cell names. A file holding several matrices (X, raw/X, layers such as counts) asks which to open, with X, the main one, selected; raw counts are usually in layers/counts or raw/X. A file whose cells are grouped (clusters or cell types in /obs) asks whether to open a Cluster Scatter, a Dot Plot or the heatmap (see Open a Single-Cell File).</span></td></tr>
 <tr><td><code>.cls</code></td><td><strong>CLS Class Labels</strong><br><span class="note">Sample class labels for a .gct file. Select the .cls file with the same name together with the .gct and open both: each sample's class is added to its name. A .cls file on its own has no values to plot.</span></td></tr>
 <tr><td><code>.fcs / .lmd</code></td><td><strong>Flow Cytometry Standard (FCS)</strong><br><span class="note">FCS 2.0 to 3.2, and Beckman Coulter's .lmd. Opens in a Cytometry window with every event, compensated with the file's own matrix (see The Cytometry Window). With Open as Table, or with the Flow Cytometry toolkit hidden, it opens as a Spreadsheet window: one row per event and one column per parameter, named by its stain and detector (CD4 (FL1-A)); a file with several data sets asks which to open. Values are made linear as the FCS standard says: log-amplified parameters converted, gain divided out of linear ones, and Time in seconds. Compensation is not applied to the table: when the file holds a spillover matrix, the Data Log says so, and the values are as the instrument recorded them. A file with more events than a sheet holds (25 million cells) opens its first events, and its name and the Data Log say how many. Histogram and ASCII data sets report an error.</span></td></tr>
 <tr><td><code>.wsp</code></td><td><strong>FlowJo 10 Workspace</strong><br><span class="note">The workspace's samples, compensation matrices, transforms and gating tree open in a Cytometry window, with its FCS files found where the workspace says (see The Cytometry Window). It opens there even with the Flow Cytometry toolkit hidden, since a workspace has no table form.</span></td></tr>
 <tr><td><code>.gct</code></td><td><strong>GCT Expression Matrix (Broad Institute)</strong><br><span class="note">Gene Cluster Text, versions 1.2 and 1.3. Opens as a heatmap with row and sample names (version 1.3's row and column fields aren't shown). The file must have as many rows and samples as its header declares. For sample class labels, open its .cls file with it (the CLS Class Labels entry, above).</span></td></tr>
 <tr><td><code>.txt</code></td><td><strong>GEO Series Matrix (NCBI)</strong><br><span class="note">A GEO series matrix file (…_series_matrix.txt) is recognized by its content and opens as a heatmap, with the samples named by their titles. GEO serves it compressed (.txt.gz): decompress it first.</span></td></tr>
-<tr><td><code>.loom</code></td><td><strong>Loom</strong><br><span class="note">A single-cell expression matrix. Opens as a heatmap, genes as rows and cells as columns. For a sparse matrix, check Hide all-zero rows and Hide all-zero columns in the Plot Style panel.</span></td></tr>
+<tr><td><code>.loom</code></td><td><strong>Loom</strong><br><span class="note">A single-cell expression matrix. Opens as a heatmap, genes as rows and cells as columns. For a sparse matrix, check Hide all-zero rows and Hide all-zero columns in the Plot Style panel. A file with cell clusters among its column attributes asks whether to open a Cluster Scatter, a Dot Plot or the heatmap (see Open a Single-Cell File).</span></td></tr>
 </tbody>
 </table></div>
 <h4>Heatmap size limits</h4>
@@ -617,6 +626,23 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Show Sweep Names (toolbar; off by default): result tables include a Sweep column only when the measured sweeps aren't an evenly spaced run (such as sweeps 1, 2, 5). For a run such as 1–10, or every 2nd sweep, the column is left out. Turn the button on to always include it.</li>
 <li>Settings › General › Data Log has &quot;Timestamp each log entry&quot; (off by default), which adds the time to each entry; &quot;Include filename header on file open&quot; (on), which adds a line with the file's name and sweep count; and &quot;Log routine file and window activity&quot; (on), which records files opened, saved or exported and similar activity. Analysis results and errors are always logged.</li>
 </ul>
+<h3>Log Shorter Results (Concise)</h3>
+<p>A result is logged in one of two forms. Verbose, the form the Data Log starts in, has everything: a row for each sweep, the fitted equations and what each number means. Concise has the numbers you usually look for, so they are easier to find in a long log.</p>
+<ol>
+<li>In the Data Log's toolbar, click Concise, or choose View › Concise Data Log. The button stays lit, and the menu item checked, while Concise is on.</li>
+<li>Run the analysis, or click Send to Data Log in the Statistics window. The entry has the settings it used, its summary numbers and every note or warning.</li>
+<li>For the full entry, click Concise again to turn it off, and run the analysis (or click Send to Data Log) again.</li>
+</ol>
+<ul>
+<li>Concise leaves out the table with a row for each sweep (or each train of spikes), the Model and Fitted equations, and the definitions. The entry says how many sweeps were measured, so a reader of a saved log knows the rows exist.</li>
+<li>Notes and warnings are never left out. A note that pointed at a sweep's row, such as a sweep that fired action potentials and was left out of the input resistance, names the sweep.</li>
+<li>The choice applies to results logged from then on. Entries already in the log stay as they were written, and the choice is kept between launches.</li>
+<li>These have a Concise form: a Statistics result (Send to Data Log, in the Statistics window and in Residual Diagnostics), VI Plot, IV Plot, Firing Properties, Sag Analysis, Membrane Test and Slow AHP Analysis (see Electrophysiology Commands). Other results are logged in full in either form.</li>
+<li>A Statistics result's text has two labels. Note is about this run: a warning, rows left out, a method your data forced, a number that goes with them. Method explains how a number is defined or computed, and reads the same whatever the data. Concise keeps every number and every Note and leaves the Method text out; the entry's last line says so.</li>
+<li>Export Report… and File › Print… in the Statistics window always write the full result, Method text included.</li>
+<li>Slow AHP Analysis keeps its summary across trains and, under each train's name, that train's warnings. With a single train there is no summary, so its row stays.</li>
+<li>The graphs and windows a command opens are the same in either form.</li>
+</ul>
 <h3>Text Editors</h3>
 <ul>
 <li>File › New Text Editor (⇧⌘N) opens a separate text window, a new one each time, with the same Text Tools, Find, text size keys and Math Evaluator as the Data Log.</li>
@@ -633,7 +659,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Graph Selected Text… (⇧⌘G)</td><td>Opens the selection as a graph of traces or X-Y data (see Graph Pasted Data, below).</td></tr>
 <tr><td>Chart Selection… (⇧⌘H)</td><td>Opens the selected table as a new chart. Its columns can be separated by tabs, commas or semicolons.</td></tr>
 <tr><td>Send to Spreadsheet…</td><td>Opens the selected table in a new Spreadsheet window, its first row as a header row when it names the columns. Rows are split at tabs, or else at commas or semicolons, and blank lines are left out.</td></tr>
-<tr><td>Omics Plot</td><td>A submenu: Volcano Plot (⌥⌘L), Heatmap (⌥⌘M), Dot Plot, Cluster Scatter, GSEA Bar, Grouped Diverging Bar, Venn Diagram, UpSet Plot and Manhattan Plot, each &quot;from Selected Text…&quot;, and Compute GSEA (Permutation)…. See Omics Visualization for what each needs.</td></tr>
+<tr><td>Omics Plot</td><td>A submenu: Volcano Plot (⌥⌘L), MA Plot, Compare Groups, Heatmap (⌥⌘M), PCA Plot, Dot Plot, Cluster Scatter, GSEA Bar, Grouped Diverging Bar, Venn Diagram, UpSet Plot and Manhattan Plot, each &quot;from Selected Text…&quot;, Compute GSEA (Permutation)… and Gene-List Enrichment…. See Omics Visualization for what each needs.</td></tr>
 <tr><td>Kaplan-Meier Curve from Selected Text…</td><td>Builds a survival curve from a selected Time, Status and Group table (see Charts).</td></tr>
 <tr><td>Smart Visualization… (⇧⌘V)</td><td>Chooses the window that suits the data (see Smart Visualization, below).</td></tr>
 <tr><td>Statistics… (⌘T)</td><td>Opens the Statistics window on the selection, without making a chart.</td></tr>
@@ -724,6 +750,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>With Settings › General › Open files set to &quot;Open as tabs (same window)&quot;, each kind of window tabs with its own kind: a recording opened over an image opens as a window of its own.</li>
 <li>Workbooks bring in cells and formulas (see Spreadsheets › Formulas), not embedded charts or images.</li>
 <li>Files dropped onto the Dock icon or any other @Graph window open the same way, except onto an empty spreadsheet, which loads a dropped table or recording into its own cells.</li>
+<li>A file saved without its extension, or with a dot in its name (&quot;Trial 2.5 results&quot;), opens by what it holds, as it would with its extension: a recording, table, text file, image or saved .@graph document. That includes an mzML or JCAMP-DX spectrum, a NetCDF file, an Igor .h5xp experiment, a FlowJo workspace, a Prairie View series, a Zeiss .lsm, an Olympus .oib, an Open Ephys .continuous file and a Neuralynx file whose header names its type. Formats whose data is in other files found by name (BrainVision, SpikeGLX, WFDB, TDT, Analyze) need their extensions. A file of another kind is named in an alert and opens no window.</li>
 </ul>
 <h4>Choosing sheets and tables</h4>
 <p>When a workbook or Prism file holds several sheets or tables, @Graph lists them with a checkbox each, with the table's size and kind when the file states them. The first is checked, so Return opens it right away.</p>
@@ -800,7 +827,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>Data to Graph… opens the Graph Data window for the table. Check its preview, then click Graph Data (see Data Log &amp; Text Editors › Graph Pasted Data).</li>
 <li>Data to Chart opens a chart window named after the spreadsheet, such as Spreadsheet 1 Chart. A column title typed over several lines keeps its lines: the chart stacks them under the bar.</li>
-<li>Omics Plot is a menu: Volcano Plot, Heatmap, Dot Plot, Cluster Scatter, GSEA Bar, Grouped Diverging Bar, Venn Diagram, UpSet Plot and Manhattan Plot, each built from the table (see Omics Visualization for the columns each needs). Compute GSEA (Permutation)… opens its own setup window and doesn't read the table.</li>
+<li>Omics Plot is a menu: Volcano Plot, MA Plot, Compare Groups, Heatmap, PCA Plot, Dot Plot, Cluster Scatter, GSEA Bar, Grouped Diverging Bar, Venn Diagram, UpSet Plot and Manhattan Plot, each built from the table (see Omics Visualization for the columns each needs). Compute GSEA (Permutation)… and Gene-List Enrichment… open their own setup windows and don't read the table.</li>
 <li>Kaplan-Meier builds a survival curve from columns in this order, under a row of column titles: Time, Status (1 = event, 0 = censored), and optionally Group and Stratum (see Charts).</li>
 <li>Data Statistics opens the Statistics window with the table. @Graph detects whether groups are in rows or columns and asks if unsure.</li>
 <li>All of these use the selection when it is a block of more than one cell, and the whole sheet otherwise. Header rows and columns are always included, so the data keeps its labels. Right-click the selection for Chart Selected Cells, Statistics on Selected Cells and Graph Selected Cells.</li>
@@ -908,7 +935,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Style the chart in the Chart tab's Plot Style, Axes &amp; Labels and Range panels (see Chart Settings), and add statistics on the Statistics tab.</li>
 </ol>
 <ul>
-<li>A first column of row numbers or labels (such as Cell, Subject or ID) labels the rows and is not charted. A chart holds up to 10,000 data points: a larger table isn't opened as a chart, and an edit in the Chart Data window that would pass the limit isn't made. A Kaplan-Meier Curve counts subjects (up to 10,000) and a Manhattan Plot variants (up to 250,000); a Volcano Plot, Heatmap, Venn diagram or UpSet plot has no limit. Chart a summary (one mean per group) or a smaller part of the data.</li>
+<li>A first column of row numbers or labels (such as Cell, Subject or ID) labels the rows and is not charted. A chart holds up to 10,000 data points: a larger table isn't opened as a chart, and an edit in the Chart Data window that would pass the limit isn't made. A Kaplan-Meier Curve counts subjects (up to 10,000) and a Manhattan Plot variants (up to 50,000,000); a Volcano Plot, Heatmap, Venn diagram or UpSet plot has no limit. Chart a summary (one mean per group) or a smaller part of the data.</li>
 <li>A chart has its own copy of the data it was made from, whether from a spreadsheet or from text: later edits in the spreadsheet don't change it. To chart the edited table, click Data to Chart again (see Spreadsheets).</li>
 <li>File › Duplicate (⇧⌘K) opens an unsaved copy of the front chart. The Statistics window's Make Chart, the AI Assistant and Text Tools › Smart Visualization… (⇧⌘V) also open charts.</li>
 </ul>
@@ -1145,12 +1172,25 @@ sub { font-size: 0.75em; line-height: 0; }
 </ul>
 <h4>Range</h4>
 <ul>
-<li>Y Axis Range (Value Axis Range on a Horizontal Bar) has a Min and a Max. Scatter (X,Y), Volcano and Cluster Scatter charts have X Axis Range too, and Kaplan-Meier has only Time Axis Range. Pie, Ridge Plot and, apart from Volcano and Cluster Scatter, the omics types have no range settings.</li>
+<li>Y Axis Range (Value Axis Range on a Horizontal Bar) has a Min and a Max. Scatter (X,Y), Volcano, Cluster Scatter and PCA Plot charts have X Axis Range too, and Kaplan-Meier has only Time Axis Range. Pie, Ridge Plot and, apart from Volcano, Cluster Scatter and PCA Plot, the omics types have no range settings.</li>
 <li>Type a plain number in the data's units, or add a unit to convert it: on an axis titled in mV, -0.08 V is kept as -80. A unit can be typed only when the axis title names one, as in Vm (mV). Editing the axis title or its unit later never moves the range. Marks beyond a typed range are cut at the axis.</li>
 <li>The panel flags a Min or Max that isn't a number (the axis treats it as blank) and a Max that isn't above Min. If a bar chart's range leaves out zero, a warning explains that bar lengths then mislead.</li>
 <li>Automatic range: a chart with filled bars always includes zero, because a bar's length is its value. Other marks show a value as a position, so zero is included only when it is close to the data. Line charts pad around the data.</li>
 <li>Close means that zero costs no more than half again the height the data need: a box plot of values between −25 and −5 gets its zero line, and one over −90 to −60 does not.</li>
 <li>Show percentages as appears for a chart of values written as percentages, such as 45% or a spreadsheet's percent cells (in the Data Layout box for a pie or ridge plot; on a scatter it applies to both axes). 45%, the default, plots them as percentages (45) and adds (%) to the value-axis title once; 0.45 plots them as fractions. Only values written with % change: plain numbers plot as typed, and editing the axis title or its unit never changes the data.</li>
+</ul>
+<h5>Zoom by dragging</h5>
+<ol>
+<li>Drag a rectangle in the plot. The chart zooms to it when you let go.</li>
+<li>To zoom one axis only, drag along that axis's tick values.</li>
+<li>To zoom back out, double-click an empty part of the plot, or click Reset Zoom at the top right of the chart.</li>
+</ol>
+<ul>
+<li>A zoom sets the Min and Max under Range, so it is saved with the chart, appears in what you print or export, and is undone with ⌘Z. Reset Zoom clears them, also when you typed them yourself.</li>
+<li>Scatter (X,Y), Volcano, Cluster Scatter and PCA Plot charts zoom both axes. A rectangle's side shorter than 10 points leaves its axis alone, so a flat rectangle zooms X only and a narrow one Y only.</li>
+<li>A PCA Plot's rectangle grows to the plot's shape before it zooms, so its two axes stay on one scale.</li>
+<li>Bar / Dot, Box Plot, Line and Horizontal Bar charts zoom their value axis, and a Kaplan-Meier plot its time axis. The Estimation Plot and the types with no range settings don't zoom.</li>
+<li>Text labels, lines, arrows and legends on the chart still drag as before, and a click on a point still shows its value.</li>
 </ul>
 <h4>Logarithmic Axes</h4>
 <p>Logarithmic scale, in the Range panel, draws the value axis, or a scatter's X axis, on a base-10 log scale. It is offered for Bar / Dot, Horizontal Bar, Box Plot, Line and Scatter (X,Y) charts.</p>
@@ -1256,7 +1296,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>In the inspector, choose Display › Axes &amp; Labels.</li>
 <li>For a title above the plot, check &quot;Show title&quot;, type it, and set its Size, Font and Color.</li>
 <li>Check &quot;Show axis labels&quot; and type the X label and the Y label: the name, then the unit in the parentheses (Voltage and mV, say). A time axis picks its unit for you.</li>
-<li>To change one axis's label on the plot, double-click the label.</li>
+<li>To change the title or one axis's label on the plot, double-click it.</li>
 </ol>
 <p>Editing a label or its unit changes the text only: the numbers on the axis and the data stay as they are. To convert the values to another unit, see Modifying Graphs › Data Transform.</p>
 <h3>Window Size</h3>
@@ -3633,7 +3673,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Every command except LFP Oscillations needs a sampled recording, not a spike-train raster.</li>
 <li>With a VI Plot, IV Plot or F–I curve result in front, the commands run on the recording it was made from, while that is open. Any other X–Y graph is refused: bring the recording to the front.</li>
 <li>VI Plot, IV Plot, Firing Properties, Sag Analysis and Membrane Test measure the episodes the window shows, and the Spike Sorter sorts the sweeps it shows. A sweep hidden with Review sweeps, or a hidden group, is left out, and the Data Log says how many were. A hidden channel of the same episodes (the current, say) is still read. Fit curves and AP markers are never measured.</li>
-<li>Times in the Data Log are as the X axis shows them, after any Set X = 0 shift. Each of those five tables ends with the definitions of what it reports.</li>
+<li>Times in the Data Log are as the X axis shows them, after any Set X = 0 shift. Each of those five tables ends with the definitions of what it reports. To log only the summary numbers, without the row for each sweep, the equations and the definitions, turn on Concise in the Data Log (see Data Log &amp; Text Editors).</li>
 <li>If you edit the graph while a command runs, the Data Log says so. Run the command again to measure the edited data.</li>
 <li>A command that runs for more than a second shows a small window with Stop. Stop ends the measurement: nothing is logged, no window opens, and the window says &quot;Stopped. Nothing was measured or logged.&quot; The Graph Utilities menu's Combine, Concatenate, Episodic to Continuous and Cumulative Probability work the same way.</li>
 <li>LFP Oscillations, Spike Sorter and Slow AHP Analysis keep one window for each graph: choosing the command again brings that graph's window forward.</li>
@@ -3938,7 +3978,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Choose the Model: 4PL (variable slope), the default; 3PL (Hill slope ±1); 5PL (asymmetric); or Competition binding (Kᵢ).</li>
 <li>Check &quot;X is already log10(dose)&quot; when X holds logarithms. The tab checks it for you when any X is negative.</li>
 <li>When the raw doses include 0, choose what they do under Dose 0 (see Doses of 0, below).</li>
-<li>To hold a plateau, type its value under Fix Bottom at or Fix Top at; blank fits it. For competition binding, type Labeled ligand [L] and Its <em>K</em><sub>d</sub>, in the unit of X.</li>
+<li>To hold a plateau, type its value under Fix Bottom at or Fix Top at; blank fits it. When a fit with Bottom fitted doesn't converge, or the doses don't reach Bottom, the tab says that a known Bottom can be held: 0 for baseline-subtracted or normalized responses. For competition binding, type Labeled ligand [L] and Its <em>K</em><sub>d</sub>, in the unit of X.</li>
 <li>Choose Weighting: None (equal weights), the default; or 1/Y² (relative) or 1/Y, for responses whose scatter grows with their size.</li>
 <li>Click Fit Curves. The curves are drawn on the graph, and each curve's EC50, confidence interval, Hill slope and R² show in the tab.</li>
 <li>Click Log X Axis to show the doses on a log scale.</li>
@@ -3971,21 +4011,21 @@ sub { font-size: 0.75em; line-height: 0; }
 </table></div>
 <p>A log X axis has no place for dose 0, so those points aren't drawn there: a note gives their mean ± SD, and the curve starts at the lowest dose above 0. On a linear axis, a curve whose doses of 0 were fitted runs from 0.</p>
 <h4>Endogenous agonist</h4>
-<p>When the group with no agonist applied responds anyway, because some agonist is already there (released by the tissue, or kept from breakdown), a plateau placed at that group's response puts the curve's foot in the wrong place. This model adds the applied dose X to an endogenous concentration <em>c</em><sub>e</sub>, so the dose-0 group sits on the curve at <em>c</em><sub>e</sub>: Y = Bottom + (Top − Bottom)·(X + <em>c</em><sub>e</sub>)^Hill / ((X + <em>c</em><sub>e</sub>)^Hill + EC50^Hill).</p>
+<p>When the group with no agonist applied responds anyway, because some agonist is already there (released by the tissue or kept from breakdown, present in the medium, or left from an earlier application), a plateau placed at that group's response puts the curve's foot in the wrong place. This model adds the applied dose X to that Background dose, so the dose-0 group sits on the curve at the background dose: Y = Bottom + (Top − Bottom)·(X + Background dose)^Hill / ((X + Background dose)^Hill + EC50^Hill). The applied dose adding to a background dose is toxicology's &quot;additivity to background&quot; (Hoel 1980).</p>
 <ol>
 <li>Put the applied doses in X, with 0 for the group with none.</li>
 <li>Choose the Model: the 4PL fits the Hill slope, and the 3PL fixes it at 1.</li>
 <li>Under Dose 0, choose Estimate endogenous agonist.</li>
 <li>Type the Baseline, the response with no agonist at all (0 by default, for a Y that is the change from a baseline taken before any agonist was present). Bottom is fixed at it.</li>
-<li>Click Fit Curves. Under each curve's row, the tab gives <em>c</em><sub>e</sub> with its interval and the applied EC50.</li>
-<li>If the tab warns that <em>c</em><sub>e</sub> and the EC50 aren't separated, and its <em>F</em> test finds no better fit with a free slope, choose the 3PL and fit again.</li>
+<li>Click Fit Curves. Under each curve's row, the tab gives the Background dose with its interval and the applied EC50.</li>
+<li>If the tab warns that the background dose and the EC50 aren't separated, and its <em>F</em> test finds no better fit with a free slope, choose the 3PL and fit again.</li>
 </ol>
 <ul>
-<li>The EC50 is in total agonist (applied plus endogenous). The applied dose that gives half the response is EC50 − <em>c</em><sub>e</sub>, the applied EC50; an absolute EC50 is an applied dose too.</li>
-<li>The fit is unweighted least squares, with EC50 and <em>c</em><sub>e</sub> fitted as log10. Both have profile-likelihood confidence intervals (Wald, from the covariance, only where a profile can't be found, and labeled so).</li>
-<li>With the Hill slope free, <em>c</em><sub>e</sub> and the EC50 are often not separately determined: a small <em>c</em><sub>e</sub> on a steep curve and a large one on a shallow curve give the dose-0 group the same response. When either CI spans more than a decade or is open, or the two estimates correlate beyond ±0.95, the tab warns, suggests the 3PL, and reports the extra-sum-of-squares <em>F</em> test of the free slope against 1, with the slope-1 fit's EC50 and <em>c</em><sub>e</sub>.</li>
-<li>The model assumes no response at baseline other than Bottom, and that applied and endogenous agonist act as one concentration at the same receptors.</li>
-<li>Batch Processing, Protocols and the AI Assistant give <em>c</em><sub>e</sub> and its interval as columns of their summary.</li>
+<li>The EC50 is in total agonist (applied plus background). The applied dose that gives half the response is EC50 − Background dose, the applied EC50; an absolute EC50 is an applied dose too.</li>
+<li>The fit is unweighted least squares, with EC50 and the background dose fitted as log10. Both have profile-likelihood confidence intervals (Wald, from the covariance, only where a profile can't be found, and labeled so).</li>
+<li>With the Hill slope free, the background dose and the EC50 are often not separately determined: a small background dose on a steep curve and a large one on a shallow curve give the dose-0 group the same response. When either CI spans more than a decade or is open, or the two estimates correlate beyond ±0.95, the tab warns, suggests the 3PL, and reports the extra-sum-of-squares <em>F</em> test of the free slope against 1, with the slope-1 fit's EC50 and background dose.</li>
+<li>The model assumes no response at baseline other than Bottom, and that the applied and the background agonist act as one concentration at the same receptors.</li>
+<li>Batch Processing, Protocols and the AI Assistant give the Background dose and its interval as columns of their summary.</li>
 </ul>
 <h4>Values from the same</h4>
 <p>With a group or pooled curve, the values in one data set often come from one source (a cell, a subject, a plate) measured at several doses: repeated measures, not independent values. Values from the same then fits the curve as a nonlinear mixed-effects model, with a random effect for each data set.</p>
@@ -3993,14 +4033,14 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Lay the table out with one data set per source, and blanks where a source has no value at a dose. Sources may hold different doses.</li>
 <li>Choose Curves: Fit each group (pooled) or Fit all data sets pooled.</li>
 <li>Under Values from the same, choose Data set. When a label column such as Group says which set of sources each row belongs to, choose Data set in Group: each data set's rows in each group are one source, and the label column is left out of the fit.</li>
-<li>Choose Varies between data sets: EC50 (the default) or, with the endogenous-agonist model, <em>c</em><sub>e</sub>, each as a fold change; or Top or Bottom, in the response's units. A plateau the settings hold fixed isn't offered.</li>
+<li>Choose Varies between data sets: EC50 (the default) or, with the endogenous-agonist model, Background dose, each as a fold change; or Top or Bottom, in the response's units. A plateau the settings hold fixed isn't offered.</li>
 <li>Set Weighting to None and click Fit Curves. The fit runs in the background for a few seconds; Stop ends it.</li>
 </ol>
 <ul>
 <li>It works with the 4PL, the 3PL and the endogenous-agonist model. The 5PL, competition binding, weighting and Compare curves are not offered with it.</li>
-<li>The fit is by maximum likelihood, each source's random effect integrated out by adaptive Gauss–Hermite quadrature (30 nodes).</li>
+<li>The fit is by maximum likelihood, each source's random effect integrated out by adaptive Gauss–Hermite quadrature (30 nodes). Each source's integral is checked by a 20-node rule; where the two disagree (when the source's doses all lie on a plateau, or the curve is nearly a step), Simpson's rule on a dense grid is used instead.</li>
 <li>The EC50 is the typical source's (the median across sources), and the curve drawn is the typical source's curve, not the average of the sources' curves, which would be shallower. Check Draw each data set's own curve to draw each source's curve too.</li>
-<li>The EC50, <em>c</em><sub>e</sub> and a free Hill slope have profile-likelihood confidence intervals (Wald where a profile's end can't be found, as the Data Log then says). The parameter that varies has sources − 1 degrees of freedom; the others have N − sources − <em>p</em> + 1, the rule of R's nlme (N values, <em>p</em> fitted curve parameters). When that leaves them no degrees of freedom (too few data sets with repeated values), the tab says so and fits no curve.</li>
+<li>The EC50, the background dose and a free Hill slope have profile-likelihood confidence intervals (Wald where a profile's end can't be found, as the Data Log then says). The parameter that varies has sources − 1 degrees of freedom; the others have N − sources − <em>p</em> + 1, the rule of R's nlme (N values, <em>p</em> fitted curve parameters). When that leaves them no degrees of freedom (too few data sets with repeated values), the tab says so and fits no curve.</li>
 <li>Under the curve's row, the tab gives the SD between data sets and within them, and the EC50 with every value independent.</li>
 <li>The Data Log adds every parameter with its SE, df and CI; a likelihood-ratio test of variation between data sets (half of χ²₁, as an SD can't be below 0); the likelihood-ratio test of a free Hill slope against ±1; the AIC of the other choices of what varies; each data set's own EC50; and a sentence for a paper's Methods.</li>
 <li>Check the Hill slope's test by bootstrap repeats that test with a parametric bootstrap of 199 runs, after the fit is shown. Stop ends it and keeps the fit.</li>
@@ -4046,14 +4086,15 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Error bars</td><td>SD, the replicates' scatter; SEM, the precision of each mean; or the CI of the mean at the confidence level in Settings (95% by default; <em>t</em> on <em>n</em> − 1 df). The legend names which, with <em>n</em>, as a figure's legend should (Cumming, Fidler &amp; Vaux 2007). A dose measured once has no error bar; a note names those curves.</td></tr>
 <tr><td>Curve</td><td>Over the X values measured (the default), or Beyond them (extrapolated): a decade further each side on a log axis, a tenth of the X range on a linear one. A note asks the legend to call that part extrapolated.</td></tr>
 <tr><td>EC50 lines</td><td>On by default: the dashed level lines, at the percentage Show lines at uses (50% when none is shown) or at the absolute EC50's response.</td></tr>
-<tr><td>X axis</td><td>Total (applied + endogenous), the default, adds the fitted <em>c</em><sub>e</sub> to every dose, so the curve is a plain Hill curve in total agonist, rising from the baseline. The vehicle sits at <em>c</em><sub>e</sub>, as an open circle with <em>c</em><sub>e</sub>'s confidence interval as a horizontal error bar with caps. Its X comes from the fit, not from a dose that was set, which the legend should say. The EC50 lines mark the total EC50. Applied dose keeps the doses as given, with the vehicle as a dashed line; the curve then levels off at the vehicle's response, not at the baseline.</td></tr>
-<tr><td><em>c</em><sub>e</sub>'s CI on every point</td><td>With the Total axis, on by default: <em>c</em><sub>e</sub>'s interval through every mean, as the same capped horizontal bar, since each mean's X is its dose plus <em>c</em><sub>e</sub>. The bars share one <em>c</em><sub>e</sub>, so they move together and aren't independent errors; they are left out of the legend.</td></tr>
+<tr><td>X axis</td><td>Total (applied + background), the default, adds the fitted background dose to every dose, so the curve is a plain Hill curve in total agonist, rising from the baseline. The vehicle sits at the background dose, as an open circle with that dose's confidence interval as a horizontal error bar with caps. Its X comes from the fit, not from a dose that was set, which the legend should say. The EC50 lines mark the total EC50. Applied dose keeps the doses as given, with the vehicle as a dashed line; the curve then levels off at the vehicle's response, not at the baseline.</td></tr>
+<tr><td>Background dose's CI on every point</td><td>With the Total axis, on by default: the background dose's interval through every mean, as the same capped horizontal bar, since each mean's X is its dose plus the background dose. The bars share one background dose, so they move together and aren't independent errors; they are left out of the legend.</td></tr>
 </tbody>
 </table></div>
 <ul>
 <li>On a log X axis, which has no place for dose 0, the vehicle group's mean is a dashed line across the figure, and the curve runs a decade below the lowest dose so it can be seen to level off. A note gives the mean. This holds under Fix Bottom at their mean too; under Leave them out, the vehicle is left out of the figure as it is of the fit.</li>
 <li>Data sets that are replicate columns (one value each at shared doses), fitted one by one, are shown as one series: each dose's mean across them, with one curve fitted to all their values.</li>
 <li>Under Values from the same, the curve is the typical data set's, which needn't pass through the means when the data sets weren't all measured at the same doses.</li>
+<li>The Y axis runs from no effect to full effect, 0 to 1 (0 to 100 for a response in %), widened where a point, an error bar or a curve goes beyond it. A response on another scale (a current in pA, say) keeps the range of its data.</li>
 <li>The figure's curves are fits, not data, so tools used on that window leave them out.</li>
 </ul>
 <p class="tip">With only a few replicates, show the individual points: they tell the reader more than any error bar.</p>
@@ -4288,7 +4329,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Moving a bent lane moves its curve with it; dragging its ends changes its length, and its width is typed as W.</p>
 <h4>Rectangle ROIs as lanes</h4>
 <p>While the tool has no lanes of its own, each visible rectangle ROI (not a background ROI) is measured as a lane: the Results list each lane's density (the whole lane above its background, points below it counting 0) and its percentage of the first lane. Click Use ROIs as Lanes to make them the tool's lanes, with roles and bands, or Find Lanes to place lanes of the tool's own. The ROIs stay either way.</p>
-<p class="tip">To try the tool, choose More Samples › Western Blot (Image) in the Welcome window, under Pharmacology &amp; Biochemistry. It opens a blot imaged in two channels (immunoblot and total protein stain), already measured: a ladder, a 2-fold dilution series with its loads, and control and treated lanes. A note in the Data Log describes how the blot was made.</p>
+<p class="tip">To try the tool, choose More Samples › Pharmacology &amp; Biochemistry › Western Blot (Image) in the Welcome window. It opens a blot imaged in two channels (immunoblot and total protein stain), already measured: a ladder, a 2-fold dilution series with its loads, and control and treated lanes. A note in the Data Log describes how the blot was made.</p>
 <h3>Size Bands with a Ladder</h3>
 <ol>
 <li>Make the ladder's lane the ladder: choose Ladder (size marker) as its Role, choose Ladder on its right-click menu, or choose it as Ladder lane under Molecular weight and Rf.</li>
@@ -4452,7 +4493,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Under Results, read the summary, then click Open Results Sheet for a table with one row per well, or one of the other buttons there (see Results, below).</li>
 </ol>
 <p>Choosing another Size for a plate that already has a layout or values keeps the layout of the wells both sizes have and removes the values.</p>
-<p class="tip">Try it: in the Welcome window, More Samples › ELISA Plate opens a generated ELISA read at 450 nm with a 570 nm reference, with standards, blanks, controls and samples at two dilutions. More Samples › Compound Screen Plate opens a 384-well screen with an edge effect: above the plate, compare Corrected, B-score and % activity.</p>
+<p class="tip">Try it: in the Welcome window, More Samples › Pharmacology &amp; Biochemistry › ELISA Plate opens a generated ELISA read at 450 nm with a 570 nm reference, with standards, blanks, controls and samples at two dilutions. Compound Screen Plate, in the same submenu, opens a 384-well screen with an edge effect: above the plate, compare Corrected, B-score and % activity.</p>
 <h3>Lay Out the Wells</h3>
 <h4>Select wells</h4>
 <ul>
@@ -5519,7 +5560,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Click Calibrate Lights… and choose a folder (New Folder makes one). The masters and the calibrated lights are written there, the summary goes to the Data Log, and the calibrated lights open, one series per filter, at the image inspector's Toolkits tab on Aperture Photometry (see Aperture Photometry and Transit Fit).</li>
 <li>To stack the calibrated lights, click Open Stack Frames…, which brings them with it (see Stack Frames).</li>
 </ol>
-<p class="tip">To try it, choose More Samples › CCD Calibration Frames (under Astronomy) in the Welcome window. It makes a small set of raw frames from a made-up camera and opens Calibrate Frames with them.</p>
+<p class="tip">To try it, choose More Samples › Astronomy › CCD Calibration Frames in the Welcome window. It makes a small set of raw frames from a made-up camera and opens Calibrate Frames with them.</p>
 <h4>Frames to take</h4>
 <div class="table"><table>
 <thead><tr><th>Frames</th><th>How to take them</th><th>How many</th></tr></thead>
@@ -5661,7 +5702,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Click Stack… and choose a folder (New Folder makes one). If the frames haven't been measured and aligned yet, or the alignment settings changed, Stack… does that first. Each filter's frames are stacked, the summary goes to the Data Log, and the stacks open.</li>
 </ol>
 <p>To align to another frame, choose it under Reference and click Measure and Align (Stack… does it first).</p>
-<p class="tip">To try it, choose More Samples › Stacking Frames (R, G, B) (under Astronomy) in the Welcome window. It makes 24 frames of one field in three filters and opens Stack Frames with them.</p>
+<p class="tip">To try it, choose More Samples › Astronomy › Stacking Frames (R, G, B) in the Welcome window. It makes 24 frames of one field in three filters and opens Stack Frames with them.</p>
 <h4>Settings</h4>
 <div class="table"><table>
 <thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead>
@@ -5793,7 +5834,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>To time the transit, go on to Time a Transit from One Night, below. To find a period from two transits or more, see Transit Search and Phase Fold.</li>
 </ol>
 <p>Measure Series needs a target and at least one comparison star. Changing an aperture or a setting clears the result, so measure the series again; a series or frame still being measured when you change one is discarded when it ends, and the tab says so. Measure Other Nights then opens no graph; the nights' tables, with the settings they used, stay in the Data Log. The apertures and settings are saved with the image in its .@graph file, and a new image starts with the settings used last.</p>
-<p class="tip">Try it: in the Welcome window, More Samples › Transit Observation (FITS Frames), under Astronomy, makes a night's 160 frames of a made-up star field and opens them at Aperture Photometry with the target and four comparison stars already placed. Click Measure Series. Then, in the light curve's inspector, choose Toolkits › Astronomy › Transit Fit, type P (<em>d</em>) 2.8439, a/R★ 8.6 and b 0.4, choose Fixed u1, u2 with u1 0.44 and u2 0.24, and click Fit: T0 comes out near BJD_TDB 2461203.7799. The planet is made up, so no catalog lists these values; the tab's note gives them too.</p>
+<p class="tip">Try it: in the Welcome window, More Samples › Astronomy › Transit Observation (FITS Frames) makes a night's 160 frames of a made-up star field and opens them at Aperture Photometry with the target and four comparison stars already placed. Click Measure Series. Then, in the light curve's inspector, choose Toolkits › Astronomy › Transit Fit, type P (<em>d</em>) 2.8439, a/R★ 8.6 and b 0.4, choose Fixed u1, u2 with u1 0.44 and u2 0.24, and click Fit: T0 comes out near BJD_TDB 2461203.7799. The planet is made up, so no catalog lists these values; the tab's note gives them too.</p>
 <h4>Apertures</h4>
 <ul>
 <li>While Place apertures is on, clicks place apertures instead of selecting or drawing ROIs. When no star is found under a click, the aperture stays where you clicked and the tab says so.</li>
@@ -6009,7 +6050,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Click Open Periodogram to see the objective against period in a new window.</li>
 <li>Check the best period's harmonics (half and twice it), and fold the curve in Phase Fold to see the transit.</li>
 </ol>
-<p class="tip">Try it: in the Welcome window, More Samples › Transit Light Curve, under Astronomy, opens 20 days of a made-up star's brightness, with a planet's transits, at Transit Search.</p>
+<p class="tip">Try it: in the Welcome window, More Samples › Astronomy › Transit Light Curve opens 20 days of a made-up star's brightness, with a planet's transits, at Transit Search.</p>
 <h4>What is reported</h4>
 <div class="table"><table>
 <thead><tr><th>Value</th><th>How it is found</th></tr></thead>
@@ -6089,6 +6130,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>While a new run works, the earlier result stays on screen, dimmed, under Running…. Cancel stops the run and keeps the earlier result as it was, marked if the settings or the data changed since it was made. Send to Data Log, Export Report… and File › Print… use the result on screen.</li>
 <li>Descriptive table and Normality tests, in the DATA zone of every analysis, show those tables at any time without changing the analysis that Determine Effect runs (see Data Checks and Suggestions › Descriptive Statistics). The window returns to the Descriptive table when the data change.</li>
 <li>Nothing is logged until you click Send to Data Log. The report is headed with the settings and columns that produced it.</li>
+<li>Text under a result is labeled Note or Method. A Note is about this run: a warning, rows left out, a method your data forced. Method explains how a number is defined or computed. With Concise on in the Data Log, Send to Data Log leaves the Method text out (see Data Log &amp; Text Editors › Log Shorter Results (Concise)).</li>
 <li>μ₀ can be typed with a decimal point or a comma. Text that isn't a number stops the run with a message.</li>
 </ul>
 <h3>Save the Statistics Window</h3>
@@ -6645,7 +6687,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <div class="table"><table>
 <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>Constraints</td><td>Check Bottom, Top or Hill slope to hold it at the value you type (for example Bottom = 0 and Top = 100 for data normalized to percent). A fixed parameter is not fitted, so it has no SE or CI and gives its degree of freedom back to the residuals.</td></tr>
+<tr><td>Constraints</td><td>Check Bottom, Top or Hill slope to hold it at the value you type (for example Bottom = 0 and Top = 100 for data normalized to percent). A fixed parameter is not fitted, so it has no SE or CI and gives its degree of freedom back to the residuals. Bottom is fitted unless you hold it: when such a fit doesn't converge, or leaves Bottom with a CI wider than half the range of the responses, the result says that a known Bottom can be held (0 for baseline-subtracted or normalized responses).</td></tr>
 <tr><td>Weighting</td><td>None (equal weights), the default; 1/Y² (relative), for scatter that grows with the response; or 1/Y, for Poisson-like counts. The weights come from the fitted curve's response, re-estimated until they settle (iteratively reweighted least squares, as in GraphPad Prism 5 and later; Carroll &amp; Ruppert 1988). R², the SEs, the CIs and every test then use the weighted sum of squares.</td></tr>
 <tr><td>Replicates test for lack of fit</td><td>Offered when some dose is repeated. Pure error is the scatter of the replicates around their own dose mean, which no curve can remove; the <em>F</em> test asks whether the curve misses the dose means by more than that. A small <em>p</em> means another model may fit better.</td></tr>
 <tr><td>Compare</td><td>Don't compare (one data set), the default, or a question about 2 or more data sets (see Compare curves, below).</td></tr>
@@ -6959,17 +7001,31 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Manhattan Plot and QQ Plot</td><td>Each variant's −log₁₀(<em>p</em>) along the genome, and the same <em>p</em>-values against their expected values.</td></tr>
 </tbody>
 </table></div>
+<p>Three analyses work from these plots or their tables: Compare Groups tests three or more groups together and then each pair (see Compare Three or More Groups), Gene-List Enrichment and GSEA test gene sets (see GSEA and Diverging Bars), and Sample Totals and Sample Distributions check the samples' quality from a Heatmap or PCA Plot (see Heatmap Settings).</p>
+<h3>Try the Omics Samples</h3>
+<p>In the Welcome window, More Samples › Omics opens ready charts whose buttons all work: Edit Analysis…, Compare Groups…, Plot Across Samples, the QC charts and Gene-List Enrichment…. A note at the top of each chart's inspector, About this sample, says what to try; its × hides it, and it isn't saved with the chart.</p>
+<div class="table"><table>
+<thead><tr><th>Sample</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td>Volcano Plot (RNA-seq)</td><td>Real RNA-seq counts of the mouse mammary gland (Fu et al. 2015, GEO GSE60450): luminal cells 2 days into lactation against 18.5 days pregnant, 2 mice each, tested with limma-voom (Law et al. 2014) after TMM. Its numbers match R's limma and edgeR on the same table. Milk-making genes rise.</td></tr>
+<tr><td>Heatmap (RNA-seq)</td><td>All 12 samples of the same study, basal and luminal cells, virgin, pregnant and lactating: the 50 most variable genes as <em>z</em>-scored log-CPM, clustered, with Cell type and Status as color bars.</td></tr>
+<tr><td>PCA Plot (RNA-seq)</td><td>The same 12 samples: PC1 separates basal from luminal cells and PC2 the stages.</td></tr>
+<tr><td>Proteomics Volcano Plot</td><td>Generated label-free intensities with known answers: 2,000 proteins in Control, Drug A and Drug B, 4 each, with missing values and one sample loaded heavier, run with the proteomics preparation. Its note says which proteins change.</td></tr>
+</tbody>
+</table></div>
+<p>Opening an RNA-seq sample also adds the Gene Ontology's Biological Process sets for mouse to the gene-set files Gene-List Enrichment and GSEA list, as GO Biological Process, mouse (sample).gmt: every term with 15 to 500 of the sample's genes, each with the genes annotated to it or to the terms below it. Gene Ontology data from the 2026-07-26 release (MGI annotations of 2026-05-21) are made available under the terms of the CC BY 4.0 license (Ashburner et al. 2000; Gene Ontology Consortium 2025).</p>
+<p>Each sample chart carries a small credit at its bottom left, under the X axis title: &quot;Data: Fu et al. 2015, Nat Cell Biol (GEO GSE60450)&quot; on the RNA-seq samples and &quot;Simulated data&quot; on the proteomics one. It is a text annotation you can move, edit or delete, so a figure made from the chart says where the data came from. The RNA-seq counts are those Fu et al. (2015) deposited in the Gene Expression Omnibus as series GSE60450; Cited Works has the full reference.</p>
 <h3>Make an Omics Plot</h3>
 <ol>
 <li>Put the table in a Spreadsheet window, or select it in the Data Log or a Text Editor window. A table may be separated by tabs, commas or semicolons, with its names in a header row.</li>
 <li>Choose the plot from an Omics Plot menu. In a Spreadsheet window, click Omics Plot in the toolbar and choose, say, Dot Plot. For selected text, choose Dot Plot from Selected Text… from File › Omics Plot or from the Text Tools menu's Omics Plot submenu.</li>
-<li>A Volcano Plot opens its setup window first. The other plots open at once.</li>
+<li>A Volcano Plot and an MA Plot open their setup window first. The other plots open at once.</li>
 <li>Style the plot in the Chart tab's Plot Style panel, in the box named after the plot. Axes &amp; Labels holds the titles, fonts, grid and Show legend.</li>
 <li>For sentences that state how the plot was made (its transforms, thresholds, counting rules and what was left out), open the Statistics tab and click Copy Chart Legend.</li>
 </ol>
 <ul>
 <li>Quoted cells and decimal commas are read. Blank cells and NA are missing values.</li>
-<li>MA Plot, PCA Plot and Stacked Composition Bar have no command of their own: make a Volcano Plot, a Heatmap or a Grouped Diverging Bar and switch to them (see each plot).</li>
+<li>Stacked Composition Bar has no command of its own: make a Grouped Diverging Bar and switch to it (see Show a Stacked Composition Bar). A Volcano Plot can also be shown as an MA plot, and a Heatmap as a PCA Plot, by switching.</li>
 <li>Under Chart Type, the omics types are listed under Omics Visualization. A type is grayed out unless the chart holds that plot's kind of data, so an ordinary chart can't become a Volcano Plot.</li>
 <li>Text Tools › Smart Visualization… (⇧⌘V) opens a selected table as the plot its headers and shape suggest, and asks when it can't tell.</li>
 <li>The spreadsheet icon in the plot's toolbar opens its data as a table (see Charts › Edit the Data in the Chart Data Window), and the Export button saves the data as CSV or TSV (see Exporting Results › Export a Table).</li>
@@ -6980,7 +7036,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>Select the table and choose File › Omics Plot › Volcano Plot from Selected Text… (⌥⌘L), or Omics Plot › Volcano Plot in a Spreadsheet window. The Set Up Volcano Plot window opens.</li>
 <li>At the top, choose Compute from Replicates or Already Have Fold Change / <em>p</em>-values. The window starts on the second when the headers name a fold change and a <em>p</em>-value (such as log2FC, padj, FDR or limma's P.Value).</li>
-<li>For replicates, set each column to Group A, Group B or Exclude, with at least 2 columns in each group (fold change is Group B relative to Group A). Then choose the Input Scale and the Significance Test.</li>
+<li>For replicates, the window first puts the columns in two groups by their names when the names make exactly two (KO_1 … and WT_1 …), with the group that looks like a control (WT, Control, Vehicle, DMSO and the like) as Group A; otherwise the first half of the columns is Group A and the rest Group B. A note says which rule it used. To group by a factor instead, click Samples… (see Heatmap and PCA Plot › Group the Samples), then choose the factor under Groups from and the two of its levels to compare. Check each column's group: set it to Group A, Group B or Exclude, with at least 2 columns in each group (fold change is Group B relative to Group A, so make Group A the baseline, such as the control). Name the groups under Group A name and Group B name: a blank name is the one the group's columns share, shown in gray (KO_1, KO_2 and KO_3 give KO). Then choose the Input Scale and the Significance Test.</li>
 <li>For results you already have, check the columns chosen for Fold change, <em>p</em>-value, Adjusted <em>p</em> and Mean expression, and how the fold change is read (Read as).</li>
 <li>To color, size or shape the points by a spare column from the start, choose it under Aesthetic Mapping (optional).</li>
 <li>Click Generate Volcano Plot. The plot opens in a new Chart window.</li>
@@ -6988,7 +7044,16 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>The window explains each setting under it, and counts what it will leave out. A table exported from R, whose header has one name fewer than its rows, is read with the names over the right columns.</li>
 <li>When a plot computed from replicates has no significant feature, a message says why.</li>
+<li>With the groups named, the X axis title reads Log2 Fold Change (KO / WT), the legend reads Up in KO and Down in KO, and the Chart Legend names both groups and the columns in each.</li>
 </ul>
+<h5>Change the analysis</h5>
+<p>A plot computed from replicates keeps its table and setup with the chart. To move a column to another group, rename the groups or change the test, click Edit Analysis… in the Volcano Plot box in Plot Style. The setup window opens as you left it; click Update Volcano Plot to run the analysis again on the same chart (Edit › Undo Edit Analysis puts it back). Titles you typed are kept. A plot made from fold changes and <em>p</em>-values you supplied has nothing to run again, and a plot saved by an earlier version of @Graph didn't keep its setup: make it again from the original table.</p>
+<h5>Go on to GSEA or a heatmap</h5>
+<ol>
+<li>To test gene sets against the plot's ranking, click Run GSEA on This Ranking… in the Volcano Plot box in Plot Style. Compute GSEA opens with the ranked list filled in, ranked by the <em>t</em> statistic of each feature (for fold changes and <em>p</em>-values you supplied, by the sign of the fold change times −log₁₀ <em>p</em>). Add the gene sets and click Compute.</li>
+<li>To see the significant features' replicate values, click Heatmap of Significant Features (a plot computed from replicates). A new heatmap opens with the features called Up, then those called Down, each by <em>p</em>-value, and the samples of group A, then group B, with a color bar for the groups (and one for the pairs or batches of a paired or batch design). The values are on the scale the test used: log₂ for linear intensities, and TMM log-CPM over the whole table for raw counts. The heatmap's caption says which features and values it holds.</li>
+<li>To check the test, click P-Value Histogram in the Volcano Plot box. A bar chart opens with the raw <em>p</em>-values in 20 bins of 0.05 (each closed on the right, as R's hist). With no feature changed it is flat, about a twentieth of the features in each bin; features with an effect add a peak near 0. A rise toward 1, or a hump in the middle, suggests the test's assumptions do not fit the data. Its caption says which volcano it came from.</li>
+</ol>
 <h5>Compute from replicates</h5>
 <div class="table"><table>
 <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
@@ -6996,8 +7061,12 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Input Scale</td><td>Already log₂ (used as they are), Linear intensities (the default: log₂-transformed before the test) or Raw counts (read counts, such as RNA-seq). A warning appears when the values don't look like the scale chosen.</td></tr>
 <tr><td>Zeros</td><td>For Linear intensities: Treat as missing (the default) leaves out values of zero or below, which have no logarithm. Add pseudocount adds half the smallest positive value in the table to every value before log₂.</td></tr>
 <tr><td>Minimum valid values per group</td><td>Features with fewer valid values than this in either group are left out before testing, so they enter neither the variance prior nor the <em>p</em>-value adjustment (2 by default; 0 turns the filter off). A zero treated as missing is not a valid value. Not shown for Raw counts.</td></tr>
-<tr><td>Significance Test</td><td>Moderated <em>t</em>-test (eBayes), the default, or Welch's <em>t</em>-test. Raw counts always use the moderated <em>t</em>.</td></tr>
-<tr><td>Intensity-dependent prior (limma-trend)</td><td>With the moderated <em>t</em>-test, lets the prior variance follow average intensity, since low-abundance features are noisier (off by default; always on for Raw counts). Recommended for proteomics and other intensity data.</td></tr>
+<tr><td>Proteomics Preparation</td><td>For log or linear intensities, three steps on the log₂ values before the test, each off at first and each stated in the methods text. Keep features with values in at least 70% (or the percent you type) of one group's samples: Perseus's valid-values filter, which keeps a protein measured in one group only. Normalize: None, Median centering (each sample's values moved so its median is the samples' common median) or Quantile (every sample given the same distribution, as limma's normalizeQuantiles). Impute missing values: each sample's gaps drawn from a normal distribution 1.8 SD below its mean with 0.3 times its SD (Perseus), from the Seed shown, so the same seed gives the same values. Imputed values are not measurements, and a protein missing from a group is then tested as if it were measured low there, so its <em>p</em>-value can be too small; the methods text gives how many values were imputed. A Heatmap of Significant Features shows the values normalized as the test normalized them, without the imputed ones.</td></tr>
+<tr><td>Design</td><td>Independent samples (the default), Paired or Adjust for a batch. Paired by name appears when the column names pair the groups' columns, such as P1_N with P1_T or Tumor-P2 with Normal-P2 (a part of the name with a letter in it, found once in each group). Paired by and Adjust for appear for each factor in Samples… other than the groups' own. Paired matches each sample in one group with one in the other (such as tumor and normal from one person) and leaves out a column whose partner is missing; Adjust for removes the difference between batches the samples were run in. The window says what the design pairs or adjusts for, and why it can't be fit when it can't.</td></tr>
+<tr><td>Counts method</td><td>For Raw counts: Automatic (the default), limma-trend or voom. Automatic uses voom when the largest library is more than 3 times the smallest, and limma-trend otherwise; the window says which it will use and why. Choosing limma-trend for libraries more than 3-fold apart shows a warning.</td></tr>
+<tr><td>Significance Test</td><td>Moderated <em>t</em>-test (eBayes), the default, or Welch's <em>t</em>-test. Raw counts and a Paired or Adjust for design always use the moderated <em>t</em>.</td></tr>
+<tr><td>Intensity-dependent prior (limma-trend)</td><td>With the moderated <em>t</em>-test, lets the prior variance follow average intensity, since low-abundance features are noisier (off by default; always on for Raw counts tested with limma-trend, and off with voom, whose weights do this instead). Recommended for proteomics and other intensity data.</td></tr>
+<tr><td>Test against a fold-change threshold (TREAT)</td><td>With the moderated <em>t</em>-test, tests whether each feature's change is larger than the |log₂ fold change| you enter (1, a 2-fold change, at first), not whether it differs from 0 (off by default). The adjusted <em>p</em>-values then control the false discovery rate among the features called Up or Down, and the plot's fold-change cut-off is this threshold.</td></tr>
 </tbody>
 </table></div>
 <h5>Fold changes and <em>p</em>-values you already have</h5>
@@ -7017,10 +7086,11 @@ sub { font-size: 0.75em; line-height: 0; }
 <div class="table"><table>
 <thead><tr><th>Control</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>Use adjusted <em>p</em>-value for y-axis and thresholds</td><td>On by default. Turn it off to plot and threshold the unadjusted <em>p</em>-values. The Y axis title follows the choice (&quot;-Log10(Adjusted P-value)&quot; or &quot;-Log10(P-value)&quot;) unless you typed your own.</td></tr>
-<tr><td>|log₂ FC|</td><td>A feature is Up or Down only when its |log₂ fold change| is at or above this value (1 by default, a 2-fold change; 0 to 5)…</td></tr>
+<tr><td>Y axis</td><td>P-value (the default) or Adjusted <em>p</em>: what the Y axis plots, as −log10. Most published volcanoes plot the raw <em>p</em>-value: adjusted <em>p</em>-values tie in runs, which draws the points in horizontal bands. The Y axis title follows the choice (&quot;-Log10(P-value)&quot; or &quot;-Log10(Adjusted P-value)&quot;) unless you typed your own.</td></tr>
+<tr><td>Significant when</td><td>Adjusted <em>p</em> (the default) or P-value: which <em>p</em>-value must be below the Significance cut-off for a feature to be Up or Down. Raw <em>p</em>-values do not control false discoveries across thousands of features, and the box says so when they are chosen. When the Y axis and this differ, the dashed line is drawn at the largest plotted <em>p</em>-value whose other <em>p</em>-value passes, which separates the called features from the rest, and the box and Chart Legend give its value. A chart saved before these were two settings opens with both set as its one switch was.</td></tr>
+<tr><td>|log₂ FC|</td><td>A feature is Up or Down only when its |log₂ fold change| is at or above this value (1 by default, a 2-fold change; 0 to 5)… With TREAT, the cut-off is the threshold the <em>p</em>-values were tested against, and the box shows it as fixed: to change it, run the test again with Edit Analysis….</td></tr>
 <tr><td>Significance</td><td>…and its <em>p</em>-value is below this one (0.05 by default; 0.001 to 0.2).</td></tr>
-<tr><td>Up, Down, N.S., Size, Opacity</td><td>The three categories' colors, and the points' size and opacity.</td></tr>
+<tr><td>Up, Down, Other, Size, Opacity</td><td>The three categories' colors (Other is &quot;Below cut-offs&quot;: features that miss the <em>p</em>-value cut-off, the fold-change one or both, so a feature with a tiny adjusted <em>p</em> but a small change is drawn here too), and the points' size and opacity.</td></tr>
 </tbody>
 </table></div>
 <ul>
@@ -7032,14 +7102,32 @@ sub { font-size: 0.75em; line-height: 0; }
 <h4>Show an MA Plot</h4>
 <p>An MA plot shows the same features as average expression (A, on X, log₂) against log₂ fold change (M, on Y), with a solid line at M = 0 and the fold-change thresholds as dashed lines.</p>
 <ol>
-<li>Make a Volcano Plot. With Already Have Fold Change / <em>p</em>-values, choose a Mean expression column in the setup window.</li>
-<li>In Plot Style › Volcano Plot, set Display to MA Plot. Set it to Volcano to go back.</li>
+<li>Select the table and choose MA Plot from the Omics Plot menu. The setup window is a Volcano Plot's (see Make a Volcano Plot).</li>
+<li>With Already Have Fold Change / <em>p</em>-values, choose the Mean expression column, such as baseMean or AveExpr; Generate MA Plot stays off until one is chosen. Computed from replicates, mean expression is computed for you.</li>
+<li>Click Generate MA Plot. The chart is a Volcano Plot shown as an MA plot: in Plot Style › Volcano Plot, Display switches between MA Plot and Volcano.</li>
 </ol>
 <ul>
 <li>Computed from replicates, A is the mean of all the feature's log₂ values over both groups, as limma's AveExpr (mean log-CPM for raw counts).</li>
 <li>An imported column's header decides its scale. One that says log or AveExpr is used as it is. baseMean, or any other mean without &quot;log&quot;, is converted to log₂; a mean of 0 has no log₂, so that feature is left off the MA plot. For any other header, negative values mean the column is already on a log scale.</li>
 <li>Without mean expression, Display is grayed out and a note under it says why.</li>
 <li>Switching Display changes the chart's title and axis titles to suit, except those you typed yourself. Mappings, labels and search work in both displays.</li>
+</ul>
+<h4>Compare Three or More Groups</h4>
+<p>When a table has three or more groups (such as WT, KO1 and KO2, or several doses or time points), Compare Groups first tests whether any group differs (limma's moderated F-test), then compares each pair from the same fit, so each pair's test uses the replicates of every group.</p>
+<ol>
+<li>Select the table and choose File › Omics Plot › Compare Groups from Selected Text… (also in the Text Tools menu's Omics Plot submenu), or Omics Plot › Compare Groups in a Spreadsheet window. On a Heatmap or PCA Plot, click Compare Groups… in the chart's box in Plot Style to compare the groups of its own table. In the Set Up Volcano Plot window, also when it is opened with Edit Analysis…, a button such as Compare All 3 Groups… opens the same window once Groups from names a factor with three or more levels.</li>
+<li>Check each column's group: the window fills them in from the column names (KO1_1, KO1_2, … WT_1 …) or the factor chosen under Groups from. Type a group to change it; a blank leaves the column out. Samples… sets factors from a pasted table or a sample sheet file, as for a volcano plot.</li>
+<li>To compare groups within batches, or within subjects measured in every group, choose that factor under Adjust for.</li>
+<li>Choose the Input Scale and its settings, as for a volcano plot (see Compute from replicates).</li>
+<li>Click Compare Groups. The F-Test table opens first: each feature's average log₂ value, the log₂ fold change of every pair, F, <em>p</em> and FDR, most significant first.</li>
+<li>The window then lists every pair with how many features are higher and lower at FDR &lt; 0.05. Click Volcano Plot beside a pair to open its volcano, or Open Every Volcano Plot.</li>
+</ol>
+<ul>
+<li>Each feature is fit once with every group (limma's lmFit on ~ group, or ~ factor + group), every pair is a contrast of that fit (contrasts.fit), and the variances are moderated by one empirical Bayes prior (eBayes). The F-test and the pairs' <em>p</em>-values are those of limma's topTableF and topTable.</li>
+<li>A group that looks like a control (WT, Control, Vehicle and the like) is the reference and comes first; each pair's fold change is the later group over the earlier one.</li>
+<li>The F-test's <em>p</em>-values are adjusted (Benjamini-Hochberg) across the features tested; each pair's are adjusted across that pair's features, as on any volcano.</li>
+<li>Every group needs at least 2 columns. Minimum valid values applies in every group, and Proteomics Preparation works as for a volcano plot (its valid-values filter keeps a feature with enough values in any one group).</li>
+<li>A pair's volcano keeps the whole comparison: Edit Analysis… reopens Compare Groups with the table and the groups as they were, and Heatmap of Significant Features and Plot Across Samples show the pair's two groups. Run GSEA on This Ranking…, Gene-List Enrichment… and P-Value Histogram work as on any volcano.</li>
 </ul>
 <h4>Map a Column to Color, Size, Shape or Opacity</h4>
 <p>Any spare column of the table can drive the points' color, size, shape or opacity: a column set to Exclude under Compute from Replicates, or one not chosen for a role under Already Have Fold Change / <em>p</em>-values. Choose a column for each in Plot Style › Aesthetic Mapping, or in the setup window, where a column can drive only one of the four.</p>
@@ -7057,34 +7145,40 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>Click a point. A popup shows its name, log₂ fold change, <em>p</em>-value and adjusted <em>p</em>-value, its value in each mapped column and, when @Graph computed the statistics, the fold change's confidence interval, SE, <em>t</em> and df.</li>
 <li>Check Show name on plot to label the point on the chart.</li>
+<li>To see the feature in each sample, click Plot Across Samples (a plot computed from replicates). A chart opens with the feature's value in each sample of group A and group B as points, normalized as its heatmap shows them (TMM log-CPM for counts), as DESeq2's plotCounts. Its caption says which values these are.</li>
 </ol>
 <ul>
-<li>To label many at once, use Label Genes Matching Criteria in Plot Style. Set Min |Log₂ FC| and the <em>p</em>-value a feature must be below (1 and 0.05 at first; the adjusted <em>p</em>-value, when those are in use), choose a Category (Any, Significant (Up or Down), Up only or Down only), then click Label Matching Genes (<em>n</em>), where <em>n</em> is the number that match.</li>
+<li>To label many at once, use Label Genes Matching Criteria in Plot Style. Set Min |Log₂ FC| and the <em>p</em>-value a feature must be below (1 and 0.05 at first; the one Significant when uses), choose a Category (Any, Significant (Up or Down), Up only or Down only), then click Label Matching Genes (<em>n</em>), where <em>n</em> is the number that match.</li>
 <li>Labeled Genes (<em>n</em>) lists the labels. Click the × beside one to remove it, or Clear All; ⌘Z undoes either. Labels are saved with the chart.</li>
-<li>Type in Search / highlight gene… to ring and name every point whose name contains the text, in any capitalization. Exports, prints and copies show the matches until you clear the search.</li>
+<li>Type in Search / highlight gene… to ring every point whose name contains the text, in any capitalization, and name each one where its name fits (the 500 most significant at most). Exports, prints and copies show the matches until you clear the search.</li>
+<li>Names are placed so they don't overlap, the most significant first: beside the point, above or below it, or a few lines away with a thin line back to it. A checked name with no free spot is still drawn, up and to the right of its point.</li>
 </ul>
 <h4>How the Statistics Are Computed</h4>
 <ul>
 <li>Fold change is the difference of the two groups' means on the log₂ scale, mean(B) − mean(A), never the logarithm of a ratio of raw means.</li>
 <li>Moderated <em>t</em>-test (eBayes): limma's empirical Bayes method (Smyth 2004), as its lmFit followed by eBayes (with trend = TRUE for the intensity-dependent prior). Each feature's variance is drawn toward a prior estimated from all the features, which gives steadier and more powerful tests with the few replicates usual in omics work.</li>
 <li>Welch's <em>t</em>-test: an unpaired <em>t</em>-test with unequal variances, on each feature by itself. It needs at least 2 values in each group, whatever Minimum valid values per group is set to.</li>
-<li>Raw counts follow the edgeR and limma workflow (Law et al. 2014): features with too few counts are removed (edgeR's filterByExpr, with its defaults), the libraries are normalized for sequencing depth and composition by TMM (Robinson &amp; Oshlack 2010), counts become log₂ counts per million (log-CPM, prior count 2), and the moderated <em>t</em>-test runs with the intensity-dependent prior. A feature with a blank or negative count is left out, and the setup window says how many.</li>
-<li><em>p</em>-values are adjusted by the Benjamini-Hochberg false discovery rate (BH-FDR) over the features tested.</li>
+<li>Raw counts follow the edgeR and limma workflow (Law et al. 2016): features with too few counts are removed (edgeR's filterByExpr, with its defaults), the libraries are normalized for sequencing depth and composition by TMM (Robinson &amp; Oshlack 2010), and the moderated <em>t</em>-test runs by one of two methods. limma-trend turns counts into log₂ counts per million (log-CPM, prior count 2) and runs the moderated <em>t</em>-test with the intensity-dependent prior. voom (Law et al. 2014) turns counts into log-CPM with a count of 0.5 added, fits the trend of each feature's variability against its average count (lowess, with limma's span for the number of features), gives every count a precision weight from that trend, and runs the moderated <em>t</em>-test on the weighted linear model with one constant prior, as limma's voom, lmFit and eBayes do. A feature with a blank or negative count is left out, and the setup window says how many. Because of the added count, the fold change of a feature with very few counts is pulled toward 0.</li>
+<li>limma-trend is less accurate when the largest library is more than 3 times the smallest, as log-CPM variance then depends on each sample's depth, which voom's weights model. Counts method's Automatic uses voom then, and the methods note names the method and the ratio. With limma-trend chosen for such libraries, the setup window and the methods note warn.</li>
+<li>With Design set to Independent samples, both tests compare two unpaired groups. Paired and Adjust for fit each feature as a linear model with a term for each pair or batch and one for the group (limma's lmFit with the design ~ pair + group or ~ batch + group), then moderate the group term's variance as above (eBayes, with limma-trend and TREAT if chosen). The fold change is the group difference within pairs or batches, and the differences between them leave the error. A paired column whose partner is missing is left out, and the methods note names it. Each feature is fit on the values it has, so a missing value costs that feature a degree of freedom. For designs with more than one such factor, run limma, DESeq2 or edgeR and make the Volcano Plot from its results with Already Have Fold Change / <em>p</em>-values.</li>
+<li><em>p</em>-values are adjusted by the Benjamini-Hochberg false discovery rate (BH-FDR) over the features tested. A feature is highlighted only when it also passes the fold-change cut-off, which is applied after the adjustment, so the false discovery rate among the highlighted features is no longer guaranteed to be at most the <em>p</em>-value cut-off (McCarthy &amp; Smyth 2009). The Chart Legend says so whenever a fold-change cut-off is used with adjusted <em>p</em>-values.</li>
+<li>With Test against a fold-change threshold (TREAT), each <em>p</em>-value tests whether the feature's |log₂ fold change| is larger than the threshold τ, as limma's treat (McCarthy &amp; Smyth 2009): from the same moderated variance and degrees of freedom, <em>p</em> is the chance that a <em>t</em> on those degrees of freedom exceeds (|M| − τ)/SE plus the chance it exceeds (|M| + τ)/SE, where M is the fold change. The adjustment then controls the false discovery rate among the features called Up or Down, which need only the <em>p</em>-value (any adjusted <em>p</em> below 0.5 already means |M| &gt; τ), and the Chart Legend has no caveat. The <em>t</em> shown is (|M| − τ)/SE with M's sign, or 0 when |M| is below τ; the fold change's interval is unchanged.</li>
 <li>Each feature tested gets its log₂ fold change with a confidence interval at the level in Settings › Statistics, its standard error, <em>t</em> and degrees of freedom. For the moderated <em>t</em>-test the interval is that of limma's topTable(confint = TRUE); for Welch's <em>t</em>-test it is the Welch interval.</li>
 <li>The note in the Volcano Plot box gives the prior (<em>d</em>₀ and s₀²) and the number of features it rests on, and calls it weak with fewer than 10. With fewer than 3 usable features there is no prior: each feature gets an ordinary pooled <em>t</em>-test, and the note says so. With a minimum of 0 or 1, the note also says that a feature with one value in each group is tested on the prior variance alone, as in limma.</li>
 </ul>
 <h3 class="part">Heatmap and PCA Plot</h3>
-<p>A Heatmap draws a matrix as a grid of colored cells: an expression matrix, a correlation matrix or any table of numbers. It needs row names in the first column and column names in the first row. Opening an expression-matrix file builds one directly (see Supported File Formats › Genomics and Cytometry, which also gives the size limits).</p>
+<p>A Heatmap draws a matrix as a grid of colored cells: an expression matrix, a correlation matrix or any table of numbers. It needs row names in the first column and column names in the first row. A correlation matrix (square, the same names in the same order on both axes, 1 on the diagonal, symmetric, values from −1 to 1) opens with Normalize set to None and a fixed −1 to 1 color scale centered on 0, and clusters its rows and columns together. Opening an expression-matrix file builds one directly (see Supported File Formats › Genomics and Cytometry, which also gives the size limits).</p>
 <h4>Make a Heatmap</h4>
 <ol>
 <li>Select the matrix and choose File › Omics Plot › Heatmap from Selected Text… (⌥⌘M), or Omics Plot › Heatmap in a Spreadsheet window. The heatmap opens at once.</li>
-<li>In Plot Style › Heatmap, check Log2 transform for raw counts or intensities, and choose how to Normalize.</li>
+<li>In Plot Style › Heatmap, choose a Transform and how to Normalize. For raw read counts choose Counts (TMM log-CPM): each sample is normalized for sequencing depth and composition by edgeR's TMM and shown as log2 counts per million (prior count 2), as edgeR's cpm(log = TRUE). A table or file that looks like raw counts (whole numbers from 0 into the thousands, or an h5ad matrix stored as integers) opens with it chosen. Choose Log2 or Log2(x + 1) for intensities or other values on a linear scale, and None for values already on a log scale: Log2 alone leaves each sample's depth in the colors.</li>
 <li>To order rows or columns by similarity, check Cluster rows, Cluster columns or both (see Cluster Rows and Columns).</li>
 <li>Choose the colors with Color Preset…, or set Low, Mid and High yourself.</li>
 </ol>
 <ul>
 <li>If the samples came in as rows, click Swap Rows and Columns.</li>
 <li>Click a cell to see its row and column names and its raw value, with its log₂ value and <em>z</em>-score when those are in use.</li>
+<li>To see that row's feature in each sample, click Plot Across Samples in the same popup. A chart opens with its value in each sample as points, grouped by the factor the PCA Plot colors by, else Group, else the first factor of the sample sheet (Samples…). To group by another factor, or to show all samples together, click the arrow beside the button and choose. The values are those the heatmap plots before Normalize: after the Transform and any batch removal.</li>
 <li>Drag a rectangle to zoom in, and again to zoom further; double-click to return to the whole matrix. Dendrograms are hidden while zoomed.</li>
 <li>Type in Search rows/columns… to find the names containing the text, in any capitalization. Matches are shown in bold orange, with an orange band across the row or column.</li>
 <li>In the plot's table, which holds matrices of tens of thousands of rows, double-click a cell to edit it (⌘Z undoes the edit), or drag across cells and press ⌘C to copy them.</li>
@@ -7093,11 +7187,16 @@ sub { font-size: 0.75em; line-height: 0; }
 <div class="table"><table>
 <thead><tr><th>Control</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>Log2 transform</td><td>Takes log₂ of the values first (off by default). With Add 1 first: log2(x + 1), zeros are kept. Leave it off for data already on a log scale. A value with no logarithm is drawn gray, as missing, and a note counts them.</td></tr>
-<tr><td>Normalize</td><td>None (raw values), Z-score per row (the default) or Z-score per column: each value minus its row's or column's mean, divided by the sample SD (<em>n</em> − 1). A row or column whose values are all the same gets 0 (the Mid color), and a note says how many there are.</td></tr>
+<tr><td>Transform</td><td>None (the default), Log2, Log2(x + 1) or Counts (TMM log-CPM), applied before Normalize. Log2(x + 1) keeps zeros. Counts (TMM log-CPM) is for raw read counts: edgeR's TMM normalization, then log2 counts per million with prior count 2; the note under it gives the TMM factors, and the caption says it. A table that looks like raw counts opens with it chosen. Choose None for data already on a log scale. A value with no logarithm, or a negative count, is drawn gray, as missing, and a note counts them.</td></tr>
+<tr><td>Remove batch effect</td><td>None (the default), or a factor of the sample sheet, such as Batch, whose effect is taken out of the values shown, after the Transform, as limma's removeBatchEffect does; Keep the effect of names the factor whose differences stay (the groups compared), fit together with the batch so a group that falls partly in one batch keeps its effect. For display only: the data, the PCA's other settings and every test are unchanged, and the caption says the batch was removed. To test with a batch, use Adjust for in the volcano's setup, since removing it first overstates the evidence. One setting for the Heatmap and its PCA Plot.</td></tr>
+<tr><td>Sample Totals, Sample Distributions</td><td>Buttons that open quality-control charts of the samples in new windows. Sample Totals (Library Sizes with the Counts transform) is a bar chart of each sample's total of its values as entered: for read counts its library size, where a sample far below the rest may have failed. Sample Distributions draws each sample's distribution of the values shown (after the Transform and any batch removal) as a line: a Gaussian kernel density (bandwidth R's bw.nrd0), as limma's plotDensities. A sample whose curve sits apart differs in scale or quality; normalization should bring the curves together. Past 100 samples, where lines overlap past telling apart, it draws a Box Plot with a box per sample instead. Each box is computed from all of the sample's values and only its statistics are kept, so that chart has no values to test, to show in the Chart Data window or to draw as another chart type; when a box has more outliers than the chart has room for, some are drawn, evenly spaced and including the most extreme, and the caption says so.</td></tr>
+<tr><td>Compare Groups…</td><td>Opens Compare Groups (see Compare Three or More Groups) on the chart's whole table as entered, not only the rows shown, with each sample's group filled in from the sample sheet. It needs at least 6 samples: 2 or more in each of 3 or more groups.</td></tr>
+<tr><td>Normalize</td><td>None (raw values), Z-score per row (the default, except for a correlation matrix) or Z-score per column: each value minus its row's or column's mean, divided by the sample SD (<em>n</em> − 1). A row or column whose values are all the same gets 0 (the Mid color), and a note says how many there are.</td></tr>
+<tr><td>Annotate columns</td><td>A color bar over the columns for each factor of the sample sheet checked (see Group the Samples), a color for each level, in the columns' order as drawn (the dendrogram's when they are clustered), with a key under the color scale. The bars are drawn as shapes in PDF and SVG exports.</td></tr>
+<tr><td>Rows shown</td><td>All rows (the default), or the 50 to 5,000 rows whose values vary most across the columns (sample variance after the Transform, before Normalize), as a heatmap of the top 500 genes shows them. Clustering then runs on those rows, so a table of 60,000 genes can be clustered on its 500 most variable. The Chart Legend gives the number kept. Not offered for a correlation matrix.</td></tr>
 <tr><td>Hide all-zero rows, Hide all-zero columns</td><td>Hide the rows or columns with no value other than zero, as in a sparse single-cell matrix (off by default). Clustering is unavailable while either is on.</td></tr>
 <tr><td>Show axis</td><td>The border around the cells (on by default).</td></tr>
-<tr><td>Color Preset…</td><td>Classic (Blue–Black–Red), Red–Blue (colorblind-safe) or Purple–Green (colorblind-safe). A preset sets the Low, Mid and High colors (blue, white and red at first), which you can then change.</td></tr>
+<tr><td>Color Preset…</td><td>Red–Blue (colorblind-safe), Purple–Green (colorblind-safe), Viridis (colorblind-safe; dark purple through teal to yellow, for values on one scale, such as unnormalized expression) or Blue–Black–Red (legacy, whose black middle hides near-zero cells and prints badly). A preset sets the Low, Mid and High colors (blue, white and red at first), which you can then change; a saved chart keeps its colors.</td></tr>
 <tr><td>Auto color-scale range</td><td>On by default. Turn it off to type Min and Max, for example to put several heatmaps on one scale; the Mid color then sits at 0 when the range spans 0, and halfway otherwise.</td></tr>
 <tr><td>Show legend, Show cell grid</td><td>In Axes &amp; Labels: the color scale, and the lines between cells. The grid starts off when the table has 30 or more rows or columns.</td></tr>
 </tbody>
@@ -7105,43 +7204,65 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>The automatic color range follows ComplexHeatmap's default. Data of both signs in similar amounts (25–75% of the non-zero values positive, as with <em>z</em>-scores or fold changes) get a scale centered on 0 that reaches the 99th percentile of |value|. Other data, such as raw or log₂ expression, run from the 1st to the 99th percentile, with the Mid color halfway. With fewer than 100 distinct values, the full range is used. Cells beyond the range take the end color, and the legend marks that end with ≥ or ≤.</p>
 <h4>Cluster Rows and Columns</h4>
 <ol>
-<li>In Plot Style › Heatmap, check Cluster rows, Cluster columns or both. Each is reordered so that similar rows or columns sit together, with a dendrogram (the tree of merges) drawn beside it.</li>
+<li>In Plot Style › Heatmap, check Cluster rows, Cluster columns or both. Each is reordered so that similar rows or columns sit together, with a dendrogram (the tree of merges) drawn beside it. A correlation matrix has one checkbox, Cluster rows and columns, so both axes keep one order.</li>
 <li>Choose the Linkage: Complete (the default), Average (UPGMA), Single or Ward.</li>
 <li>Choose the Distance: Euclidean (the default), Correlation (Pearson) or Correlation (Spearman).</li>
 <li>To put the most similar neighbors side by side, check Optimal leaf ordering (off by default).</li>
 </ol>
 <ul>
-<li>Clustering works on the values as plotted, after Log2 and normalization, and changes only the order shown: unchecking it restores the table's order. It is limited to 2,000 rows or columns.</li>
+<li>Clustering works on the values as plotted, after Log2 and normalization, and changes only the order shown: unchecking it restores the table's order. It is limited to 2,000 rows or columns; to cluster a larger table, choose Rows shown › Top N most variable.</li>
 <li>Distance: Euclidean compares levels. Correlation (Pearson) is 1 − <em>r</em>, so rows that rise and fall together sit together whatever their level. Correlation (Spearman) is 1 − ρ, on ranks, so one extreme value matters less.</li>
 <li>Linkage sets how far apart two clusters count as being; point at the menu for each choice. The tree and its leaf order are those of R's hclust (Murtagh 1985), the order pheatmap draws (Kolde 2019).</li>
 <li>Ward is R's &quot;ward.D2&quot;. It needs Euclidean distances, so with a correlation distance it uses √(2(1 − <em>r</em>)), the Euclidean distance between the standardized profiles (Murtagh &amp; Legendre 2014). pheatmap applies Ward to 1 − <em>r</em> itself, so its tree can differ.</li>
 <li>Missing values: with Euclidean distance, two rows are compared over the cells both have, scaled up to the full length. With a correlation distance they are correlated over the cells both have, and a pair with a constant row counts as uncorrelated (<em>r</em> = 0).</li>
 <li>Optimal leaf ordering flips the tree's branches so that neighbors are as similar as the tree allows (Bar-Joseph et al. 2001). The tree and its clusters stay the same. On a large heatmap it can take a few seconds: the unclustered order is shown until it finishes.</li>
 </ul>
+<h4>Group the Samples</h4>
+<p>A Heatmap and a PCA Plot keep a sample sheet: each sample with its level of one or more factors, such as genotype, treatment or batch, as an R sample sheet holds them (DESeq2's colData).</p>
+<ol>
+<li>In Plot Style › Heatmap or PCA Plot, click Samples….</li>
+<li>Click Groups from Names to add a factor, Group, from each sample's name: the text before its last _, -, . or space (KO_1 and KO_2 → KO), or before its closing digits (KO1 → KO).</li>
+<li>Or click Paste Sample Sheet… and paste a table, or Open Sample Sheet… to read a CSV or tab-separated file. Either way: a header row naming the factors, each sample's name in the first column and its levels in the others. Rows are matched to the samples by name, in any capitalization, and the window says which didn't match.</li>
+<li>Type over any level or factor name, add one with Add Factor, and click Done. ⌘Z undoes the change.</li>
+</ol>
+<ul>
+<li>Until a sheet is saved, the chart groups its samples by their names, when the names give at least two groups and fewer groups than samples.</li>
+<li>The sheet is saved with the chart, and a Heatmap and the PCA Plot of its matrix share it, so changing Chart Type keeps it.</li>
+</ul>
 <h4>Make a PCA Plot</h4>
 <p>A PCA Plot is a principal component analysis of a Heatmap's matrix: each sample at its scores on two components, each axis title giving that component's share of the variance, and the features' loadings drawn as arrows from the origin.</p>
 <ol>
-<li>Make a Heatmap of the matrix, with its row and column names.</li>
-<li>Under Chart Type, click PCA Plot (in Omics Visualization).</li>
+<li>Select the matrix, with its row and column names, and choose PCA Plot from the Omics Plot menu. A Heatmap already open can be switched instead: under Chart Type, click PCA Plot (in Omics Visualization).</li>
 <li>In Plot Style › PCA Plot, set Samples are to Columns (the default, for features in rows) or Rows.</li>
-<li>Check Log2 transform for raw counts or intensities, and Scale variables (unit variance) for features measured in different units.</li>
+<li>Choose a Transform (the same setting as the Heatmap's): Counts (TMM log-CPM) for raw read counts, Log2 or Log2(x + 1) for intensities or other values on a linear scale. With Log2 alone on raw counts, the first component often separates the samples by depth. Check Scale variables (unit variance) for features measured in different units.</li>
 <li>Choose the two components to plot with X and Y (PC1 and PC2 at first).</li>
 </ol>
 <div class="table"><table>
 <thead><tr><th>Control</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>Log2 transform</td><td>Runs the PCA on log₂ of the values. It is the Heatmap's own setting, so both plots analyze the same numbers. A value with no logarithm counts as missing; Add 1 first: log2(x + 1) keeps zeros.</td></tr>
+<tr><td>Transform</td><td>None, Log2, Log2(x + 1) or Counts (TMM log-CPM), the Heatmap's own setting, so both plots analyze the same numbers. Counts (TMM log-CPM) normalizes raw read counts for depth and composition before the PCA, the samples being the columns or rows as Samples are says. A value with no logarithm, or a negative count, counts as missing; Log2(x + 1) keeps zeros.</td></tr>
+<tr><td>Remove batch effect</td><td>None (the default), or a factor of the sample sheet, such as Batch, whose effect is taken out of the values shown, after the Transform, as limma's removeBatchEffect does; Keep the effect of names the factor whose differences stay (the groups compared), fit together with the batch so a group that falls partly in one batch keeps its effect. For display only: the data, the PCA's other settings and every test are unchanged, and the caption says the batch was removed. To test with a batch, use Adjust for in the volcano's setup, since removing it first overstates the evidence. The Heatmap's own setting.</td></tr>
+<tr><td>Sample Totals, Sample Distributions</td><td>Buttons that open quality-control charts of the samples in new windows. Sample Totals (Library Sizes with the Counts transform) is a bar chart of each sample's total of its values as entered: for read counts its library size, where a sample far below the rest may have failed. Sample Distributions draws each sample's distribution of the values shown (after the Transform and any batch removal) as a line: a Gaussian kernel density (bandwidth R's bw.nrd0), as limma's plotDensities. A sample whose curve sits apart differs in scale or quality; normalization should bring the curves together. Past 100 samples, where lines overlap past telling apart, it draws a Box Plot with a box per sample instead. Each box is computed from all of the sample's values and only its statistics are kept, so that chart has no values to test, to show in the Chart Data window or to draw as another chart type; when a box has more outliers than the chart has room for, some are drawn, evenly spaced and including the most extreme, and the caption says so.</td></tr>
+<tr><td>Compare Groups…</td><td>Opens Compare Groups (see Compare Three or More Groups) on the chart's whole table as entered, not only the rows shown, with each sample's group filled in from the sample sheet. It needs at least 6 samples: 2 or more in each of 3 or more groups.</td></tr>
 <tr><td>Scale variables (unit variance)</td><td>Scales each feature to unit variance after centering it on its mean (off by default).</td></tr>
 <tr><td>Top N most variable features</td><td>Runs the PCA on the N features with the highest variance across the samples, after the log transform (N is 500 by default, as in DESeq2's plotPCA; Love et al. 2014). It starts on for a new chart with more than 500 complete features and at least 10 times as many features as samples. A note says how many features are in use.</td></tr>
 <tr><td>Variance explained</td><td>Bars showing the first 10 components' share of the variance. Copy Variance Table and Save as CSV… give every component's standard deviation, variance, % of variance and cumulative %.</td></tr>
-<tr><td>Show loading vectors, Show sample labels</td><td>Arrows for the features with the largest loadings on the two plotted components (12 features at first, 1 to 50), on one scale, the longest reaching 40% of the shorter axis (less when an arrow would otherwise end outside the plot); and each sample's name beside its point. Both are on by default.</td></tr>
+<tr><td>Show loading vectors, Show sample labels</td><td>Arrows for the features with the largest loadings on the two plotted components (12 features at first, 1 to 50), on one scale, the longest reaching 40% of the plot's shorter side (less when an arrow would otherwise end outside the plot); and each sample's name beside its point. Names that would cover each other, or a point, are moved: a sample's to the left of its point, or above or below it, and an arrow's above or below its end, with a thin line back to where it belongs. Above 200 samples the names stay beside their points. Both are on by default.</td></tr>
+<tr><td>Color by, Shape by</td><td>A color, or a shape (circle, square, triangle, diamond, cross), for each level of a factor of the sample sheet (see Group the Samples), with a legend that can be dragged. When color and shape follow different factors, the legend lists each factor's levels under its name, the colors as bars and the shapes in gray. A new PCA Plot colors by Group, the groups its samples' names make (WT_1 … and KO_1 …), when they make any; a PCA Plot saved by an earlier version of @Graph opens in one color.</td></tr>
 <tr><td>Ellipse per color group</td><td>An ellipse around each group of samples that share a point color (off by default; see Group ellipses).</td></tr>
-<tr><td>Sample color overrides</td><td>Samples are not grouped for you: to mark a group, give its samples one color here (↺ resets a sample).</td></tr>
+<tr><td>Sample color overrides</td><td>A color for one sample, which wins over Color by (↺ resets it).</td></tr>
 </tbody>
 </table></div>
+<h5>Set the axis titles and ranges</h5>
+<ul>
+<li>Each axis is titled with its component and its share of the variance, such as PC1 (85.9%). To type another title, double-click it, or use Axes &amp; Labels › Axis Labels. A typed title belongs to its component and follows it when another pair is plotted. Clear it to get the automatic title back.</li>
+<li>To set an axis's range, double-click its tick values, type a Min and Max under Range, or drag a rectangle in the plot (see Charts › Range). Leave a field blank for an automatic end. Samples beyond a limit aren't drawn, and arrows and ellipses are cut at the plot's edge.</li>
+<li>Both axes keep one scale where they can, so that distances and angles on the plot stay true (as ggplot2's coord_fixed keeps them). An axis with a blank end shows more than its data to keep that scale.</li>
+<li>An axis with both Min and Max set is drawn as typed. When that range is smaller than one scale allows, the axes differ in scale and the Range tab says so: a distance along one axis is then not drawn as long as the same distance along the other, and the ellipses and arrows are stretched with the points. For one scale again, clear a Min or a Max.</li>
+</ul>
 <h5>Group ellipses</h5>
 <ul>
-<li>Give each group's samples the same color, check Ellipse per color group, and choose the Type and the Level (95% by default). A group needs at least 4 samples; Plot Style and the Chart Legend name the groups that got no ellipse.</li>
+<li>Color by a factor (or give each group's samples the same color), check Ellipse per color group, and choose the Type and the Level (95% by default). A group needs at least 4 samples; Plot Style and the Chart Legend name the groups that got no ellipse.</li>
 <li>Normal (the default) is the data ellipse from the group's mean and covariance, ggplot2's stat_ellipse with type = &quot;norm&quot; (Wickham 2016). <em>t</em> (ggplot2 default) fits a multivariate <em>t</em> distribution instead (MASS's cov.trob; Venables &amp; Ripley 2002), so an outlying sample stretches it less. Both are expected to hold about Level of the group: their radius is √(2·F(Level; 2, <em>n</em> − 1)).</li>
 <li>Confidence (group mean) is the confidence region for the group's center, Hotelling's T² (Hotelling 1931): the covariance divided by <em>n</em>, with radius √(2(<em>n</em> − 1)/(<em>n</em> − 2)·F(Level; 2, <em>n</em> − 2)). It covers the true mean at the stated level for any group size, and shrinks as the group grows.</li>
 </ul>
@@ -7149,7 +7270,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>Each feature is centered on its mean and, with Scale variables (unit variance), scaled, as R's prcomp does. Each component's sign is set so that its largest loading is positive.</li>
 <li>A feature with a missing value in any sample is left out, since PCA needs complete data, and a feature that doesn't vary takes no part. Plot Style counts both.</li>
-<li>The PCA needs at least 3 samples and 2 complete features. Above 500 samples or 50,000 features, or when no feature varies, the plot shows a message instead.</li>
+<li>The PCA needs at least 3 samples and 2 complete features. Above 2,000 samples, above 50,000 features used (after the top-N selection, so a 60,000-gene table using its 500 most variable genes is fine), or when no feature varies, the plot shows a message instead. Above 100 samples, a new PCA Plot opens with Show sample labels off.</li>
 </ul>
 <h3 class="part">Dot Plot and Cluster Scatter</h3>
 <h4>Make a Dot Plot</h4>
@@ -7163,7 +7284,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>Two tables separated by a blank line also work, each with a header row and a name column: the first gives the sizes and the second the colors. They must name the same rows and columns, in any order; if they differ, a message says which names.</li>
 <li>Values may carry a percent sign (45%). When a feature and group repeat, the first row is used and the Data Log lists the repeats. Rows that can't be read are counted in the Data Log.</li>
-<li>Dot area is proportional to the size value, and the size legend's dots are drawn at the plot's own scale. A size of zero, a missing size or a negative one draws no dot. A row with a size but no color value draws a gray dot.</li>
+<li>Dot area is proportional to the size value, and the size legend's dots are drawn at the plot's own scale, up to the largest value. On a chart too short for the largest dot in the legend, the legend stops at the largest round value whose dot fits. A size of zero, a missing size or a negative one draws no dot. A row with a size but no color value draws a gray dot.</li>
 </ul>
 <div class="table"><table>
 <thead><tr><th>Control</th><th>What it does</th></tr></thead>
@@ -7192,12 +7313,31 @@ sub { font-size: 0.75em; line-height: 0; }
 <thead><tr><th>Control</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td>Swap X and Y</td><td>Exchanges the two coordinates of every point.</td></tr>
-<tr><td>Show Cluster Outlines</td><td>A straight-edged outline (the convex hull) around each cluster of 3 or more points (on by default).</td></tr>
+<tr><td>Show Cluster Outlines</td><td>A straight-edged outline (the convex hull) around each cluster of 3 or more points. Off for new charts, as one stray point stretches its cluster's outline across the plot; a saved chart keeps its setting.</td></tr>
+<tr><td>Hide tick values</td><td>Leaves the tick marks and values off both axes. On for a new chart whose axis headers say UMAP or t-SNE, whose coordinates have no units.</td></tr>
 <tr><td>Label clusters</td><td>Writes each cluster's name at the median of its points (off by default).</td></tr>
 <tr><td>Same scale on both axes</td><td>Keeps one unit of X as long as one unit of Y, so shapes are not stretched (on by default). A typed axis range is used as entered.</td></tr>
-<tr><td>Size, Opacity, Cluster colors</td><td>The points' look. Each cluster's color can be changed; ↺ returns it to the palette. More than eight clusters take their colors from ggplot2's default palette (Wickham 2016).</td></tr>
+<tr><td>Size, Opacity, Cluster colors</td><td>The points' look. Each cluster's color can be changed; ↺ returns it to the palette. Up to eight clusters take Okabe and Ito's colors, chosen to stay distinct for readers with color blindness (Wong 2011); the same eight color the groups of a Kaplan–Meier, PCA, Ridge or Grouped Diverging Bar chart. A chart saved before @Graph used them keeps the colors it was saved with. More than eight clusters take their colors from ggplot2's default palette (Wickham 2016).</td></tr>
 </tbody>
 </table></div>
+<h4>Open a Single-Cell File</h4>
+<p>An .h5ad or .loom file whose cells are grouped, such as by cluster, cell type or sample, can open straight as a Cluster Scatter or a Dot Plot, without arranging a table first.</p>
+<ol>
+<li>Open the file (⌘O, or drag it onto @Graph).</li>
+<li>In Open as, choose Cluster Scatter, Dot Plot or Expression Heatmap. Cluster Scatter is offered when the file holds an embedding, such as a UMAP.</li>
+<li>In Cells grouped by, choose the grouping, such as leiden or cell_type, and in Embedding the coordinates for the Cluster Scatter.</li>
+<li>For a Dot Plot, type the genes to show in Dot Plot genes, separated by commas or spaces, or leave it blank to have them picked. When the file holds several matrices, choose one in Matrix.</li>
+<li>Click Open. The chart's caption says what was read and how.</li>
+</ol>
+<ul>
+<li>Groupings are read from an .h5ad file's /obs (categorical columns, in the layouts of every anndata version, and text columns) and from a .loom file's column attributes: text ones, and whole-number ones named like a grouping, such as ClusterID. A column with a different value for every cell, such as the barcodes, isn't offered, nor one with more than 200 groups; the question says when a column is left out for its size.</li>
+<li>Embeddings are read from /obsm (<em>X</em><sub>umap</sub>, <em>X</em><sub>tsne</sub>, <em>X</em><sub>pca</sub> and any other with 2 or more columns; the first two columns are drawn) and from a .loom file's 2-column attributes or its _X and _Y. The axes are named after them, such as UMAP 1 and UMAP 2. Files saved by an anndata older than 0.7, such as scanpy's own PBMC 3k tutorial file, are read too.</li>
+<li>A Dot Plot has one row per group and one column per gene. A dot's size is the percent of the group's cells with a value above 0, and its color the mean over all the group's cells, zeros included, as scanpy's dotplot computes them. They are summed from the file without loading the whole matrix, so a file too large for a heatmap still makes a Dot Plot.</li>
+<li>Genes picked for you: for each group in turn, the 3 genes not already shown whose mean in the group is furthest above their mean in the other cells, among genes above 0 in at least 25% of the group's cells. This is a quick look at what sets each group apart, not a test of marker genes; for one, compute it in scanpy or Seurat and type the genes.</li>
+<li>Use the matrix whose values you want averaged: X holds what the file's author left there, often log-normalized values, and layers/counts or raw/X the counts.</li>
+<li>Cells with no group, and for a Cluster Scatter cells without both coordinates, are left out, and the caption says how many. A missing or infinite expression value is counted as 0, and the caption says how many there were.</li>
+<li>A file without groupings opens as the heatmap, as before. The charts that open are ordinary Cluster Scatters and Dot Plots, styled as above.</li>
+</ul>
 <h3 class="part">GSEA and Diverging Bars</h3>
 <h4>Make a GSEA Bar</h4>
 <p>A GSEA Bar draws one horizontal bar per gene set or pathway, right of zero for a positive enrichment score and left for a negative one, sorted from the highest score to the lowest.</p>
@@ -7211,21 +7351,35 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>With 3 columns, score and significance are told apart by whole words in their headers, such as NES or ES for the score and padj, pval or FDR q-val for the significance.</li>
 <li>In a results table of 4 or more columns, the columns are found by header, not position: the name from pathway, term, description or name (before an ID); the score from NES (ES only when there is no NES); the significance from an adjusted <em>p</em> (padj, <em>p</em>.adjust, FDR q-val, then qvalue, then FWER) before an unadjusted one. The GSEA Bar box states the columns used.</li>
 <li>Significance sets each bar's opacity on a log scale: solid at 0.001 or below, about 78% at 0.01, 63% at 0.05 and 35% at 1. The legend shows this key. A bar with no significance value is solid.</li>
+<li>Each bar whose significance is below 0.05 also gets an asterisk past its tip, so the result doesn't rest on opacity alone; the legend and the caption state the rule. In Plot Style › GSEA Bar, Mark sets the threshold (0.25, GSEA's own FDR cutoff, down to 0.001) or turns the asterisks off.</li>
 <li>With Only the top on, the Chart Legend says how many of the sets are drawn; the plot's table keeps them all.</li>
 </ul>
 <h4>Compute GSEA (Permutation)</h4>
-<p>Compute GSEA (Permutation)… runs a preranked Gene Set Enrichment Analysis (Subramanian et al. 2005) on a list of genes ranked by a score, such as a log fold change or a <em>t</em> statistic, and plots the result as a GSEA Bar.</p>
+<p>Compute GSEA (Permutation)… runs a preranked Gene Set Enrichment Analysis (Subramanian et al. 2005) on a list of genes ranked by a score, preferably a moderated <em>t</em> statistic or a signed −log₁₀ <em>p</em>-value (a raw log fold change puts noisy low-expression genes at the ends of the list), and plots the result as a GSEA Bar.</p>
 <ol>
-<li>Choose Compute GSEA (Permutation)… from any Omics Plot menu. The Compute GSEA window opens; it reads no table.</li>
-<li>Paste the ranked gene list in the upper box: 2 columns, Gene and Score, separated by tabs, commas or semicolons. A header row is skipped.</li>
-<li>Paste the gene sets in the lower box, one per line, tab-delimited, and choose their layout: &quot;.gmt: name, description, genes&quot; (the MSigDB format, whose second column is always skipped) or &quot;Name, then genes&quot;.</li>
+<li>Choose Compute GSEA (Permutation)… from any Omics Plot menu, or click Run GSEA on This Ranking… on a Volcano Plot, which fills in the ranked list. The Compute GSEA window opens; it reads no table.</li>
+<li>Paste the ranked gene list in the upper box: 2 columns, Gene and Score, separated by tabs, commas or semicolons. A header row is skipped. To read it from a file instead (.rnk, .txt, .csv or .tsv), click Open Ranked List… or drop the file on the box.</li>
+<li>Paste the gene sets in the lower box, one per line, tab-delimited, and choose their layout: &quot;.gmt: name, description, genes&quot; (the MSigDB format, whose second column is always skipped) or &quot;Name, then genes&quot;. To read them from a file, click Open Gene Sets… or drop the file on the box: a .gmt file is read as .gmt, a .gmx file has one set per column (its name, then a description, then its genes), and a .txt file uses the layout chosen. Recent lists the gene-set files opened before.</li>
 <li>Set Gene-set size: a set is tested when this many of its genes are in the ranked list (15 to 500 by default, the GSEA default).</li>
 <li>Leave Automatic permutations checked, or uncheck it and type a number (at least 1,000).</li>
 <li>Click Compute. A bar shows how far the permutations have got; Cancel, or closing the window, stops the run and opens nothing. The chart opens with the 20 sets of largest |NES| drawn (Only the top).</li>
 </ol>
 <ul>
 <li>Gene names are matched ignoring capitalization and surrounding spaces. A gene listed more than once keeps its score with the largest absolute value.</li>
+<li>A file read into a box shows how many genes or gene sets it holds instead of its text, so a large collection such as GO Biological Process opens at once; Clear goes back to the box. Lines starting with # are skipped.</li>
+<li>The methods note says how many ranked genes are in at least one gene set and what share of the median set's members is in the ranked list. Under half, it warns: the list and the sets probably use different identifiers (Ensembl IDs and gene symbols, say) or species, and each set is tested on the few members found.</li>
 <li>The plot's table and its exports hold every set tested: Gene Set, NES, FDR (BH), Size, ES, Nominal <em>p</em>, Leading-edge size, Leading-edge genes (separated by &quot;/&quot;) and Note. Bars are sorted by NES, and the FDR sets their opacity.</li>
+</ul>
+<h5>See a set's enrichment plot</h5>
+<p>The enrichment plot shows how a gene set's ES arose: the running sum along the ranked list, a tick at each of the set's genes, and the ranked scores under them, as fgsea's plotEnrichment draws it.</p>
+<ol>
+<li>In the GSEA Bar box in Plot Style, choose the set from Gene set. Sets are listed in the bars' order, highest NES first, including any the Only the top setting leaves undrawn.</li>
+<li>Click Show Enrichment Plot. The plot opens in a window of its own, with the set's ES, NES, <em>p</em>-value, FDR and size in its corner.</li>
+</ol>
+<ul>
+<li>The dashed line marks the set's ES. Ticks crowded near the left end of the list (high scores) give a positive ES; ticks crowded near the right end give a negative one.</li>
+<li>The lower panel shows each gene's score raised to the run's weight exponent, with its sign: Positive color above zero, Negative color below.</li>
+<li>A GSEA Bar keeps the ranked list it was computed from, so its enrichment plots draw again after the file is saved and opened. A GSEA Bar saved by an earlier version, or made from a pasted results table, has no ranked list; rerun Compute GSEA for the enrichment plot.</li>
 </ul>
 <h5>How GSEA is computed</h5>
 <ul>
@@ -7238,6 +7392,24 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Automatic permutations: 10 × (sets tested) / 0.05, and at least 10,000. The smallest possible <em>p</em>-value is about 2 / permutations, and the FDR multiplies it by the number of sets, so this lets a strongly enriched set reach an FDR well below 0.05 however many sets are tested. A very large run is limited to a few minutes, and the Chart Legend then says so.</li>
 <li>When no random set scored as extreme as a gene set, its <em>p</em>-value is at the floor, 1/(<em>n</em> + 1), and the true <em>p</em> may be smaller. The Note column marks each such set, and the Chart Legend counts them.</li>
 <li>The GSEA Bar box and the Chart Legend record the run: the permutations and how they were chosen, the size range, the sets tested, repeated genes and, when 1% or more of the genes share a score, the ties (the order of tied genes is arbitrary and can shift the scores).</li>
+</ul>
+<h4>Gene-List Enrichment</h4>
+<p>Gene-List Enrichment tests whether a list of genes, such as the significant ones from a volcano, falls in each gene set more often than chance (over-representation analysis). Use it when you have a list; use Compute GSEA when you have every gene ranked by a score.</p>
+<ol>
+<li>On a Volcano Plot, click Gene-List Enrichment… in the Volcano Plot box in Plot Style. The window opens with the features called Up and Down at the chart's cut-offs as the lists, and every feature the volcano tested as the background. Choose Up and Down separately (the default, which usually finds more and says which way each set moved), together, or one of them.</li>
+<li>Or choose Gene-List Enrichment… from the Omics Plot menu, paste the gene list in the first box, and paste the background in the second: every gene that was measured and could have been in the list.</li>
+<li>Paste the gene sets, or click Open Gene Sets… to read a .gmt, .gmx or .txt file, as in Compute GSEA. Recent lists the files opened in either window.</li>
+<li>Set Gene-set size (10 to 500 genes in the background by default) and the FDR below which sets are shown (0.05).</li>
+<li>Click Compute. A Dot Plot opens with a row for each set below the FDR cut-off (at most 30, smallest <em>p</em> first) and a column for each list: dot area is the number of the list's genes in the set, and color is −log₁₀ FDR.</li>
+<li>To see every set tested, click Enrichment Table in the Dot Plot box in Plot Style. It opens in a new table: the list, the gene set, the genes found (<em>k</em>), the set's size in the background (K), the list's size (<em>n</em>), the background (N), the gene ratio <em>k</em>/<em>n</em>, the background ratio K/N, the fold enrichment, <em>p</em>, FDR and the genes.</li>
+</ol>
+<ul>
+<li>Each set gets a one-sided hypergeometric test: the chance of <em>k</em> or more of the list's genes in a set of K, drawing <em>n</em> genes from a background of N, as R's phyper(<em>k</em> − 1, K, N − K, <em>n</em>, lower.tail = FALSE).</li>
+<li>The background matters. It should be the genes that were measured and could have been in the list; for a volcano, the features it tested. Without one, the gene sets' own genes are used, which leaves out genes that were measured but are in no set and makes every <em>p</em>-value too small. The caption says when this happened.</li>
+<li>List genes not in the background, and set members not in it, take no part. Gene names are matched ignoring capitalization and surrounding spaces.</li>
+<li>FDR is the Benjamini–Hochberg adjustment over every set tested in a list, those with none of the list's genes included.</li>
+<li>When no set reaches the cut-off, the 10 sets with the smallest <em>p</em> are shown and the caption says that none is significant.</li>
+<li>The tests are saved with the chart, so its table and caption are there when the file is opened again, also in @Graph Reader. Editing the dots in the chart's data table removes them, since the dots no longer show those tests.</li>
 </ul>
 <h4>Make a Grouped Diverging Bar</h4>
 <p>A Grouped Diverging Bar draws signed values either side of zero, with several series in each category, each as its own thin bar: fold changes under several conditions for each feature, for example.</p>
@@ -7283,7 +7455,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </ol>
 <ul>
 <li>Each region's count is the number of items in exactly those sets. Show percentages (Plot Style › Labels; off by default) adds each region's share of all the distinct items.</li>
-<li>With 2 sets, the circles and their overlap are drawn to scale, and a region too small for its count is labeled outside, with a line to it. With 3 sets the layout is a fixed triangle, not to scale. The counts are always exact.</li>
+<li>The circles are equal and not drawn to scale: two side by side, or three in a fixed triangle, so a 2-set and a 3-set figure read alike. With 2 sets, check Draw to scale (Plot Style › Labels) to make each circle's area proportional to its set's size and the overlap's to the shared items; a region then too small for its count is labeled outside, with a line to it. Charts saved before this choice open drawn to scale. The counts are always exact.</li>
 <li>The plot's table and its exports give the sets one per column, as pasted. Editing them in the table updates the diagram, as long as 2 or 3 sets remain.</li>
 </ul>
 <h5>Test whether an overlap is larger than chance</h5>
@@ -7329,7 +7501,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>Columns are found by their headers: chromosome (CHR, CHROM, #CHROM, Chromosome), position (BP, POS, Position, base_pair_location), <em>p</em>-value (P, PVAL, <em>P</em><sub>VALUE</sub>, P-value, <em>P</em><sub>BOLT</sub>_LMM) and name (SNP, ID, RSID, variant_id, MarkerName). Without those names, the columns are read in the order chromosome, position, <em>p</em>-value, name.</li>
 <li>&quot;chr1&quot;, &quot;Chr1&quot;, &quot;01&quot; and &quot;1&quot; are one chromosome, as are &quot;M&quot; and &quot;MT&quot;. Chromosomes run in genome order: the numbered ones, then X, Y, XY, Z, W and MT, then any others alphabetically.</li>
-<li>Rows that can't be read are counted in the Data Log. A row whose <em>p</em>-value is outside 0 to 1 is not plotted, and Plot Style says how many. A plot holds up to 1,000,000 variants, every one drawn: a larger table isn't opened as a plot, and a message says why. While a large plot opens, saves, exports, copies or prints, a window shows its progress; Cancel there stops it and leaves the plot and any earlier file as they were.</li>
+<li>Rows that can't be read are counted in the Data Log. A row whose <em>p</em>-value is outside 0 to 1 is not plotted, and Plot Style says how many. A plot holds up to 50,000,000 variants: a larger table isn't opened as a plot, and a message says why. Up to 1,000,000 variants, every one is drawn. Above that, the plot draws every variant with a <em>p</em>-value below 0.001 and every named one at or below the genome-wide line, and one variant per small cell of the rest, which looks the same at figure size; the QQ plot is thinned the same way. λ, the Bonferroni line and the QQ plot's expected values and band use every <em>p</em>-value, and Plot Style and the Chart Legend say how many variants were drawn. While a large plot opens, saves, exports, copies or prints, a window shows its progress; Cancel there stops it and leaves the plot and any earlier file as they were.</li>
 <li>A <em>p</em>-value of exactly 0 is plotted just above both the smallest <em>p</em>-value above 0 and the genome-wide line, so its height is a lower bound. Plot Style and the Chart Legend say how many variants this applies to.</li>
 </ul>
 <div class="table"><table>
@@ -7358,7 +7530,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>Axes &amp; Labels holds each plot's titles, fonts, colors, ticks and grid, as for any chart (see Charts › Axes &amp; Labels and Charts › Legend). Volcano and MA plots have no grid. A PCA Plot's axis titles are set by the components plotted, and a Venn Diagram or UpSet Plot has no axis titles to edit.</li>
 <li>Edit › Copy Style (⌥⌘C) and Paste Style (⌥⌘V) carry a plot's look to another plot, without its data: colors, fonts, point sizes and mapping. Its thresholds, adjusted-<em>p</em> choice, normalization and clustering stay the target's own (see Charts › Copy and Paste a Chart's Style).</li>
-<li>The AI Assistant can read a Volcano Plot's results and change its thresholds; run compute_gsea, by the rules above; build a Manhattan Plot and change its thresholds, colors, chromosome widths, points and labels; set a Dot Plot's scaling, size threshold, hiding and ordering; and read a Venn Diagram's or UpSet Plot's item lists and switch an UpSet Plot's counting (see AI Assistant).</li>
+<li>The AI Assistant can read a Volcano Plot's results and change its thresholds; run compute_gsea, by the rules above; run Compare Groups, with proteomics preparation, on an open Heatmap or PCA Plot and open pair volcanoes (compare_groups); open a P-Value Histogram, Sample Totals, Sample Distributions or Plot Across Samples chart (create_omics_qc_chart); remove a batch from a Heatmap or PCA Plot for display (set_chart_style); build a Manhattan Plot and change its thresholds, colors, chromosome widths, points and labels; set a Dot Plot's scaling, size threshold, hiding and ordering; and read a Venn Diagram's or UpSet Plot's item lists and switch an UpSet Plot's counting (see AI Assistant).</li>
 </ul>
 <p class="top"><a href="#contents">Back to Contents</a></p>
 </section>
@@ -7652,7 +7824,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Graphs</td><td>Folder Batch</td><td>None</td><td>The same measurements on every file in a folder, and folder comparisons.</td></tr>
 <tr><td>Charts and Statistics</td><td>Charts</td><td>Create &amp; Brackets, Style</td><td>Create charts (a paired chart included), effect brackets and time-course models; restyle any chart, omics plots included (Charts › Style).</td></tr>
 <tr><td>Charts and Statistics</td><td>Statistics</td><td>Tests, Models</td><td>Effect sizes with their tests, by the Statistics window's Compare choices; ANOVA, regression and mixed models.</td></tr>
-<tr><td>Charts and Statistics</td><td>Omics Plots</td><td>Gene Sets, Other Plots</td><td>Dot, GSEA, UpSet and Venn plots; cluster scatter, PCA, Kaplan-Meier and Manhattan plots; read an open Volcano Plot's results and change its thresholds.</td></tr>
+<tr><td>Charts and Statistics</td><td>Omics Plots</td><td>Gene Sets, Other Plots</td><td>Dot, GSEA, UpSet and Venn plots, GSEA and gene-list enrichment; cluster scatter, PCA, Kaplan-Meier and Manhattan plots; Compare Groups on an open Heatmap or PCA Plot, and its Sample Totals and Sample Distributions charts; read an open Volcano Plot's results and change its thresholds. Removing a batch effect from a Heatmap or PCA Plot is in Charts › Style.</td></tr>
 <tr><td>Images and Tables</td><td>Imaging</td><td>Display, ROIs, Correct, 3D View</td><td>Channels' display, Z and T, projections and Orthogonal Views; draw, detect, edit and measure ROIs and read their traces; a cube's spectra and band maps; shading, debayer, background, spots, registration, channel alignment, frame quality and frame averaging; a Z-stack's 3D View, its pictures and rotation movies.</td></tr>
 <tr><td>Images and Tables</td><td>Spreadsheets &amp; Text</td><td>None</td><td>Read and edit a Spreadsheet's cells or a Text Editor's text, insert or delete rows and columns, open new Spreadsheet and Text Editor windows.</td></tr>
 <tr><td>Toolkits</td><td>Electrophysiology</td><td>Corrections, Cell Properties, APs &amp; Synapses, Spike Trains, LFP, Folder Batch</td><td>Rₛ and junction-potential corrections, cell properties, action potentials and synaptic events, spike trains, LFP, and folders of files.</td></tr>
@@ -7780,7 +7952,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <thead><tr><th>Setting</th><th>Default</th><th>What it changes</th></tr></thead>
 <tbody>
 <tr><td>App appearance</td><td>Dark</td><td>Dark, Light or System Default, for menus, panels and windows. It takes effect at once, and View › Dark Mode, Light Mode and System Default set it too. The graph background is set separately (Graphs, below).</td></tr>
-<tr><td>Show a line under the front tab</td><td>On</td><td>A thin line in your accent color under the front tab of a window with tabs, also when the window is in the background.</td></tr>
+<tr><td>Mark the front tab in background windows</td><td>On</td><td>When a window with tabs is in the background, its front tab's title turns bold, with a dot in your accent color, so you can see which tab was in front.</td></tr>
 </tbody>
 </table></div>
 <h4>Font</h4>
@@ -8476,6 +8648,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Algina J, Keselman HJ &amp; Penfield RD (2005). An alternative to Cohen's standardized mean difference effect size: a robust parameter and confidence interval in the presence of outliers. <em>Psychological Methods</em>, 10(3):317–328. <a href="https://doi.org/10.1037/1082-989X.10.3.317">https://doi.org/10.1037/1082-989X.10.3.317</a>. AKP robust <em>d</em>.</p>
 <p>Amarasingham A, Harrison MT, Hatsopoulos NG &amp; Geman S (2012). Conditional modeling and the jitter method of spike resampling. <em>Journal of Neurophysiology</em>, 107(2):517–531. <a href="https://doi.org/10.1152/jn.00633.2011">https://doi.org/10.1152/jn.00633.2011</a>. The spike CCG's jitter bands, and pattern jitter for bursting neurons.</p>
 <p>Aru J, Aru J, Priesemann V, Wibral M, Lana L, Pipa G, Singer W &amp; Vicente R (2015). Untangling cross-frequency coupling in neuroscience. <em>Current Opinion in Neurobiology</em>, 31:51–61. <a href="https://doi.org/10.1016/j.conb.2014.08.002">https://doi.org/10.1016/j.conb.2014.08.002</a>. Pitfalls of phase–amplitude coupling, surrogates, and amplitude bandwidth.</p>
+<p>Ashburner M, Ball CA, Blake JA et al. (2000). Gene Ontology: tool for the unification of biology. <em>Nature Genetics</em>, 25(1):25–29. <a href="https://doi.org/10.1038/75556">https://doi.org/10.1038/75556</a>. The Gene Ontology, whose mouse Biological Process sets come with the omics samples (CC BY 4.0).</p>
 <p>Astier P, Antilogus P, Juramy C, Le Breton R, Le Guillou L &amp; Sepulveda E (2019). The shape of the photon transfer curve of CCD sensors. <em>Astronomy &amp; Astrophysics</em>, 629:A36. <a href="https://doi.org/10.1051/0004-6361/201935508">https://doi.org/10.1051/0004-6361/201935508</a>. Neighbors' covariances in Measure Camera Gain.</p>
 <p>Baek S-J, Park A, Ahn Y-J &amp; Choo J (2015). Baseline correction using asymmetrically reweighted penalized least squares smoothing. <em>Analyst</em>, 140(1):250–257. <a href="https://doi.org/10.1039/C4AN01061B">https://doi.org/10.1039/C4AN01061B</a>. arPLS.</p>
 <p>Bagwell CB (1993). Theoretical aspects of flow cytometry data analysis. In Bauer KD, Duque RE &amp; Shankey TV (eds.), <em>Clinical Flow Cytometry: Principles and Application</em>, 41–61. Williams &amp; Wilkins.</p>
@@ -8514,6 +8687,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Carnall AC (2017). SpectRes: a fast spectral resampling tool in Python. arXiv:1705.05165. <a href="https://arxiv.org/abs/1705.05165">https://arxiv.org/abs/1705.05165</a>. Resampling a spectrum with its flux kept.</p>
 <p>Carnevali L, Barbetti M, Statello R, Williams DP, Thayer JF &amp; Sgoifo A (2023). Sex differences in heart rate and heart rate variability in rats: implications for translational research. <em>Frontiers in Physiology</em>, 14:1170320. <a href="https://doi.org/10.3389/fphys.2023.1170320">https://doi.org/10.3389/fphys.2023.1170320</a>. The rat HRV bands recommended in ECG / HRV.</p>
 <p>Carroll RJ &amp; Ruppert D (1988). <em>Transformation and Weighting in Regression</em>. New York: Chapman &amp; Hall. Why dose-response 1/Y² and 1/Y weights come from the fitted curve, iterated, rather than from each point's own response, which biases the fit.</p>
+<p>Chen Y, Lun ATL &amp; Smyth GK (2016). From reads to genes to pathways: differential expression analysis of RNA-Seq experiments using Rsubread and the edgeR quasi-likelihood pipeline. <em>F1000Research</em>, 5:1438. <a href="https://doi.org/10.12688/f1000research.8987.2">https://doi.org/10.12688/f1000research.8987.2</a>. The Bioconductor workflow for the data of the omics samples.</p>
 <p>Cheng Y &amp; Prusoff WH (1973). Relationship between the inhibition constant (KI) and the concentration of inhibitor which causes 50 per cent inhibition (I50) of an enzymatic reaction. <em>Biochemical Pharmacology</em>, 22(23):3099–3108. <a href="https://doi.org/10.1016/0006-2952(73)90196-2">https://doi.org/10.1016/0006-2952(73)90196-2</a>. Kᵢ from IC50 in Competition Binding.</p>
 <p>Clements JD &amp; Bekkers JM (1997). Detection of spontaneous synaptic events with an optimally scaled template. <em>Biophysical Journal</em>, 73(1):220–229. <a href="https://doi.org/10.1016/S0006-3495(97)78062-7">https://doi.org/10.1016/S0006-3495(97)78062-7</a> (the Template Method in Synapse Detection).</p>
 <p>Cleveland WS (1979). Robust locally weighted regression and smoothing scatterplots. <em>Journal of the American Statistical Association</em>, 74(368):829–836. <a href="https://doi.org/10.1080/01621459.1979.10481038">https://doi.org/10.1080/01621459.1979.10481038</a>. The lowess smooth on the regression diagnostic plots.</p>
@@ -8566,11 +8740,13 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Foreman-Mackey D, Hogg DW, Lang D &amp; Goodman J (2013). emcee: the MCMC hammer. <em>Publications of the Astronomical Society of the Pacific</em>, 125:306–312.</p>
 <p>Fox MH (1980). A model for the computer analysis of synchronous DNA distributions obtained by flow cytometry. <em>Cytometry</em>, 1(1):71–77.</p>
 <p>Fruchter AS &amp; Hook RN (2002). Drizzle: a method for the linear reconstruction of undersampled images. <em>Publications of the Astronomical Society of the Pacific</em>, 114(792):144–152. <a href="https://doi.org/10.1086/338393">https://doi.org/10.1086/338393</a>. Drizzle in Stack Frames.</p>
+<p>Fu NY, Rios AC, Pal B, Soetanto R, Lun ATL, Liu K, Beck T, Best SA, Vaillant F, Bouillet P, Strasser A, Preiss T, Smyth GK, Lindeman GJ &amp; Visvader JE (2015). EGF-mediated induction of Mcl-1 at the switch to lactation is essential for alveolar cell survival. <em>Nature Cell Biology</em>, 17(4):365–375. <a href="https://doi.org/10.1038/ncb3117">https://doi.org/10.1038/ncb3117</a>. The RNA-seq data of the omics samples (GEO GSE60450).</p>
 <p>Fujisawa S, Amarasingham A, Harrison MT &amp; Buzsáki G (2008). Behavior-dependent short-term assembly dynamics in the medial prefrontal cortex. <em>Nature Neuroscience</em>, 11(7):823–833. <a href="https://doi.org/10.1038/nn.2134">https://doi.org/10.1038/nn.2134</a>. Pointwise and global jitter bands for a CCG.</p>
 <p>Gaia Collaboration, Prusti T, de Bruijne JHJ et al. (2016). The Gaia mission. <em>Astronomy &amp; Astrophysics</em>, 595:A1. Plate Solving's catalog (with the Gaia DR3 paper below); this work has made use of data from the European Space Agency (ESA) mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC).</p>
 <p>Gaia Collaboration, Vallenari A, Brown AGA, Prusti T et al. (2023). Gaia Data Release 3: summary of the content and survey properties. <em>Astronomy &amp; Astrophysics</em>, 674:A1. The Gaia DR3 catalog (gaiadr3.gaia_source) Plate Solving matches stars to; Gaia data ESA/Gaia/DPAC, CC BY-SA 3.0 IGO.</p>
 <p>Gehan EA (1965). A generalized Wilcoxon test for comparing arbitrarily singly-censored samples. <em>Biometrika</em>, 52(1/2):203–223. The Gehan-Breslow weighting of the Kaplan-Meier test.</p>
 <p>Geissmann Q (2013). OpenCFU, a new free and open-source software to count cell colonies and other circular objects. <em>PLoS ONE</em>, 8(2):e54072.</p>
+<p>Gene Ontology Consortium (2025). The Gene Ontology knowledgebase in 2026. <em>Nucleic Acids Research</em>, gkaf1292. <a href="https://doi.org/10.1093/nar/gkaf1292">https://doi.org/10.1093/nar/gkaf1292</a>. The Gene Ontology, with Ashburner et al. 2000.</p>
 <p>Genz A &amp; Bretz F (2009). <em>Computation of Multivariate Normal and t Probabilities</em>. Lecture Notes in Statistics 195. Berlin: Springer. <a href="https://doi.org/10.1007/978-3-642-01689-9">https://doi.org/10.1007/978-3-642-01689-9</a>. The multivariate <em>t</em> integral behind single-step adjusted <em>p</em>-values.</p>
 <p>Gerstein GL &amp; Kiang NY-S (1960). An approach to the quantitative analysis of electrophysiological data from single neurons. <em>Biophysical Journal</em>, 1(1):15–28. <a href="https://doi.org/10.1016/S0006-3495(60)86872-5">https://doi.org/10.1016/S0006-3495(60)86872-5</a>. The peri-stimulus time histogram.</p>
 <p>Glass GV (1976). Primary, secondary, and meta-analysis of research. <em>Educational Researcher</em>, 5(10):3–8. Glass's Δ, standardized by the control group's SD.</p>
@@ -8597,6 +8773,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Heinze G &amp; Schemper M (2001). A solution to the problem of monotone likelihood in Cox regression. <em>Biometrics</em>, 57(1):114–119. Firth's penalized Cox regression (R's coxphf), used when a hazard ratio is not estimable or Firth-penalized Cox is on.</p>
 <p>Hill DN, Mehta SB &amp; Kleinfeld D (2011). Quality metrics to accompany spike sorting of extracellular signals. <em>Journal of Neuroscience</em>, 31(24):8699–8705. <a href="https://doi.org/10.1523/JNEUROSCI.0971-11.2011">https://doi.org/10.1523/JNEUROSCI.0971-11.2011</a>. The Spike Sorter's contamination estimate and amplitude cutoff.</p>
 <p>Ho J, Tumkaya T, Aryal S, Choi H &amp; Claridge-Chang A (2019). Moving beyond P values: data analysis with estimation graphics. <em>Nature Methods</em>, 16(7):565–566. <a href="https://doi.org/10.1038/s41592-019-0470-3">https://doi.org/10.1038/s41592-019-0470-3</a>. DABEST; the Estimation Plot's bootstrap intervals and sampling-distribution curves.</p>
+<p>Hoel DG (1980). Incorporation of background in dose-response models. <em>Federation Proceedings</em>, 39(1):73–75. The applied dose adding to a background dose, in Dose–Response's endogenous-agonist model.</p>
 <p>Høg E, Fabricius C, Makarov VV, Urban S, Corbin T, Wycoff G, Bastian U, Schwekendiek P &amp; Wicenec A (2000). The Tycho-2 catalogue of the 2.5 million brightest stars. <em>Astronomy &amp; Astrophysics</em>, 355:L27–L30. Tycho-2 names (Plate Solving).</p>
 <p>Hollander M, Wolfe DA &amp; Chicken E (2014). <em>Nonparametric Statistical Methods</em>, 3rd edition. Hoboken, NJ: John Wiley &amp; Sons. The Hodges-Lehmann estimate and its confidence interval.</p>
 <p>Holm S (1979). A simple sequentially rejective multiple test procedure. <em>Scandinavian Journal of Statistics</em>, 6(2):65–70. The adjustment of the Kaplan-Meier pairwise tests.</p>
@@ -8635,7 +8812,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Łącki MK, Valkenborg D &amp; Startek MP (2020). IsoSpec2: ultrafast fine structure calculator. <em>Analytical Chemistry</em>, 92(14):9472–9475. <a href="https://doi.org/10.1021/acs.analchem.0c00959">https://doi.org/10.1021/acs.analchem.0c00959</a>. The smallest set of isotopologues reaching a total probability.</p>
 <p>Lakens D (2013). Calculating and reporting effect sizes to facilitate cumulative science: a practical primer for <em>t</em>-tests and ANOVAs. <em>Frontiers in Psychology</em>, 4:863. <a href="https://doi.org/10.3389/fpsyg.2013.00863">https://doi.org/10.3389/fpsyg.2013.00863</a>. <em>d</em><sub>av</sub>/<em>g</em><sub>av</sub> for paired designs.</p>
 <p>Lang D, Hogg DW, Mierle K, Blanton M &amp; Roweis S (2010). Astrometry.net: blind astrometric calibration of arbitrary astronomical images. <em>The Astronomical Journal</em>, 139(5):1782–1800. Plate Solving's blind solve (astrometry.net's service) and the log-odds test both routes accept a match by.</p>
-<p>Law CW, Chen Y, Shi W &amp; Smyth GK (2014). voom: precision weights unlock linear model analysis tools for RNA-seq read counts. <em>Genome Biology</em>, 15:R29. limma-trend on log-CPM, used for the Volcano Plot's raw counts.</p>
+<p>Law CW, Alhamdoosh M, Su S, Dong X, Tian L, Smyth GK &amp; Ritchie ME (2016). RNA-seq analysis is easy as 1-2-3 with limma, Glimma and edgeR. <em>F1000Research</em>, 5:1408. The edgeR and limma-trend workflow used for the Volcano Plot's raw counts.</p>
+<p>Law CW, Chen Y, Shi W &amp; Smyth GK (2014). voom: precision weights unlock linear model analysis tools for RNA-seq read counts. <em>Genome Biology</em>, 15(2):R29. <a href="https://doi.org/10.1186/gb-2014-15-2-r29">https://doi.org/10.1186/gb-2014-15-2-r29</a>. The voom precision weights the Volcano Plot uses for raw counts from libraries of uneven size.</p>
 <p>Lê S, Josse J &amp; Husson F (2008). FactoMineR: an R package for multivariate analysis. <em>Journal of Statistical Software</em>, 25(1):1–18. The PCA chart's Confidence (group mean) ellipses follow its shape; the radius is Hotelling's exact one instead (see Hotelling 1931).</p>
 <p>Lecoutre B (1991). A correction for the ε̃ approximate test in repeated measures designs with two or more independent groups. <em>Journal of Educational Statistics</em>, 16(4):371–372. The Huynh-Feldt ε used for Split-plot ANOVA.</p>
 <p>Lee JA, Spidlen J, Boyce K et al. (2008). MIFlowCyt: the minimum information about a flow cytometry experiment. <em>Cytometry A</em>, 73(10):926–930.</p>
@@ -8666,6 +8844,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Massey P &amp; Davis LE (1992). A User's Guide to Stellar CCD Photometry with IRAF. National Optical Astronomy Observatories. The median stack's effective number of frames, 2N/3.</p>
 <p>Massey P, Valdes F &amp; Barnes J (1992). A User's Guide to Reducing Slit Spectra with IRAF. National Optical Astronomy Observatories. Extraction along a trace, background from strips beside it, and the wavelength scale from lamp lines.</p>
 <p>Maxwell SE &amp; Delaney HD (2004). <em>Designing Experiments and Analyzing Data: A Model Comparison Perspective</em>, 2nd edition. Mahwah, NJ: Lawrence Erlbaum. Applying the Greenhouse-Geisser correction routinely.</p>
+<p>McCarthy DJ &amp; Smyth GK (2009). Testing significance relative to a fold-change threshold is a TREAT. <em>Bioinformatics</em>, 25(6):765–771. Why a fold-change cut-off applied after the FDR adjustment leaves the FDR uncontrolled (Volcano Plot's Chart Legend), and the TREAT test the Volcano Plot offers instead.</p>
 <p>McCully C, Crawford S, Kovacs G et al. astroscrappy, version 1.3 (L.A.Cosmic for Python, an Astropy affiliated package).</p>
 <p>McGill R, Tukey JW &amp; Larsen WA (1978). Variations of box plots. <em>The American Statistician</em>, 32(1):12–16. Box plot notches.</p>
 <p>McInnes L, Healy J &amp; Melville J (2018). UMAP: Uniform manifold approximation and projection for dimension reduction. <em>arXiv</em>:1802.03426.</p>
@@ -8769,11 +8948,12 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Westfall J, Kenny DA &amp; Judd CM (2014). Statistical power and optimal design in experiments in which samples of participants respond to samples of stimuli. <em>Journal of Experimental Psychology: General</em>, 143(5):2020–2045. <a href="https://doi.org/10.1037/xge0000014">https://doi.org/10.1037/xge0000014</a>. Standardizing a mixed model's difference by the SD of a single value, all variance components included.</p>
 <p>Westfall PH &amp; Young SS (1993). <em>Resampling-Based Multiple Testing: Examples and Methods for p-Value Adjustment</em>. Wiley. The step-down max-statistic test that marks PSTH bins that differ from baseline.</p>
 <p>White H (1980). A heteroskedasticity-consistent covariance matrix estimator and a direct test for heteroskedasticity. <em>Econometrica</em>, 48(4):817–838. <a href="https://doi.org/10.2307/1912934">https://doi.org/10.2307/1912934</a>. The HC0 robust SE.</p>
-<p>Wickham H (2016). <em>ggplot2: Elegant Graphics for Data Analysis</em>, 2nd edition. New York: Springer. The default color palette for more than eight clusters or series, and the PCA Plot's 95% ellipse.</p>
+<p>Wickham H (2016). <em>ggplot2: Elegant Graphics for Data Analysis</em>, 2nd edition. New York: Springer. The default color palette for more than eight clusters or series, and the PCA Plot's 95% ellipse and its axes on one scale (coord_fixed).</p>
 <p>Wilcox RR (2017). <em>Introduction to Robust Estimation and Hypothesis Testing</em>, 4th edition. London: Academic Press. With Mair &amp; Wilcox (2020), the trimmed-mean methods behind the Trimmed means comparison (Yuen's tests and the trimmed-means ANOVA).</p>
 <p>Wilson EB (1927). Probable inference, the law of succession, and statistical inference. <em>Journal of the American Statistical Association</em>, 22(158):209–212. The Wilson score interval for a proportion.</p>
 <p>Winn JN (2010). Transits and occultations. In <em>Exoplanets</em>, ed. S Seager, University of Arizona Press, 55–77.</p>
 <p>Winn JN, Holman MJ, Torres G et al. (2008). The transit light curve project. IX. Evidence for a smaller radius of the exoplanet XO-3b. <em>The Astrophysical Journal</em>, 683:1076–1084.</p>
+<p>Wong B (2011). Points of view: Color blindness. <em>Nature Methods</em>, 8(6):441. Okabe and Ito's color-blind-safe palette, the default colors of up to eight clusters or groups.</p>
 <p>Wyman C, Sloan P-P &amp; Shirley P (2013). Simple analytic approximations to the CIE XYZ color matching functions. <em>Journal of Computer Graphics Techniques</em>, 2(2):1–11.</p>
 <p>Yuen KK (1974). The two-sample trimmed <em>t</em> for unequal population variances. <em>Biometrika</em>, 61(1):165–170. Yuen's trimmed <em>t</em>.</p>
 <p>Zar JH (1999). <em>Biostatistical Analysis</em>, 4th ed. Prentice Hall. Chapter 27: the Rayleigh test and its <em>p</em>-value.</p>
