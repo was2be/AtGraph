@@ -808,6 +808,7 @@ em { font-style: italic; }
 <li>Grayscale and RGB images are read as the file stores them, whatever color profile they carry (Adobe RGB, Display P3, linear gray), so the values match Fiji's.</li>
 <li>A stack, such as an OME-TIFF recording from @Cam, opens with a Frame slider in the sidebar's Image section. The frame's time from the start of the recording is shown when the file has it. The display settings, scale, measurements and annotations stay as they are from frame to frame.</li>
 <li>Movies (MOV or MP4, such as @Cam's own recordings) open in a movie window to play, with Export… to re-encode them.</li>
+<li>An image or movie saved without its extension, or with a dot in its name (&quot;Plate 2.5 well B&quot;), opens by what it holds, as it would with its extension.</li>
 <li>A file @Cam can't open is named in a note.</li>
 </ul>
 <h3>Scale and Notes</h3>
@@ -881,7 +882,7 @@ em { font-style: italic; }
 <thead><tr><th>Section</th><th>What it sets</th></tr></thead>
 <tbody>
 <tr><td>Startup</td><td>Show the Welcome window when no camera is connected (on by default).</td></tr>
-<tr><td>Appearance</td><td>Dark (the default), Light or System Default, as in the View menu. The live image is unaffected. Show a line under the front tab (on by default) marks the front tab of a window with tabs, also when the window is in the background.</td></tr>
+<tr><td>Appearance</td><td>Dark (the default), Light or System Default, as in the View menu. The live image is unaffected. Mark the front tab in background windows (on by default) makes the front tab's title bold, with a dot in your accent color, when a window with tabs is in the background.</td></tr>
 <tr><td>File Handling</td><td>Open as tabs (same window), the default, or Open as separate windows, for images opened from the File menu, from Finder or by dropping them.</td></tr>
 <tr><td>Sounds</td><td>A shutter sound for a snapshot and when a time-lapse or focus stack starts, a chime when it (or a snapshot averaging several frames) is done, and two rising beeps when a movie recording starts and two falling ones when it stops (on by default). Volume sets how loud they are as a share of the Mac's volume.</td></tr>
 <tr><td>Measure &amp; Annotate</td><td>Units, keeping the tools on the image in every tab, and including measurements and annotations in snapshots and movies.</td></tr>
