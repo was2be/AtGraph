@@ -1183,10 +1183,12 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>Drag a rectangle in the plot. The chart zooms to it when you let go.</li>
 <li>To zoom one axis only, drag along that axis's tick values.</li>
-<li>To zoom back out, double-click an empty part of the plot, or click Reset Zoom at the top right of the chart.</li>
+<li>To go back one zoom, double-click an empty part of the plot. Each double-click goes back one more.</li>
+<li>To show the whole chart again at once, press ⌘0 or click Reset Zoom at the top right of the chart.</li>
 </ol>
 <ul>
 <li>A zoom sets the Min and Max under Range, so it is saved with the chart, appears in what you print or export, and is undone with ⌘Z. Reset Zoom clears them, also when you typed them yourself.</li>
+<li>The zooms to go back through are kept while the chart is open. With none left, a double-click shows the whole chart.</li>
 <li>Scatter (X,Y), Volcano, Cluster Scatter and PCA Plot charts zoom both axes. A rectangle's side shorter than 10 points leaves its axis alone, so a flat rectangle zooms X only and a narrow one Y only.</li>
 <li>A PCA Plot's rectangle grows to the plot's shape before it zooms, so its two axes stay on one scale.</li>
 <li>Bar / Dot, Box Plot, Line and Horizontal Bar charts zoom their value axis, and a Kaplan-Meier plot its time axis. The Estimation Plot and the types with no range settings don't zoom.</li>
@@ -1477,7 +1479,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tbody>
 <tr><td>Grayscale</td><td>On by default for single-channel images. Shows the channel in grays from Min (black) to Max (white), with its stretch, instead of its LUT.</td></tr>
 <tr><td>LUT</td><td>Used when Grayscale is off. Emission λ gives the hue of the fluorophore's emission wavelength: drag the spectrum slider or type 380–700 nm (defaults: Ch1 520 nm, Ch2 610 nm, Ch3 670 nm, Ch4 460 nm). Channel Color runs from black to the swatch's color. Grays, Green, Red, Blue, Cyan and Magenta are single-color ramps. Fire and Hot bring out detail in bright areas. Viridis looks even to the eye, but its darkest color is a dark purple, which tints a composite's background.</td></tr>
-<tr><td>Smoothing</td><td>Off by default, and one setting for the whole image. Off, each pixel is a sharp square, exactly as recorded. On, neighboring pixels are blended when the image is enlarged, on screen and in exports; this adds no real detail.</td></tr>
+<tr><td>Smoothing</td><td>Off by default, and one setting for the whole image. Off, each pixel is a sharp square, exactly as recorded. On, neighboring pixels are blended when the image is enlarged, on screen and in exports; this adds no real detail. Shown smaller than one screen pixel per image pixel, the pixels are averaged either way, since there aren't enough screen pixels to show each one.</td></tr>
 <tr><td>Subtract</td><td>With two or more channels: subtracts another channel from this channel's measured traces (see Background and neuropil subtraction, below). The image is not changed.</td></tr>
 </tbody>
 </table></div>
@@ -1541,6 +1543,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Show Orthogonal Views (XZ/YZ) in the Channels tab, on by default for a Z-stack, shows side views of the stack below the image. XZ and YZ each have two panes: on top, the whole stack projected with the XZ/YZ proj setting; below, the slice at the current Y (for XZ) or X (for YZ). The panes are drawn at true proportions, from the X and Y pixel sizes and the Z step.</p>
 <ul>
 <li>To move the position, use the X, Y and Z steppers above the panes, drag in an XZ or YZ pane, or drag the crosshair on the image (with any tool). Grabbing near one line moves that axis only; near the crossing, both.</li>
+<li>When Orthogonal Views come on, as when a Z-stack opens, each channel's Min and Max are set as Auto sets them, from every slice of the stack at that time point together, so one range suits the whole stack and not only the slice shown.</li>
 <li>The slice panes use the channel's LUT and display range. The projected panes are shown over their own range (their 0.175th to 99.825th percentile), since a projection is far brighter than one plane.</li>
 <li>Scale bars, beside XZ/YZ proj, adds a scale bar to each pane.</li>
 </ul>
@@ -7179,7 +7182,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>If the samples came in as rows, click Swap Rows and Columns.</li>
 <li>Click a cell to see its row and column names and its raw value, with its log₂ value and <em>z</em>-score when those are in use.</li>
 <li>To see that row's feature in each sample, click Plot Across Samples in the same popup. A chart opens with its value in each sample as points, grouped by the factor the PCA Plot colors by, else Group, else the first factor of the sample sheet (Samples…). To group by another factor, or to show all samples together, click the arrow beside the button and choose. The values are those the heatmap plots before Normalize: after the Transform and any batch removal.</li>
-<li>Drag a rectangle to zoom in, and again to zoom further; double-click to return to the whole matrix. Dendrograms are hidden while zoomed.</li>
+<li>Drag a rectangle to zoom in, and again to zoom further. Double-click to go back one zoom; press ⌘0, or click Reset Zoom at the top right, for the whole matrix. Dendrograms are hidden while zoomed.</li>
 <li>Type in Search rows/columns… to find the names containing the text, in any capitalization. Matches are shown in bold orange, with an orange band across the row or column.</li>
 <li>In the plot's table, which holds matrices of tens of thousands of rows, double-click a cell to edit it (⌘Z undoes the edit), or drag across cells and press ⌘C to copy them.</li>
 </ul>
@@ -8554,7 +8557,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>⌘−</kbd> Zoom Out; on a graph, Zoom Out Horizontally</p>
 <p class="key"><kbd>⌘→ / ⌘←</kbd> Zoom in / out on the X axis, as ⌘= and ⌘− (not while typing in a text field)</p>
 <p class="key"><kbd>⌘↑ / ⌘↓</kbd> Zoom In Vertically / Zoom Out Vertically: a graph's Y axis; an image zooms in / out (not while typing in a text field)</p>
-<p class="key"><kbd>⌘0</kbd> Reset Zoom: fit X and Y to the data</p>
+<p class="key"><kbd>⌘0</kbd> Reset Zoom: fit X and Y to the data; on a zoomed chart, show the whole chart again</p>
 <p class="key"><kbd>⌘= / ⌘− / ⌘0 (text)</kbd> In the Data Log or a Text Editor: larger text, smaller text, the default size</p>
 <p class="key"><kbd>⌘= / ⌘− / ⌘0 (sheet)</kbd> In a Spreadsheet window: zoom in, zoom out, back to 100%</p>
 <h3>Inspector Navigation</h3>
