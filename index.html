@@ -278,11 +278,11 @@
             </p>
           </article>
           <article class="card">
-            <h3>Easy &ldquo;omics&rdquo; visualization</h3>
+            <h3> &ldquo;Omics&rdquo; analyses and plots</h3>
             <p>
-              Volcano and MA plots, clustered heatmaps, dot plots, UpSet and Venn diagrams,
-              PCA, GSEA, and Manhattan plots, from GCT, Loom, AnnData, 10x Genomics, and
-              GEO files.
+			Volcano & MA plots, clustered heatmaps, PCA, dot plots, UpSet and Venn diagrams, GSEA, 
+			and Manhattan plots. Differential expression from RNA-seq counts or proteomics intensities, 
+			group comparisons and gene-set enrichment with results that match R's limma and edgeR.
             </p>
           </article>
           <article class="card">
@@ -308,7 +308,7 @@
               The effect size and its confidence interval come first. Choose what to compare
               (means, trimmed means, medians, or ranks), and @Graph runs the matching test,
               checks your data, and suggests alternatives without forcing them. Mixed models
-              handle repeated and nested data and values past a detection limit.
+              handle repeated and nested data. Results match R.
             </p>
           </article>
           <article class="card">
@@ -536,7 +536,7 @@
               <li><span>GEO series matrix</span><span class="ext">.txt</span></li>
               <li><span>Loom</span><span class="ext">.loom</span></li>
             </ul>
-            <p class="format-note">GCT, Loom, AnnData, 10x Genomics and GEO series matrix files open as heatmaps. Flow cytometry files open in a Cytometry window (as tables when the Flow Cytometry toolkit is hidden), and a FlowJo workspace in one with its samples and gates (even with the toolkit hidden, since a workspace has no table form). A 10x matrix opens from its Cell Ranger .h5, its folder, or its matrix.mtx(.gz) with the features and barcodes beside it.</p>
+            <p class="format-note">GCT, Loom, AnnData, 10x Genomics and GEO series matrix files open as heatmaps; a Loom or AnnData file whose cells are grouped, such as by cluster or cell type, can open as a Cluster Scatter or a Dot Plot instead. Flow cytometry files open in a Cytometry window (as tables when the Flow Cytometry toolkit is hidden), and a FlowJo workspace in one with its samples and gates (even with the toolkit hidden, since a workspace has no table form). A 10x matrix opens from its Cell Ranger .h5, its folder, or its matrix.mtx(.gz) with the features and barcodes beside it.</p>
           </article>
           <article class="card">
             <h3>Plate readers</h3>
@@ -571,7 +571,7 @@
         <h2 id="guide-heading">User Guide</h2>
         <p>
           Getting started, file formats, graphs, charts and spreadsheets, imaging,
-          each of the six toolkits, statistics, omics plots, batch processing and
+          each of the six toolkits, statistics, omics plots and analysis, batch processing and
           protocols, the AI Assistant, and keyboard shortcuts: the complete
           <a href="/AtGraph_guide.html">@Graph User Guide</a> for version 0.9, the
           same guide as Help › @Graph User Guide in the app.
