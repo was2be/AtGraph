@@ -74,7 +74,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <header>
   <p class="crumb"><a href="index.html">@Graph</a> › User Guide</p>
   <h1>@Graph User Guide</h1>
-  <p class="tagline">The same guide as Help › @Graph User Guide in the app (version 0.9.0).</p>
+  <p class="tagline">The same guide as Help › @Graph User Guide in the app (version 0.9.1).</p>
 </header>
 <nav class="toc" id="contents" aria-label="Contents">
 <ol>
@@ -1413,7 +1413,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Go between Fit and 100%</td><td>Choose View › Actual Size (100%) (⌘1) and View › Fit to Window (or press ⌘0), or double-tap with two fingers. At 100%, one image pixel is one screen point, for an image of any size.</td></tr>
 <tr><td>Pan</td><td>Scroll with two fingers, or use the arrow keys.</td></tr>
 <tr><td>Rotate</td><td>Click Rotate 90° in the toolbar (Option-click turns the other way). ROIs, text and arrows turn with the image.</td></tr>
-<tr><td>Read a pixel</td><td>Hover over the image. The top-left corner shows the position in pixels (and in µm when the pixel size is known, to a tenth of a pixel) and each visible channel's value, in the image's true values. Pixels count from 0 at the top left, as ROI positions do. On a FITS image or one with sky coordinates the position is in FITS pixels, marked (FITS): from 1, with y counted up from the bottom row, as DS9 and AstroImageJ show it and as Aperture Photometry, the matched stars and DS9 region files use it. It follows the image as you zoom, scroll or drag. Over a Sum or Standard Deviation projection it reads the projection as shown, rounded (see Z-Stacks and Z Projection); ROIs measure the exact value. The readout never appears in exports.</td></tr>
+<tr><td>Read a pixel</td><td>Hover over the image. The top-left corner shows the position in pixels (and in µm when the pixel size is known, to a tenth of a pixel) and each visible channel's value, in the image's true values. Pixels count from 0 at the top left, as ROI positions do. On a FITS image or one with sky coordinates the position is in FITS pixels, marked (FITS): from 1, with y counted up from the bottom row, as DS9 and AstroImageJ show it and as Aperture Photometry, the matched stars and DS9 region files use it. It follows the image as you zoom, scroll or drag. Over a Mean, Sum or Standard Deviation projection, which the image shows rounded, it gives the exact value, the one a one-pixel ROI measures. The first time you point at such a projection, the value shows with ≈ for the moment it takes to read the stack. The readout never appears in exports.</td></tr>
 <tr><td>See the image's size, bit depth, pixel size, Z step and interval</td><td>Click Metadata in the toolbar (⌃⌘I). As Opened, at the top of the File Metadata window, shows the values in use, including a Z step or Interval you typed (see See a File's Metadata, below).</td></tr>
 <tr><td>Copy the image or its style</td><td>Right-click the image: Copy Image, Copy as PDF, Copy Style and Paste Style.</td></tr>
 <tr><td>Use a toolbar command from the menu bar</td><td>Choose View › Image: Rotate 90° either way, Show or Hide Scale Bar, 3D View, Measure, Clear ROIs…, Open Traces in Spreadsheet, Export Movie…, Export Data as TIFF… and Export Traces as CSV…, for the image window in front. Help's search finds them too. One the image can't do yet (Export Traces before Measure) beeps.</td></tr>
@@ -1541,9 +1541,9 @@ sub { font-size: 0.75em; line-height: 0; }
 <tbody>
 <tr><td>Max Intensity</td><td>The brightest value through the stack. Shows the full extent of labeled structures.</td></tr>
 <tr><td>Mean</td><td>The average through the stack. Less noisy, but dimmer.</td></tr>
-<tr><td>Sum</td><td>The total through the stack. When the largest possible sum doesn't fit 16 bits, the image shows the sum divided by a whole number, the same at every time point and channel, and the Channels tab says by how much (&quot;Sum shown ÷ 2&quot;). The pixel readout then reads the shown value times that number, so it can be off by up to that number less one; ROIs measure the true sum.</td></tr>
+<tr><td>Sum</td><td>The total through the stack. When the largest possible sum doesn't fit 16 bits, the image shows the sum divided by a whole number, the same at every time point and channel, and the Channels tab says by how much (&quot;Sum shown ÷ 2&quot;). The pixel readout and ROIs give the true sum.</td></tr>
 <tr><td>Min Intensity</td><td>The dimmest value through the stack, for dark objects on a bright background.</td></tr>
-<tr><td>Standard Deviation</td><td>How much each pixel varies through the stack (the sample SD, <em>n</em> − 1). The image shows it rounded to whole counts; ROIs measure the exact value.</td></tr>
+<tr><td>Standard Deviation</td><td>How much each pixel varies through the stack (the sample SD, <em>n</em> − 1). The image shows it rounded to whole counts; the pixel readout and ROIs give the exact value.</td></tr>
 </tbody>
 </table></div>
 <ul>
@@ -1574,6 +1574,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Turn it freely</td><td>Drag in the view.</td></tr>
 <tr><td>Turn it about one axis</td><td>Shift-drag: sideways turns about the vertical, up or down about the horizontal.</td></tr>
 <tr><td>Turn it one step</td><td>Press ← or → to turn about the screen's vertical, ↑ or ↓ about its horizontal. Shift-arrow turns three steps, Option-arrow 1°. Choose the step (1° to 90°, 5° to start) in the Step menu; it is remembered.</td></tr>
+<tr><td>Turn it by itself</td><td>Click an arrow in the play bar under the picture to choose the way, then click ▶︎ (or press Space). The stack turns 1° a frame, 30 frames a second: a full turn every 12 seconds. Click ⏸ or press Space to stop it where it is; dragging also stops it. The way is remembered; Play never starts by itself. A run of Play is one step for ⌘Z.</td></tr>
 <tr><td>Roll it</td><td>Twist two fingers on the trackpad, or press ] to roll it one step clockwise and [ counterclockwise (Shift three steps, Option 1°).</td></tr>
 <tr><td>Zoom</td><td>Scroll, or pinch on the trackpad. The point under the pointer stays where it is. + and − zoom about the middle.</td></tr>
 <tr><td>Move it</td><td>⌘-drag, or press ⌥⌘ and an arrow key (with Shift, three times as far). Double-click to center the point under the pointer.</td></tr>
@@ -8730,6 +8731,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>← → ↑ ↓</kbd> Turn the stack one step (the Step menu's size)</p>
 <p class="key"><kbd>⇧-arrow / ⌥-arrow</kbd> Turn three steps / turn 1°</p>
 <p class="key"><kbd>[ ]</kbd> Roll the stack one step counterclockwise / clockwise</p>
+<p class="key"><kbd>Space</kbd> Play or pause: turn the stack by itself toward the play bar's highlighted arrow</p>
 <p class="key"><kbd>+ −</kbd> Zoom in / out about the middle</p>
 <p class="key"><kbd>⌥⌘-arrow</kbd> Move the stack</p>
 <h3>Spreadsheets</h3>
