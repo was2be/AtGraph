@@ -6250,7 +6250,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </table></div>
 <ul>
 <li>Once a result is showing, changing a setting re-runs it. Choosing another Analysis or Design clears the result until you click Determine Effect.</li>
-<li>While a new run works, the earlier result stays on screen, dimmed, under Running…. Cancel stops the run and keeps the earlier result as it was, marked if the settings or the data changed since it was made. Send to Data Log, Export Report… and File › Print… use the result on screen.</li>
+<li>While a new run works, the earlier result stays on screen, dimmed, under Running…. Stop ends the run and keeps the earlier result as it was, marked if the settings or the data changed since it was made. Send to Data Log, Export Report… and File › Print… use the result on screen.</li>
 <li>Descriptive table and Normality tests, in the DATA zone of every analysis, show those tables at any time without changing the analysis that Determine Effect runs (see Data Checks and Suggestions › Descriptive Statistics). The window returns to the Descriptive table when the data change.</li>
 <li>Nothing is logged until you click Send to Data Log. The report is headed with the settings and columns that produced it.</li>
 <li>Text under a result is labeled Note or Method. A Note is about this run: a warning, rows left out, a method your data forced. Method explains how a number is defined or computed. With Concise on in the Data Log, Send to Data Log leaves the Method text out (see Data Log &amp; Text Editors › Log Shorter Results (Concise)).</li>
@@ -6598,7 +6598,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>In TEST, check Fit values past a limit.</li>
 <li>To count empty cells too, set Empty cells to Below a limit or Above a limit (Missing by default) and give the limit: One number, or a column chosen under Limit. A column is offered there only while it is unchecked in DATA. An empty cell whose row has no limit there stays missing, and the result says how many.</li>
-<li>Click Determine Effect. A large fit can take up to a minute; Cancel stops it.</li>
+<li>Click Determine Effect. A large fit can take up to a minute; Stop ends it.</li>
 </ol>
 <ul>
 <li>Means are model-based and can lie beyond anything measured.</li>
@@ -7126,18 +7126,14 @@ sub { font-size: 0.75em; line-height: 0; }
 </table></div>
 <p>Three analyses work from these plots or their tables: Compare Groups tests three or more groups together and then each pair (see Compare Three or More Groups), Gene-List Enrichment and GSEA test gene sets (see GSEA and Diverging Bars), and Sample Totals and Sample Distributions check the samples' quality from a Heatmap or PCA Plot (see Heatmap Settings).</p>
 <h3>Try the Omics Samples</h3>
-<p>In the Welcome window, More Samples › Omics opens ready charts whose buttons all work: Edit Analysis…, Compare Groups…, Plot Across Samples, the QC charts and Gene-List Enrichment…. A note at the top of each chart's inspector, About this sample, says what to try; its × hides it, and it isn't saved with the chart.</p>
+<p>In the Welcome window, More Samples › Omics opens a ready Volcano Plot whose buttons all work: Edit Analysis… shows each step of its proteomics preparation, and Compare Groups… tests all three groups. A note at the top of the chart's inspector, About this sample, says what to try; its × hides it, and it isn't saved with the chart.</p>
 <div class="table"><table>
 <thead><tr><th>Sample</th><th>What it holds</th></tr></thead>
 <tbody>
-<tr><td>Volcano Plot (RNA-seq)</td><td>Real RNA-seq counts of the mouse mammary gland (Fu et al. 2015, GEO GSE60450): luminal cells 2 days into lactation against 18.5 days pregnant, 2 mice each, tested with limma-voom (Law et al. 2014) after TMM. Its numbers match R's limma and edgeR on the same table. Milk-making genes rise.</td></tr>
-<tr><td>Heatmap (RNA-seq)</td><td>All 12 samples of the same study, basal and luminal cells, virgin, pregnant and lactating: the 50 most variable genes as <em>z</em>-scored log-CPM, clustered, with Cell type and Status as color bars.</td></tr>
-<tr><td>PCA Plot (RNA-seq)</td><td>The same 12 samples: PC1 separates basal from luminal cells and PC2 the stages.</td></tr>
 <tr><td>Proteomics Volcano Plot</td><td>Generated label-free intensities with known answers: 2,000 proteins in Control, Drug A and Drug B, 4 each, with missing values and one sample loaded heavier, run with the proteomics preparation. Its note says which proteins change.</td></tr>
 </tbody>
 </table></div>
-<p>Opening an RNA-seq sample also adds the Gene Ontology's Biological Process sets for mouse to the gene-set files Gene-List Enrichment and GSEA list, as GO Biological Process, mouse (sample).gmt: every term with 15 to 500 of the sample's genes, each with the genes annotated to it or to the terms below it. Gene Ontology data from the 2026-07-26 release (MGI annotations of 2026-05-21) are made available under the terms of the CC BY 4.0 license (Ashburner et al. 2000; Gene Ontology Consortium 2025).</p>
-<p>Each sample chart carries a small credit at its bottom left, under the X axis title: &quot;Data: Fu et al. 2015, Nat Cell Biol (GEO GSE60450)&quot; on the RNA-seq samples and &quot;Simulated data&quot; on the proteomics one. It is a text annotation you can move, edit or delete, so a figure made from the chart says where the data came from. The RNA-seq counts are those Fu et al. (2015) deposited in the Gene Expression Omnibus as series GSE60450; Cited Works has the full reference.</p>
+<p>The sample chart carries a small credit at its bottom left, under the X axis title: &quot;Simulated data&quot;. It is a text annotation you can move, edit or delete, so a figure made from the chart says where the data came from.</p>
 <h3>Make an Omics Plot</h3>
 <ol>
 <li>Put the table in a Spreadsheet window, or select it in the Data Log or a Text Editor window. A table may be separated by tabs, commas or semicolons, with its names in a header row.</li>
@@ -8877,7 +8873,6 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Foreman-Mackey D, Hogg DW, Lang D &amp; Goodman J (2013). emcee: the MCMC hammer. <em>Publications of the Astronomical Society of the Pacific</em>, 125:306–312.</p>
 <p>Fox MH (1980). A model for the computer analysis of synchronous DNA distributions obtained by flow cytometry. <em>Cytometry</em>, 1(1):71–77.</p>
 <p>Fruchter AS &amp; Hook RN (2002). Drizzle: a method for the linear reconstruction of undersampled images. <em>Publications of the Astronomical Society of the Pacific</em>, 114(792):144–152. <a href="https://doi.org/10.1086/338393">https://doi.org/10.1086/338393</a>. Drizzle in Stack Frames.</p>
-<p>Fu NY, Rios AC, Pal B, Soetanto R, Lun ATL, Liu K, Beck T, Best SA, Vaillant F, Bouillet P, Strasser A, Preiss T, Smyth GK, Lindeman GJ &amp; Visvader JE (2015). EGF-mediated induction of Mcl-1 at the switch to lactation is essential for alveolar cell survival. <em>Nature Cell Biology</em>, 17(4):365–375. <a href="https://doi.org/10.1038/ncb3117">https://doi.org/10.1038/ncb3117</a>. The RNA-seq data of the omics samples (GEO GSE60450).</p>
 <p>Fujisawa S, Amarasingham A, Harrison MT &amp; Buzsáki G (2008). Behavior-dependent short-term assembly dynamics in the medial prefrontal cortex. <em>Nature Neuroscience</em>, 11(7):823–833. <a href="https://doi.org/10.1038/nn.2134">https://doi.org/10.1038/nn.2134</a>. Pointwise and global jitter bands for a CCG.</p>
 <p>Gaia Collaboration, Prusti T, de Bruijne JHJ et al. (2016). The Gaia mission. <em>Astronomy &amp; Astrophysics</em>, 595:A1. Plate Solving's catalog (with the Gaia DR3 paper below); this work has made use of data from the European Space Agency (ESA) mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC).</p>
 <p>Gaia Collaboration, Vallenari A, Brown AGA, Prusti T et al. (2023). Gaia Data Release 3: summary of the content and survey properties. <em>Astronomy &amp; Astrophysics</em>, 674:A1. The Gaia DR3 catalog (gaiadr3.gaia_source) Plate Solving matches stars to; Gaia data ESA/Gaia/DPAC, CC BY-SA 3.0 IGO.</p>
