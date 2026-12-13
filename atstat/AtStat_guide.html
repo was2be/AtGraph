@@ -714,10 +714,12 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>Drag a rectangle in the plot. The chart zooms to it when you let go.</li>
 <li>To zoom one axis only, drag along that axis's tick values.</li>
-<li>To zoom back out, double-click an empty part of the plot, or click Reset Zoom at the top right of the chart.</li>
+<li>To go back one zoom, double-click an empty part of the plot. Each double-click goes back one more.</li>
+<li>To show the whole chart again at once, press ⌘0 or click Reset Zoom at the top right of the chart.</li>
 </ol>
 <ul>
 <li>A zoom sets the Min and Max under Range, so it is saved with the chart, appears in what you print or export, and is undone with ⌘Z. Reset Zoom clears them, also when you typed them yourself.</li>
+<li>The zooms to go back through are kept while the chart is open. With none left, a double-click shows the whole chart.</li>
 <li>A Scatter (X,Y) chart zooms both axes. A rectangle's side shorter than 10 points leaves its axis alone, so a flat rectangle zooms X only and a narrow one Y only.</li>
 <li>Bar / Dot, Box Plot, Line and Horizontal Bar charts zoom their value axis, and a Kaplan-Meier plot its time axis. The Estimation Plot and the pie don't zoom.</li>
 <li>Text labels, lines, arrows and legends on the chart still drag as before, and a click on a point still shows its value.</li>
@@ -1777,6 +1779,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>The View menu also has Concise Data Log (see Data Log &amp; Text Editors › Log Shorter Results (Concise)), Dark Mode, Light Mode and System Default, with no shortcuts. Window › Merge All Windows gathers every kind of window at once, each kind into its own tabbed window (charts with charts, spreadsheets with spreadsheets, text editors with text editors; not the Data Log, Settings, Welcome or the User Guide). Window › Move Tab to New Window, or dragging a tab out of the tab bar, makes a tab a window again.</p>
 <h3>Chart Windows</h3>
 <p class="key"><kbd>⌘I</kbd> Show / hide the inspector (as the Sidebar icon in the toolbar does)</p>
+<p class="key"><kbd>⌘0</kbd> Reset Zoom: show the whole chart again after zooming (double-click the plot to go back one zoom)</p>
 <p class="key"><kbd>Export button</kbd> Same as File › Export…</p>
 <p class="key"><kbd>Spreadsheet icon</kbd> Edit the chart's data; the chart updates with each change</p>
 <p class="key"><kbd>Right-click chart</kbd> Copy as PDF, Copy Style and Paste Style</p>
