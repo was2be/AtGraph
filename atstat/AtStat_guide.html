@@ -649,6 +649,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>Style: Beeswarm, the default, moves each point sideways just enough to clear the others; where a group is too crowded for its column, the extra points overlap and a note says how many, in the chart window only (Largest That Fits, below, sets a size at which they all fit). Jitter gives a small random sideways spread, Strip puts all points in one line, and None hides them (the default for 0/1 data).</li>
 <li>Symbol and Point color: see Data Point Symbol. Size is 12 by default.</li>
+<li>In an Estimation Plot the slider is Point size: it sizes each subject's points, not the means (Mean size does), and is off while the points are hidden.</li>
 <li>Largest That Fits (with Beeswarm) sets Size to the largest, from 2 to 20 pt, at which every group's swarm fits its column at the chart's current size, so no points overlap; the line under it names the size. Where even 2 pt is too large, it sets 2 pt and says so. It is one undo step, and the size stays as set when the chart is resized: click it again to fit the new size.</li>
 <li>Opacity: strip points, and an Estimation Plot's, start out lighter the more of them share a column. Moving the slider sets the opacity exactly; Automatic Opacity brings the thinning back.</li>
 <li>Mark possible outliers (off by default) rings in orange each point outside its column's box plot fences.</li>
@@ -659,12 +660,13 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Bar opacity (50% by default), Bar width (64%) and Bar gap, the space between bars (35%). With 2 or more series, Bar gap is the space between the bars of a group (8%) and Category gap the space between groups.</li>
 <li>For violins: Median and quartile lines (on by default), Violin width, the widest violin's share of each group's space (90% by default), and Violin opacity.</li>
 <li>Mean offset, with Mean line or Mean symbol, moves the mean marker sideways, away from the data points.</li>
+<li>Mean size, with Mean symbol and in an Estimation Plot, sets the mean markers' size, 4 to 30 pt. Automatic, the default, draws mean symbols 1.7 × the point size, so they grow with the points, and an Estimation Plot's means and differences 16 pt across (9 pt in a profile, where Mean size is under Data Points). Automatic Mean Size brings it back.</li>
 </ul>
 <h5>Error Bars</h5>
 <ul>
-<li>Center: Mean, the default, or Geometric mean, for log-normal data such as concentrations or titers. Copy Geometric Means then copies each group's numbers.</li>
+<li>Center: Mean, the default, or Geometric mean, for log-normal data such as concentrations or titers. Copy Geometric Means then copies each group's numbers. It only changes how the symbols read: on a profile (Repeated Measures by Group), check Fit on a log scale (Statistics tab) for geometric means and ratios in the brackets and the estimation plot. With Fit values past a limit on, the symbols and error bars are the model's means and CIs, so Center is grayed out and says why. On a profile, Error Bars always says what is shown (the model's means, or each group's plain mean of the values as entered), and with a log-scale model Center: Mean offers Use Geometric Mean, so the symbols match the brackets.</li>
 <li>The menu under it: None, SD, SEM or CI (see Methods). A new chart starts with Settings › Statistics › New Chart Defaults › Default error bar type (SD unless changed). With Points only there are no means, so no error bars.</li>
-<li>Color: Chosen color, the default; Same as line or bar; or Same as points. With data points hidden, Same as points follows the line.</li>
+<li>Color: Chosen color, the default (a new profile, Repeated Measures by Group, starts at Same as line or bar, so each group's bars keep its color); Same as line or bar; Same as points; or Same as mean symbol, which draws each group's error bars in the color of its mean symbol (on a Line chart, its points, or its line where points are off). With data points hidden, Same as points follows the line.</li>
 <li>Show caps (on by default), Cap width, and Bar width, the error bars' line width.</li>
 </ul>
 <h5>Connection Lines</h5>
@@ -706,7 +708,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </ul>
 <h4>Range</h4>
 <ul>
-<li>Y Axis Range (Value Axis Range on a Horizontal Bar) has a Min and a Max. A Scatter (X,Y) chart has X Axis Range too, and Kaplan-Meier has only Time Axis Range. A pie has no range settings.</li>
+<li>Y Axis Range (Value Axis Range on a Horizontal Bar) has a Min and a Max. A Scatter (X,Y) chart has X Axis Range too, and Kaplan-Meier has only Time Axis Range. A pie has no range settings. An Estimation Plot also has Difference Axis Range, for its lower panel (see Estimation Plot).</li>
 <li>Type a plain number in the data's units, or add a unit to convert it: on an axis titled in mV, -0.08 V is kept as -80. A unit can be typed only when the axis title names one, as in Vm (mV). Editing the axis title or its unit later never moves the range. Marks beyond a typed range are cut at the axis.</li>
 <li>The panel flags a Min or Max that isn't a number (the axis treats it as blank) and a Max that isn't above Min. If a bar chart's range leaves out zero, a warning explains that bar lengths then mislead.</li>
 <li>Automatic range: a chart with filled bars always includes zero, because a bar's length is its value. Other marks show a value as a position, so zero is included only when it is close to the data. Line charts pad around the data.</li>
@@ -748,7 +750,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>In a table of means, an SEM with its <em>n</em> gives the same <em>t</em>-based CI, and an SEM without <em>n</em> a CI from the normal distribution. An SD without <em>n</em> gives no CI, and the Error Bars box says so.</li>
 <li>The geometric mean is exp of the mean of ln x. Its error bars are × / ÷ the geometric SD factor, exp(SD of ln x), or its confidence interval, the <em>t</em>-interval of ln x back-transformed. They look longer above the mean on a linear axis and symmetric on a log axis. SEM has no geometric counterpart, so it isn't offered.</li>
 <li>Values at or below zero have no logarithm, so they are left out of a geometric mean, and the panel and the Chart Legend say how many. Geometric mean needs individual values: it isn't available for charts made from means with SD, SEM or <em>n</em>, for 0/1 data, or for violins.</li>
-<li>Tests and effect sizes still use the values as entered. To compare geometric means, take LN of the values in a spreadsheet and test those: the difference of log means, exp(Δ), is the ratio of geometric means.</li>
+<li>Tests and effect sizes still use the values as entered. To compare geometric means, take LN of the values in a spreadsheet and test those: the difference of log means, exp(Δ), is the ratio of geometric means. On a profile, Fit on a log scale does this for its mixed model.</li>
 </ul>
 <h4>Box Plot</h4>
 <ul>
@@ -1148,7 +1150,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>Trend</td><td>None (any shape), the default: each group has its own mean at every condition. Linear trend, Quadratic trend or Cubic trend fits that curve to each group instead (orthogonal polynomials over the condition values), with fewer parameters and so more power when the profiles are smooth. The interaction then compares the groups' curve coefficients beyond the level.</td></tr>
 <tr><td>Covariance</td><td>Unstructured (MMRM), the default: every condition has its own variance and every pair its own correlation, so the tests hold whatever the true pattern. Random intercept: each subject has its own level. Random intercept + slope: its own linear trend too. Random intercept + AR(1): residuals correlated as ρ^(lag), fading with distance. The result shows the AIC of each structure (none when values past a limit are fitted), marks a structure that couldn't be fitted or used as such, and names another structure when it fits clearly better.</td></tr>
 <tr><td>Spreads</td><td>Assumed equal, the default: one covariance for every group. May differ, the repeated-measures counterpart of Welch's test: each group has its own residual SD or, with Unstructured, its own covariance. Choose it from the design, such as a treatment expected to change the variability.</td></tr>
-<tr><td>Fit on a log scale</td><td>Off by default. Fits the natural logs of the values, for data where effects multiply and spreads grow with the mean. Means read as geometric means and differences as ratios (1 is no difference). Every value must be above zero, and standardized effect sizes aren't offered.</td></tr>
+<tr><td>Condition values</td><td>Shown when the condition names are numbers (0.25, 0.5, 1, 3.5 mW). From column names, the default, places the conditions at those values on an estimation plot, and a trend, AR(1) and the rate of change use them. Evenly spaced uses 1, 2, 3 … for both, without renaming the columns. With Trend None and Unstructured or Random intercept, the means and differences are the same either way.</td></tr>
+<tr><td>Fit on a log scale</td><td>Off by default. Fits the natural logs of the values, for data where effects multiply and spreads grow with the mean. Means read as geometric means and differences as ratios (1 is no difference). Every value must be above zero, except in a condition where every value is 0, which is left out. Standardized effect sizes aren't offered. On a chart, this is what makes the brackets and the estimation plot use logs; Center: Geometric mean only changes how the symbols read.</td></tr>
 <tr><td>Fit values past a limit</td><td>Off by default. See Values past a limit, below.</td></tr>
 </tbody>
 </table></div>
@@ -1164,7 +1167,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tbody>
 <tr><td>Tests</td><td>Type III <em>F</em> tests of the group, condition and group × condition effects, with Satterthwaite's denominator df. With 3 or more groups, each pair's difference in shape is tested too, Holm-adjusted.</td></tr>
 <tr><td>Rate of change</td><td>Each group's slope across the conditions (the least-squares line through its model-based means) with its CI, and each pair's difference in slope with its CI and <em>p</em>. With 3 or more groups the CIs are simultaneous, the <em>p</em>-values adjusted, and a test asks whether all slopes are equal.</td></tr>
-<tr><td>Means and differences</td><td>The model-based mean of each group at each condition with its 95% CI, and the group differences at each condition, with Hedges' <em>g</em>* and Cohen's <em>d</em>* (see Method, below). All conditions and pairs form one family, with simultaneous CIs and adjusted <em>p</em>-values that match them: a difference is significant exactly when its CI excludes 0.</td></tr>
+<tr><td>Means and differences</td><td>The model-based mean of each group at each condition with its 95% CI, and the group differences at each condition, with Hedges' <em>g</em>* and Cohen's <em>d</em>* (see Method, below). All conditions and pairs form one family, with simultaneous CIs and adjusted <em>p</em>-values that match them: a difference is significant exactly when its CI excludes 0. Beside them is each difference's CI at its condition alone, the one an estimation plot draws by default.</td></tr>
 <tr><td>Difference in level</td><td>Each pair of groups' difference averaged over the conditions, with its CI: the follow-up when two groups share a shape.</td></tr>
 <tr><td>The fit</td><td>The covariance estimates; the REML criterion, AIC and BIC; marginal R², plus conditional R² for the random-effect structures (Nakagawa &amp; Schielzeth 2013; Johnson 2014); and a singular-fit note when a variance is estimated at 0.</td></tr>
 <tr><td>Each subject's slope</td><td>Every subject's own least-squares slope over the conditions, by row, and each group's mean and SD of them. They are descriptive; the group slopes are the model's estimates.</td></tr>
@@ -1178,15 +1181,18 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>A cell such as &lt;0.5 or &gt;29 says only that its value lies past that limit. With Fit values past a limit checked, each such value counts as lying somewhere past its limit, not as missing: a censored mixed model (the mixed-model form of Tobit regression), fitted by maximum likelihood.</p>
 <ol>
 <li>In TEST, check Fit values past a limit.</li>
-<li>To count empty cells too, set Empty cells to Below a limit or Above a limit (Missing by default) and give the limit: One number, or a column chosen under Limit. A column is offered there only while it is unchecked in DATA. An empty cell whose row has no limit there stays missing, and the result says how many.</li>
+<li>To count empty cells too, set Empty cells to Below a limit or Above a limit (Missing by default) and give the limit: One number, Largest in its row (Smallest, below a limit), or a column chosen under Limit. A column is offered there only while it is unchecked in DATA. An empty cell whose row has no limit there stays missing, and the result says how many.</li>
+<li>Largest in its row fits a value known to be bigger than every one measured beside it: a response that fired a spike, say, was larger than each subthreshold response of that cell. Each empty cell then lies somewhere above its own row's largest value. The limit is a fact, not a guess: one too low only costs precision, one too high biases the means. The Methods text says where the empty cells' limits came from and how many there were.</li>
+<li>On a chart, a condition column chosen under Limit stops being a condition, and its menu item says so.</li>
 <li>Click Determine Effect. A large fit can take up to a minute; Stop ends it.</li>
 </ol>
 <ul>
-<li>Means are model-based and can lie beyond anything measured. The chart draws those means and their CIs in place of the plain averages.</li>
+<li>Means are model-based and can lie beyond anything measured. The chart draws those means and their CIs in place of the plain averages. While the model is being fitted, which can take a minute or more, the chart shows the plain averages, and the Error Bars section says so.</li>
 <li>Tests are likelihood-ratio <em>F</em> tests and CIs are Wald intervals on <em>t</em>, with subjects − groups denominator df. No standard small-sample correction exists for this model, so <em>p</em>-values are approximate and read <em>p</em> ≈ (somewhat liberal with fewer than about 12 subjects per group).</li>
 <li>The model assumes a normal shape past the limit, so fit on the log scale when that is the better shape.</li>
 <li>If every value of a group at a condition is past a limit, that mean can't be estimated: choose a trend, or leave that condition out.</li>
-<li>Chart brackets show Δ, not a standardized effect size. The model can't yet be combined with Values from the same.</li>
+<li>Chart brackets show Δ, not a standardized effect size.</li>
+<li>With Values from the same, each source (an animal, say) gets its own random intercept too. Tests and CIs then use sources − groups df (animals − groups), since the group comparisons rest on the sources. It needs at least 2 more sources than groups.</li>
 </ul>
 <h4>Nested data (Values from the same)</h4>
 <p>When several subjects come from the same source (a batch, plot, classroom, site, plate, litter or animal), they are not independent. In DATA, choose the column naming each subject's source under Values from the same (None by default; text or numbers). The model then adds a random intercept for each source above the subjects' own: (1 | source) + (1 | subject) in lme4's notation.</p>
@@ -1195,6 +1201,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Effects that differ between sources (the groups, when each source gives one group) are tested against the spread between sources, with degrees of freedom near the number of sources, not the number of subjects.</li>
 <li>When each group comes from one source of its own, sources can't be told apart from groups, so the model is refused: comparing the groups needs more than one source per group, or sources that hold several groups.</li>
 <li>The result adds the between-source SD and the number of sources, and notes when that variance is estimated at 0.</li>
+<li>This works with values past a limit too (see Values past a limit, above).</li>
 </ul>
 <h4>One value per row (clustered data)</h4>
 <p>For a table where each row is one measurement (a sample, a plant, a student, a cell) and rows come from shared sources (batches, plots, classrooms, animals).</p>
@@ -1333,7 +1340,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>Start from a Bar / Dot, Horizontal Bar or Box Plot chart with one series and at least 2 categories.</li>
 <li>In the Statistics tab, set Paired / Repeated, and under EFFECT SIZE choose Compare, which decides what the difference axis shows.</li>
-<li>Click Show Estimation Plot, at the foot of the EFFECT SIZE zone. The chart becomes an Estimation Plot, and the button stays highlighted.</li>
+<li>Click Show Estimation Plot, at the foot of the EFFECT SIZE zone (on a profile, Repeated Measures by Group, at the foot of the MIXED MODEL zone). The chart becomes an Estimation Plot, and the button stays highlighted.</li>
 <li>With 3 or more groups, choose Differences in the Chart tab's Plot Style panel: each group vs. one group, or All pairwise.</li>
 <li>Click Show Estimation Plot again to return to the earlier chart type.</li>
 </ol>
@@ -1341,7 +1348,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Estimation Plot under Chart Type, in the Chart tab, does the same, and is the way to switch a Line chart or a profile.</li>
 <li>An Estimation Plot compares the categories of one series. With 2 or more series the button is grayed out, and its tooltip says why. A profile is the exception (below).</li>
 <li>Differences starts at the control chosen for the brackets, else a group named like a control (Control, Vehicle, WT), else the first group. Glass's Δ uses the same control.</li>
-<li>Plot Style also has Hide data points, Hide mean marker &amp; error bars, Hide sampling distributions and Mean offset, which moves each center and its curve sideways.</li>
+<li>Plot Style also has Hide data points, Hide mean marker &amp; error bars, Hide sampling distributions, Mean offset, which moves each center and its curve sideways, and Mean size, the size of the means and differences. Point size sizes only each subject's points.</li>
+<li>Difference Axis Range, in the Range panel, sets the lower panel's axis of a Cumming plot, a plot of 0/1 data or a profile; double-click either panel's tick values to set both axes at once. Type the same range on several charts to compare their differences. A Gardner-Altman plot's difference axis hangs off its data axis, so Y Axis Range sets both; a ratio's log axis stays automatic.</li>
 </ul>
 <h4>What the plot shows</h4>
 <div class="table"><table>
@@ -1389,13 +1397,14 @@ sub { font-size: 0.75em; line-height: 0; }
 <ul>
 <li>Upper panel: each group's model-based mean at each condition with its CI, over each subject's line (Show each subject's line, in Plot Style).</li>
 <li>Lower panel: the differences between the groups at each condition, each with the <em>t</em> distribution of its estimate as a half curve.</li>
+<li>A condition where every value is the same has no variation, so the model leaves it out; its difference shows as a hollow circle at 0 (or 1 for a ratio), with no CI.</li>
 </ul>
 <p>The Statistics tab sets what the lower panel shows:</p>
 <ul>
 <li>At each condition: The difference, or The change since the first condition (the difference minus the difference at the first condition), for groups that start apart.</li>
 <li>Differences: each group against one group, or All pairwise with 3 or more groups.</li>
 <li>Scale: Data's units, Hedges' <em>g</em>* or Cohen's <em>d</em>*, as the brackets give them. A change since the first condition is always in the data's units.</li>
-<li>INTERVALS: At each condition (on by default) is each difference's own CI. All times together is the wider, simultaneous CI over every difference drawn (single-step, from the multivariate <em>t</em>; Bonferroni above 40 comparisons). With both, the thick bar is each condition's and the thin bar the simultaneous one.</li>
+<li>INTERVALS: At each condition (on by default) is each difference's own CI. All times together is the wider, simultaneous CI over every difference drawn (single-step, from the multivariate <em>t</em>; Bonferroni above 40 comparisons). With both, the thick bar is each condition's and the thin bar the simultaneous one. Brackets and the adjusted <em>p</em>-values use the simultaneous CI; the Statistics window lists both.</li>
 </ul>
 <p>The MIXED MODEL zone below them holds the model's settings, shared with the brackets. The legends over the two panels follow Axes &amp; Labels › Appearance and can't be dragged.</p>
 <h3>Paired / Repeated Measures</h3>
@@ -1600,7 +1609,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tbody>
 <tr><td>Default Format: Format</td><td>PNG</td><td>The format the Export Chart panel opens with (⇧⌘E): PNG, JPEG, TIFF, GIF, PDF or SVG.</td></tr>
 <tr><td>Image Formats: Resolution</td><td>144 dpi</td><td>One resolution for PNG, TIFF, JPEG and GIF alike, whichever format is the default: 72, 96, 144, 192, 288, 300 or 600 dpi. 144 dpi (2×) suits screens and the web, 300 dpi photographs and color figures in print, and 600 dpi line art. PDF and SVG have no resolution.</td></tr>
-<tr><td>Background: Transparent background</td><td>Off</td><td>PNG, TIFF, GIF, PDF and SVG exports of charts leave the background out. JPEG can't be transparent.</td></tr>
+<tr><td>Background: Transparent background</td><td>Off</td><td>PNG, TIFF, GIF, PDF and SVG exports of charts leave the background out. JPEG can't be transparent. A transparent PDF or SVG of a chart with a dark background draws its white axes, tick labels, titles and legend text in black, so they show on a white page; the data keep their colors.</td></tr>
 <tr><td>Default Canvas Size: Width × Height</td><td>1200 × 800 pt</td><td>The size the Export Chart panel starts with, in points (pt, 72 per inch) for every format, from 100 to 10,000. An image is that size × dpi ÷ 72 pixels. Copying a chart uses this size and resolution too.</td></tr>
 </tbody>
 </table></div>
