@@ -169,6 +169,20 @@
       font-size: 14px;
       color: var(--text-muted);
     }
+    /* A card too long to pair spans the row, its list in two columns where
+       there is room; each row's line under it, so both columns end alike. */
+    .card.wide {
+      grid-column: 1 / -1;
+    }
+    .card.wide .format-list {
+      columns: 2 340px;
+      column-gap: 32px;
+    }
+    .card.wide .format-list li {
+      break-inside: avoid;
+      border-top: 0;
+      border-bottom: 1px solid var(--card-border);
+    }
     .more-list {
       font-size: 18px;
       color: var(--text-body);
@@ -352,6 +366,18 @@
             </ul>
           </article>
           <article class="card">
+            <h3>General science</h3>
+            <ul class="format-list">
+              <li><span>HDF5</span><span class="ext">.h5 .hdf5</span></li>
+              <li><span>Igor Pro</span><span class="ext">.pxp .h5xp .ibw</span></li>
+              <li><span>LabVIEW TDMS</span><span class="ext">.tdms</span></li>
+              <li><span>MATLAB</span><span class="ext">.mat</span></li>
+              <li><span>NetCDF</span><span class="ext">.nc .nc4 .cdf</span></li>
+              <li><span>NumPy arrays</span><span class="ext">.npy .npz</span></li>
+            </ul>
+            <p class="format-note">A NetCDF file&rsquo;s variables open as tables: those along one dimension together, each 2-D variable on its own.</p>
+          </article>
+          <article class="card">
             <h3>Data tables and text</h3>
             <ul class="format-list">
               <li><span>Apache Arrow and Feather</span><span class="ext">.arrow .feather .arrows</span></li>
@@ -366,46 +392,15 @@
             <p class="format-note">A workbook with several sheets asks which ones to open.</p>
           </article>
           <article class="card">
-            <h3>Statistics</h3>
+            <h3>Physiology</h3>
             <ul class="format-list">
-              <li><span>GraphPad Prism</span><span class="ext">.pzfx .prism</span></li>
-              <li><span>SAS transport</span><span class="ext">.xpt</span></li>
-              <li><span>SPSS</span><span class="ext">.sav .zsav</span></li>
-              <li><span>Stata</span><span class="ext">.dta</span></li>
+              <li><span>BIOPAC AcqKnowledge</span><span class="ext">.acq</span></li>
+              <li><span>BrainVision (its .vhdr)</span><span class="ext">.vhdr</span></li>
+              <li><span>EDF and BDF</span><span class="ext">.edf .bdf</span></li>
+              <li><span>LabChart (its MATLAB export)</span><span class="ext">.mat</span></li>
+              <li><span>PhysioNet WFDB (its .hea)</span><span class="ext">.hea</span></li>
             </ul>
-            <p class="format-note">A Prism project with several data tables asks which ones to open.</p>
-          </article>
-          <article class="card">
-            <h3>General science</h3>
-            <ul class="format-list">
-              <li><span>HDF5</span><span class="ext">.h5 .hdf5</span></li>
-              <li><span>Igor Pro</span><span class="ext">.pxp .h5xp .ibw</span></li>
-              <li><span>LabVIEW TDMS</span><span class="ext">.tdms</span></li>
-              <li><span>MATLAB</span><span class="ext">.mat</span></li>
-              <li><span>NetCDF</span><span class="ext">.nc .nc4 .cdf</span></li>
-              <li><span>NumPy arrays</span><span class="ext">.npy .npz</span></li>
-            </ul>
-            <p class="format-note">A NetCDF file&rsquo;s variables open as tables: those along one dimension together, each 2-D variable on its own.</p>
-          </article>
-          <article class="card">
-            <h3>Microscopy and imaging</h3>
-            <ul class="format-list">
-              <li><span>Bitplane Imaris</span><span class="ext">.ims</span></li>
-              <li><span>BMP, GIF and WebP</span><span class="ext">.bmp .gif .webp</span></li>
-              <li><span>Bruker Prairie View (T-series, Z-series, single images)</span><span class="ext">.xml</span></li>
-              <li><span>ENVI rasters (hyperspectral cubes; the .hdr and its binary file)</span><span class="ext">.hdr .img .bsq .bil .bip</span></li>
-              <li><span>HEIC and HEIF (iPhone photos)</span><span class="ext">.heic .heif</span></li>
-              <li><span>JPEG 2000</span><span class="ext">.jp2</span></li>
-              <li><span>Leica</span><span class="ext">.lif</span></li>
-              <li><span>NIfTI and Analyze</span><span class="ext">.nii .hdr .img</span></li>
-              <li><span>Nikon</span><span class="ext">.nd2</span></li>
-              <li><span>Olympus FluoView</span><span class="ext">.oib .oif</span></li>
-              <li><span>OME-Zarr (its .zarr folder)</span><span class="ext">.zarr</span></li>
-              <li><span>PNG and JPEG</span><span class="ext">.png .jpg .jpeg</span></li>
-              <li><span>TIFF and OME-TIFF</span><span class="ext">.tif .tiff</span></li>
-              <li><span>Zeiss</span><span class="ext">.czi .lsm</span></li>
-            </ul>
-            <p class="format-note">A folder of images opens as one image series, and a gzipped NIfTI file (.nii.gz) opens too. An Analyze .hdr/.img pair and an Olympus .oif (with its .oif.files folder) may ask for access to their folder.</p>
+            <p class="format-note">PhysioNet WFDB and BrainVision records open from their header, and may ask for access to its folder.</p>
           </article>
           <article class="card">
             <h3>Electrophysiology</h3>
@@ -428,28 +423,28 @@
             <p class="format-note">Recordings kept in several files (Open Ephys, TDT, Intan, Neuralynx, SpikeGLX and others) open from the file listed, and may ask for access to its folder.</p>
           </article>
           <article class="card">
-            <h3>Physiology</h3>
-            <ul class="format-list">
-              <li><span>BIOPAC AcqKnowledge</span><span class="ext">.acq</span></li>
-              <li><span>BrainVision (its .vhdr)</span><span class="ext">.vhdr</span></li>
-              <li><span>EDF and BDF</span><span class="ext">.edf .bdf</span></li>
-              <li><span>LabChart (its MATLAB export)</span><span class="ext">.mat</span></li>
-              <li><span>PhysioNet WFDB (its .hea)</span><span class="ext">.hea</span></li>
-            </ul>
-            <p class="format-note">PhysioNet WFDB and BrainVision records open from their header, and may ask for access to its folder.</p>
-          </article>
-          <article class="card">
             <h3>Genomics and cytometry</h3>
             <ul class="format-list">
               <li><span>10x Genomics and Matrix Market matrices</span><span class="ext">.h5 .mtx</span></li>
               <li><span>AnnData</span><span class="ext">.h5ad</span></li>
               <li><span>CLS class labels for a GCT file</span><span class="ext">.cls</span></li>
               <li><span>Flow cytometry (FCS)</span><span class="ext">.fcs .lmd</span></li>
+              <li><span>FlowJo 10 workspace (gates, with its FCS files)</span><span class="ext">.wsp</span></li>
               <li><span>GCT expression matrix</span><span class="ext">.gct</span></li>
               <li><span>GEO series matrix</span><span class="ext">.txt</span></li>
               <li><span>Loom</span><span class="ext">.loom</span></li>
             </ul>
-            <p class="format-note">GCT, Loom, AnnData, 10x Genomics and GEO series matrix files open as heatmaps, and flow cytometry files as tables. A 10x matrix opens from its Cell Ranger .h5, its folder, or its matrix.mtx(.gz) with the features and barcodes beside it.</p>
+            <p class="format-note">GCT, Loom, AnnData, 10x Genomics and GEO series matrix files open as heatmaps, and flow cytometry files as tables. A FlowJo workspace opens read only, with its samples, compensation, transforms, gates and FlowJo&rsquo;s own counts, and may ask for access to its folder to list its FCS files. A 10x matrix opens from its Cell Ranger .h5, its folder, or its matrix.mtx(.gz) with the features and barcodes beside it.</p>
+          </article>
+          <article class="card">
+            <h3>Statistics</h3>
+            <ul class="format-list">
+              <li><span>GraphPad Prism</span><span class="ext">.pzfx .prism</span></li>
+              <li><span>SAS transport</span><span class="ext">.xpt</span></li>
+              <li><span>SPSS</span><span class="ext">.sav .zsav</span></li>
+              <li><span>Stata</span><span class="ext">.dta</span></li>
+            </ul>
+            <p class="format-note">A Prism project with several data tables asks which ones to open.</p>
           </article>
           <article class="card">
             <h3>Chemistry and spectroscopy</h3>
@@ -458,6 +453,52 @@
               <li><span>mzML mass spectra</span><span class="ext">.mzml</span></li>
             </ul>
             <p class="format-note">Spectra open as graphs, peak tables and centroid spectra as sticks; an mzML file&rsquo;s chromatograms and spectra open as parts, its spectra grouped by MS level.</p>
+          </article>
+          <article class="card wide">
+            <h3>Microscopy and imaging</h3>
+            <ul class="format-list">
+              <li><span>Andor SIF (Solis)</span><span class="ext">.sif</span></li>
+              <li><span>Bio-Rad Image Lab (ChemiDoc, Gel Doc)</span><span class="ext">.scn</span></li>
+              <li><span>Bitplane Imaris</span><span class="ext">.ims</span></li>
+              <li><span>BMP, GIF and WebP</span><span class="ext">.bmp .gif .webp</span></li>
+              <li><span>Bruker Prairie View (T-series, Z-series, single images)</span><span class="ext">.xml</span></li>
+              <li><span>DeltaVision</span><span class="ext">.dv .r3d</span></li>
+              <li><span>ENVI rasters (hyperspectral cubes; the .hdr and its binary file)</span><span class="ext">.hdr .img .bsq .bil .bip</span></li>
+              <li><span>Gatan DigitalMicrograph (electron microscopy)</span><span class="ext">.dm3 .dm4</span></li>
+              <li><span>Hamamatsu DCIMG (HCImage, DCAM)</span><span class="ext">.dcimg</span></li>
+              <li><span>HEIC and HEIF (iPhone photos)</span><span class="ext">.heic .heif</span></li>
+              <li><span>ICS (Image Cytometry Standard; the .ics and its .ids)</span><span class="ext">.ics .ids</span></li>
+              <li><span>JPEG 2000</span><span class="ext">.jp2</span></li>
+              <li><span>Leica</span><span class="ext">.lif</span></li>
+              <li><span>Leica LAS X files and experiments</span><span class="ext">.lof .xlef .xlif .xlcf</span></li>
+              <li><span>MetaMorph (STK, and .nd sets)</span><span class="ext">.stk .nd</span></li>
+              <li><span>Molecular Dynamics GEL (ImageQuant, Typhoon)</span><span class="ext">.gel</span></li>
+              <li><span>Movies (QuickTime, MPEG-4, AVI)</span><span class="ext">.mov .mp4 .m4v .avi</span></li>
+              <li><span>MRC (cryo-EM and tomography)</span><span class="ext">.mrc .mrcs .st .rec .ali</span></li>
+              <li><span>NIfTI and Analyze</span><span class="ext">.nii .hdr .img</span></li>
+              <li><span>Nikon</span><span class="ext">.nd2</span></li>
+              <li><span>NRRD</span><span class="ext">.nrrd .nhdr</span></li>
+              <li><span>Olympus FluoView</span><span class="ext">.oib .oif</span></li>
+              <li><span>Olympus FluoView OIR (FV3000, FV4000)</span><span class="ext">.oir</span></li>
+              <li><span>OME-Zarr (its .zarr folder)</span><span class="ext">.zarr</span></li>
+              <li><span>PNG and JPEG</span><span class="ext">.png .jpg .jpeg</span></li>
+              <li><span>Princeton Instruments SPE (LightField, WinSpec)</span><span class="ext">.spe</span></li>
+              <li><span>TIFF and OME-TIFF</span><span class="ext">.tif .tiff</span></li>
+              <li><span>Zeiss</span><span class="ext">.czi .lsm</span></li>
+              <li><span>Zeiss AxioVision ZVI</span><span class="ext">.zvi</span></li>
+            </ul>
+            <p class="format-note">A folder of images opens as one image series, and File › Import Image Sequence… opens a folder of TIFF, PNG, JPEG, BMP or GIF files with options. ScanImage TIFFs open with their channels, slices and volumes, and a gzipped NIfTI file (.nii.gz) opens too. An Analyze .hdr/.img pair, an Olympus .oif (with its .oif.files folder), a MetaMorph .nd set, a detached NRRD header (.nhdr), an ICS pair, an Olympus .oir continued in other files and a Leica LAS X experiment may ask for access to their folder.</p>
+          </article>
+          <article class="card">
+            <h3>Plate readers</h3>
+            <ul class="format-list">
+              <li><span>Gen5 (BioTek, Agilent)</span><span class="ext">.txt .csv</span></li>
+              <li><span>Magellan (Tecan)</span><span class="ext">.xlsx</span></li>
+              <li><span>MARS (BMG LABTECH)</span><span class="ext">.csv</span></li>
+              <li><span>SoftMax Pro text export (Molecular Devices)</span><span class="ext">.txt</span></li>
+              <li><span>SparkControl and i-control (Tecan)</span><span class="ext">.xlsx .csv</span></li>
+            </ul>
+            <p class="format-note">Recognized by what the file says, a reader&rsquo;s export opens as a plate map, read only: the plate, its reads and wells, and its layout when it has one. Open as Table opens it as a table instead; other tables open as tables.</p>
           </article>
           <article class="card">
             <h3>Astronomy</h3>
