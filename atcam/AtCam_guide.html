@@ -88,7 +88,7 @@ em { font-style: italic; }
 <ol>
 <li>Connect the camera and open @Cam. The first time, macOS asks whether @Cam may use the camera: click Allow.</li>
 <li>With more than one camera attached, choose one from the camera menu at the left of the toolbar, or from the Camera menu.</li>
-<li>Live view starts by itself. Stop in the toolbar (⌘L) stops it, and Live starts it again.</li>
+<li>Live view starts by itself. Stop Live View in the toolbar (⌘L) stops it, and Start Live View starts it again.</li>
 <li>Set exposure and gain in the Camera tab, or leave them on Auto. A typed value takes effect when you press Return or leave the field.</li>
 <li>In View tab › Scale Bar, type the Objective and Camera adapter magnifications and the Sensor pixel size (from the camera's data sheet, or click Calibrate… to measure a stage micrometer), so that measurements and the scale bar are in µm (see Scale Bar &amp; Calibration).</li>
 <li>Click Snapshot in the toolbar (⌘I). The image is saved to the folder shown in Capture tab › Saving (Pictures › @Cam to begin with), or opens in a window to review first, as you choose there.</li>
@@ -98,7 +98,7 @@ em { font-style: italic; }
 <h3>The Window</h3>
 <ul>
 <li>The live image fills the window. Pinch, or use the zoom box in the toolbar. Hover over the image to read the pixel values at the bottom left.</li>
-<li>The toolbar has Live, Snapshot, a handle for dragging the live image into another app, Record and the zoom.</li>
+<li>The toolbar has Start Live View (Stop Live View while it runs), Snapshot, a handle for dragging the live image into another app, Record Movie and the zoom.</li>
 <li>The histogram under the image shows the brightness of the live image, and sets the display's black and white points.</li>
 <li>The sidebar's tabs hold the controls. Sections a camera can't use are hidden: a webcam-style camera shows only the controls it reports, and has no Trigger &amp; I/O tab.</li>
 <li>Drag the border between the image and the sidebar to widen the sidebar. @Cam remembers its width.</li>
@@ -113,7 +113,7 @@ em { font-style: italic; }
 <tr><td>Capture</td><td>Session notes, saving, snapshot, movie, presets</td></tr>
 <tr><td>Tools</td><td>Time-lapse, focus stack, mosaic, merge channels</td></tr>
 <tr><td>Measure &amp; Annotate</td><td>Measuring tools, results, Find Particles, annotations</td></tr>
-<tr><td>All Settings</td><td>Every setting the camera offers</td></tr>
+<tr><td>All Settings</td><td>Every setting the camera offers, with a search field to find one by name or description</td></tr>
 <tr><td>Info</td><td>The camera, streaming, maintenance</td></tr>
 </tbody>
 </table>
@@ -179,7 +179,7 @@ em { font-style: italic; }
 <p>@Cam works with research machine-vision cameras and with the inexpensive USB cameras made for microscopes and eyepieces.</p>
 <h3>Which Cameras Work</h3>
 <ul>
-<li><em>Machine-vision cameras</em> (USB3 Vision and GigE Vision, through the open-source Aravis library): full control of exposure, gain, black level, bit depth (8 or 16-bit), binning, region of interest, triggering and I/O lines. @Cam shows monochrome formats (Mono8 to Mono16, including the bit-packed Mono10p, Mono12p and Mono12Packed) and color: Bayer formats, packed or not, converted to 8-bit color (bilinear); RGB and BGR, with or without alpha and up to 16 bits a channel; and YUV and YCbCr (4:1:1, 4:2:2 and 4:4:4). Polarization cameras (a polarizer on each pixel, in groups of four) show the unpolarized image: each group is averaged into one pixel, at half the width and height, and the scale counts it as 2 × 2 binning. Older cameras that use GigE Vision 1.x names (ExposureTimeAbs, GainRaw and others) get the same controls; a setting a camera counts in its own steps is labeled (camera steps). The All Settings tab lists every feature the camera describes (Beginner, Expert or Guru).</li>
+<li><em>Machine-vision cameras</em> (USB3 Vision and GigE Vision, through the open-source Aravis library): full control of exposure, gain, black level, bit depth (8 or 16-bit), binning, region of interest, triggering and I/O lines. @Cam shows monochrome formats (Mono8 to Mono16, including the bit-packed Mono10p, Mono12p and Mono12Packed) and color: Bayer formats, packed or not, converted to 8-bit color (bilinear); RGB and BGR, with or without alpha and up to 16 bits a channel; and YUV and YCbCr (4:1:1, 4:2:2 and 4:4:4). Polarization cameras (a polarizer on each pixel, in groups of four) show the unpolarized image: each group is averaged into one pixel, at half the width and height, and the scale counts it as 2 × 2 binning. Older cameras that use GigE Vision 1.x names (ExposureTimeAbs, GainRaw and others) get the same controls; a setting a camera counts in its own steps is labeled (camera steps). The All Settings tab lists every feature the camera describes (Beginner, Expert or Guru); its search field finds a setting by name or description in any group, and says when more match at the Guru level.</li>
 <li><em>USB microscope and eyepiece cameras</em>: most inexpensive microscope cameras (C-mount and eyepiece cameras from AmScope, OMAX, Swift, ToupTek's UVC models and others) work like a webcam, through macOS. Their controls are those of a webcam-style camera (see Webcams &amp; iPhones).</li>
 <li><em>ToupTek and XIMEA cameras</em>, through ready-made bridges (see Connect a ToupTek or XIMEA Camera, below). The ToupTek bridge also drives the cameras ToupTek makes for other brands (Altair, Bresser, MallinCam, OGMA, Omegon, Orion StarShoot G, Teleskop Service, and some SVBONY and Meade models), with that brand's own copy of ToupTek's SDK.</li>
 <li><em>Teledyne Vision Solutions INFINITY cameras</em> (Teledyne Lumenera) with a USB3 Vision mode, such as the INFINITY8-2. Their manuals may not mention USB3 Vision: plug the camera in, and @Cam names it in the Welcome window with a button to switch it (see Switch an INFINITY Camera's Mode, below).</li>
@@ -293,7 +293,7 @@ em { font-style: italic; }
 <ol>
 <li>Type the exposure in Camera tab › Exposure › Exposure time, with its unit: 300 s, 5 min, 250 ms or 40 µs (h for hours). A number without a unit is in the unit the field shows: ms, then s from 10 s and min from 10 min.</li>
 <li>Exposures over 1 s are taken one at a time. While one runs, the last finished image stays on screen, and a banner over it counts the time: Exposing 2:13 of 5:00.</li>
-<li>To cancel the exposure under way, click Stop on the banner. Live view stops, and the exposure gives no image. Click Live in the toolbar (⌘L) to start again.</li>
+<li>To cancel the exposure under way, click Stop on the banner. Live view stops, and the exposure gives no image. Click Start Live View in the toolbar (⌘L) to start again.</li>
 </ol>
 <ul>
 <li>Shorter exposures stream as video. To take them one at a time too, set Capture mode to Single frames in the All Settings tab, under Exposure.</li>
@@ -636,7 +636,7 @@ em { font-style: italic; }
 <ol>
 <li>Set the camera, the display (with its color table), the scale bar's Objective and Camera adapter, and the sliders' tops.</li>
 <li>Click + and name the preset (4× Brightfield, 4× Fluorescence, 60× Brightfield…). Each camera model has its own buttons.</li>
-<li>Click a button to set them all back at once, so the scale bar follows the objective.</li>
+<li>Click a button to set them all back at once, so the scale bar follows the objective. ⌃1 chooses the first, ⌃2 the second and so on (Camera › Presets).</li>
 </ol>
 <ul>
 <li>The chosen preset is filled in. A dot after its name means a setting it keeps has been changed since; a setting the camera sets itself (exposure under Auto, say) doesn't count.</li>
@@ -808,7 +808,7 @@ em { font-style: italic; }
 <li>Grayscale and RGB images are read as the file stores them, whatever color profile they carry (Adobe RGB, Display P3, linear gray), so the values match Fiji's.</li>
 <li>A stack, such as an OME-TIFF recording from @Cam, opens with a Frame slider in the sidebar's Image section. The frame's time from the start of the recording is shown when the file has it. The display settings, scale, measurements and annotations stay as they are from frame to frame.</li>
 <li>Movies (MOV or MP4, such as @Cam's own recordings) open in a movie window to play, with Export… to re-encode them.</li>
-<li>An image or movie saved without its extension, or with a dot in its name (&quot;Plate 2.5 well B&quot;), opens by what it holds, as it would with its extension.</li>
+<li>An image or movie saved without its extension, or with a dot in its name (&quot;Plate 2.5 well B&quot;), opens by what it holds when dropped on the Welcome window or an image window, as it would with its extension. The Dock icon and Finder&#8217;s Open With go by the extension.</li>
 <li>A file @Cam can't open is named in a note.</li>
 </ul>
 <h3>Scale and Notes</h3>
@@ -951,6 +951,9 @@ em { font-style: italic; }
 <p class="key"><kbd>⌘T</kbd> Start or stop time-lapse</p>
 <p class="key"><kbd>⇧⌘F</kbd> Start or finish focus stack</p>
 <p class="key"><kbd>⇧⌘M</kbd> Start mosaic / add mosaic tile</p>
+<p class="key"><kbd>⌃⌘↑ / ⌃⌘↓</kbd> Longer / shorter exposure, a third of a stop at a time</p>
+<p class="key"><kbd>⌃⌘→ / ⌃⌘←</kbd> More / less gain (1 dB at a time when the camera counts gain in dB)</p>
+<p class="key"><kbd>⌃1 … ⌃6</kbd> Choose a preset, in the order of the buttons over the live image</p>
 <h3>File and View</h3>
 <p class="key"><kbd>⌘O</kbd> Open File: an image, a stack or a movie</p>
 <p class="key"><kbd>⌘S</kbd> Save the snapshot or movie in front</p>
