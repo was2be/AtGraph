@@ -6877,7 +6877,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>A version of @Graph or @Stat without this feature opens the file as a bar chart of the same data.</li>
 </ul>
 <h3>The Zones</h3>
-<p>For Compare, the settings are laid out in zones, in the same order and with the same wording in the Statistics window and on a chart's Statistics tab. The one difference: the window's COMPARISON zone is TEST on a chart, since a chart's brackets show the test's <em>p</em> beside the effect size.</p>
+<p>For Compare, the settings are laid out in zones, in the same order and with the same wording in the Statistics window and on a chart's Statistics tab.</p>
 <div class="table"><table>
 <thead><tr><th>Zone</th><th>What it sets</th></tr></thead>
 <tbody>
@@ -6885,7 +6885,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>DATA</td><td>The Groups checklist: uncheck a group to leave it out. The window adds Descriptive table, Normality tests and what the design needs (μ₀, the levels of the two factors, the group column). A chart with 2 or more series adds Within category (compare series, not categories).</td></tr>
 <tr><td>DATA CHARACTERISTICS</td><td>Checks of normality, variance, outliers and shape, and the Compare choice they suggest. Advisory only (see Data Checks and Suggestions › Data Checks Are Advisory).</td></tr>
 <tr><td>EFFECT SIZE</td><td>Compare (Means, Ratio, Trimmed, H-L shift or Ranks); for Means, Spreads or Question; then the effect size (see Compare and Effect Sizes). On a chart the zone ends with Show Estimation Plot.</td></tr>
-<tr><td>COMPARISON (TEST on a chart)</td><td>In the window, Design comes first (see Tests › Design). With 3 or more groups, Comparisons: All pairwise (the default) or vs. Control. Then a line that says what will run, and for Means, Multiple comparisons (3 or more groups) and Tails (see Tests). On a chart the line is &quot;Will run: …&quot;, which names the test. In the window it follows the reporting toggle: &quot;Will estimate: …&quot; names the effect sizes and comparisons in Effect Sizes, &quot;Will run: …&quot; the test in Tests, and Both shows the two, estimate first. &quot;About this analysis&quot; (ⓘ) explains the analysis that will run.</td></tr>
+<tr><td>COMPARISON</td><td>In the window, Design comes first (see Tests › Design). With 3 or more groups, Comparisons: All pairwise (the default) or vs. Control. Then a line that says what will run, and for Means, Multiple comparisons (3 or more groups) and Tails (see Tests). On a chart the line is &quot;Will run: …&quot;, which names the test. In the window it follows the reporting toggle: &quot;Will estimate: …&quot; names the effect sizes and comparisons in Effect Sizes, &quot;Will run: …&quot; the test in Tests, and Both shows the two, estimate first. &quot;About this analysis&quot; (ⓘ) explains the analysis that will run.</td></tr>
 <tr><td>DISPLAY</td><td>In the window: Show the comparison on other scales, on by default (see Tests › Sensitivity: The Same Comparison on Other Scales).</td></tr>
 <tr><td>BRACKETS</td><td>On a chart: Compute Brackets, then Display and Position (see Statistics on a Chart).</td></tr>
 </tbody>
@@ -6911,7 +6911,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Read DATA CHARACTERISTICS. When the shape of the data suggests another Compare choice, it says so, and Use applies the suggestion (see Data Checks and Suggestions).</li>
 <li>Under EFFECT SIZE, choose Compare: Means, Ratio, Trimmed, H-L shift or Ranks. A line below it states the estimate it reports.</li>
 <li>For Means, set Spreads (independent groups) or Question (paired data), and choose the effect size (see Effect Sizes for Means, below).</li>
-<li>With 3 or more groups, under COMPARISON in the window (TEST on a chart) choose All pairwise or vs. Control. The line below says what will run.</li>
+<li>With 3 or more groups, under COMPARISON choose All pairwise or vs. Control. The line below says what will run.</li>
 <li>Click Determine Effect in the Statistics window, or Compute Brackets on a chart.</li>
 </ol>
 <h3>The Five Compare Choices</h3>
@@ -7035,8 +7035,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>AKP robust <em>d</em></td><td>Bootstrap. The trimmed-mean difference itself gets Yuen's CI.</td></tr>
 <tr><td>Hodges-Lehmann estimate</td><td>By inverting the Mann-Whitney or signed-rank test (Hollander, Wolfe &amp; Chicken 2014). Exact for small samples; otherwise from the tie-corrected normal approximation.</td></tr>
 <tr><td>Dominance δ</td><td>From the Brunner-Munzel test or, for paired data, the sign test's exact Clopper-Pearson interval.</td></tr>
-<tr><td>η², partial η², ω², Cohen's <em>f</em></td><td>By inverting the noncentral <em>F</em> distribution (Steiger 2004; Smithson 2001), at 1 − 2α.</td></tr>
-<tr><td>R² (multiple regression)</td><td>By inverting Fisher's (1928) exact distribution of R², which treats the predictors as measured rather than set by design; at 1 − 2α. R's MBESS package approximates the same interval (Lee 1971).</td></tr>
+<tr><td>η², partial η², ω², Cohen's <em>f</em></td><td>By inverting the noncentral <em>F</em> distribution (Steiger 2004; Smithson 2001), at the confidence level or at 1 − 2α (see below).</td></tr>
+<tr><td>R² (multiple regression)</td><td>By inverting Fisher's (1928) exact distribution of R², which treats the predictors as measured rather than set by design; at the confidence level or at 1 − 2α. R's MBESS package approximates the same interval (Lee 1971).</td></tr>
 <tr><td>Pearson <em>r</em></td><td>Fisher's <em>z</em>-transform.</td></tr>
 <tr><td>Spearman ρ, Kendall's τ-b</td><td>Bootstrap up to <em>n</em> = 1,000. Above that, Fisher's <em>z</em> with Bonett &amp; Wright's (2000) variances.</td></tr>
 <tr><td>Kendall's <em>W</em>, Cramér's <em>V</em>, Cohen's <em>w</em></td><td>Bootstrap, keeping each test's paired or independent structure.</td></tr>
@@ -7046,7 +7046,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Each interval comes from the same test as its <em>p</em>-value where one exists, so the two normally agree: a CI that excludes zero goes with a significant <em>p</em>. With 3 or more groups, pairwise CIs are simultaneous (see Tests › Multiple Comparisons).</p>
 <h4>Variance-explained effect sizes</h4>
 <ul>
-<li>1 − 2α is 90% when the confidence level is 95%. At that level the CI excludes zero exactly when the <em>F</em> test is significant at α (Steiger 2004).</li>
+<li>These intervals are at the confidence level unless Settings › Statistics › η², ω², R² and Cohen's <em>f</em> CIs is set to 1 − 2α, or Use 90% is clicked in the Statistics window's Effect Size zone. 1 − 2α is 90% when the confidence level is 95%. At that level the CI excludes zero exactly when the <em>F</em> test is significant at α (Steiger 2004). These effect sizes can't be negative, so a 95% CI can include zero beside a significant <em>F</em>; a Note beside the test says so.</li>
 <li>For a repeated-measures or split-plot within-subjects effect, the interval uses the Greenhouse-Geisser df of the <em>p</em> reported.</li>
 <li>The interval is for the population's share of variance, the quantity a power analysis plans with (Cohen 1988): the noncentral-<em>F</em> interval for the noncentrality λ, converted by λ/(λ + N). N is the number of observations the effect is estimated from: all values for a between-subjects effect, subjects × conditions for a within-subjects effect, and the subjects for a split-plot's between-subjects effect.</li>
 <li>R's MBESS package computes the same interval (Kelley 2007). R's effectsize package and JASP convert by λ/(λ + df_error) instead, so their intervals come out higher and wider. The two are not interchangeable.</li>
@@ -7064,7 +7064,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </section>
 <section class="page" id="tests">
 <h2>Tests</h2>
-<p>The COMPARISON zone of the Statistics window (TEST on a chart) sets how groups are compared: the design, which comparisons are made with 3 or more groups, the post-hoc and the tails, which shape the effect sizes as much as the tests. The test itself follows from the Compare choice (see Compare and Effect Sizes). The line under the zone says what will be estimated, the test that will run, or both, following the reporting toggle (see Statistics: Overview › Show Effect Sizes, Tests or Both), and the ⓘ beside &quot;About this analysis&quot; describes the analysis.</p>
+<p>The COMPARISON zone of the Statistics window and of a chart sets how groups are compared: the design, which comparisons are made with 3 or more groups, the post-hoc and the tails, which shape the effect sizes as much as the tests. The test itself follows from the Compare choice (see Compare and Effect Sizes). The line under the zone says what will be estimated, the test that will run, or both, following the reporting toggle (see Statistics: Overview › Show Effect Sizes, Tests or Both), and the ⓘ beside &quot;About this analysis&quot; describes the analysis.</p>
 <h3>Design</h3>
 <p>The Design picker, at the top of the COMPARISON zone, sets which family of tests the comparison uses. What a design needs from the data (μ₀, the levels of the two factors, the group column) is set in DATA. Choosing another Design clears the result until you click Determine Effect.</p>
 <div class="table"><table>
@@ -7086,7 +7086,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </ul>
 <h3>Multiple Comparisons (3 or More Groups)</h3>
 <ol>
-<li>In COMPARISON (TEST on a chart), set Comparisons to All pairwise (the default) or vs. Control, which compares each group only with the group chosen under Control: a smaller family, and so more power. A group named like a control (Control, Vehicle, WT) is suggested with a Use button.</li>
+<li>In COMPARISON, set Comparisons to All pairwise (the default) or vs. Control, which compares each group only with the group chosen under Control: a smaller family, and so more power. A group named like a control (Control, Vehicle, WT) is suggested with a Use button.</li>
 <li>For Means, choose the post-hoc under Multiple comparisons. The ⓘ beside the picker describes the one selected.</li>
 </ol>
 <p>For Means, the Multiple comparisons picker lists only the post-hocs that fit the design, the recommended one first:</p>
@@ -7120,9 +7120,9 @@ sub { font-size: 0.75em; line-height: 0; }
 <div class="table"><table>
 <thead><tr><th>Analysis</th><th>When it runs</th><th>What the table reports</th></tr></thead>
 <tbody>
-<tr><td>One-way ANOVA</td><td>Means, 3 or more independent groups</td><td>Welch's <em>F</em>, or the classical <em>F</em> with Spreads Assumed equal, and its <em>p</em>; η², ω² and Cohen's <em>f</em>, with 90% CIs for ω² and <em>f</em>; then the post-hoc table.</td></tr>
-<tr><td>Repeated-measures ANOVA</td><td>Means, 3 or more repeated conditions</td><td><em>F</em>; partial η² and Cohen's <em>f</em> with 90% CIs; generalized η²; Mauchly's test with the Greenhouse-Geisser and Huynh-Feldt corrections (see below); then the post-hoc rows, each with the mean difference and a CI adjusted like its <em>p</em>-value.</td></tr>
-<tr><td>Split-plot (mixed) ANOVA</td><td>Design: Split-plot (mixed)</td><td><em>F</em>, <em>p</em>, partial η² and Cohen's <em>f</em> with 90% CIs, and generalized η², for the between-subjects effect, the within-subjects effect and their interaction, with the same sphericity handling.</td></tr>
+<tr><td>One-way ANOVA</td><td>Means, 3 or more independent groups</td><td>Welch's <em>F</em>, or the classical <em>F</em> with Spreads Assumed equal, and its <em>p</em>; η², ω² and Cohen's <em>f</em>, with 95% CIs for ω² and <em>f</em>; then the post-hoc table.</td></tr>
+<tr><td>Repeated-measures ANOVA</td><td>Means, 3 or more repeated conditions</td><td><em>F</em>; partial η² and Cohen's <em>f</em> with 95% CIs; generalized η²; Mauchly's test with the Greenhouse-Geisser and Huynh-Feldt corrections (see below); then the post-hoc rows, each with the mean difference and a CI adjusted like its <em>p</em>-value.</td></tr>
+<tr><td>Split-plot (mixed) ANOVA</td><td>Design: Split-plot (mixed)</td><td><em>F</em>, <em>p</em>, partial η² and Cohen's <em>f</em> with 95% CIs, and generalized η², for the between-subjects effect, the within-subjects effect and their interaction, with the same sphericity handling.</td></tr>
 </tbody>
 </table></div>
 <ul>
@@ -7142,7 +7142,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </tbody>
 </table></div>
 <h3>Two-Way ANOVA</h3>
-<p>Design: Two-way (factorial). It tests two crossed between-subjects factors, such as genotype × treatment, and their interaction on means, and reports each effect's <em>F</em>, <em>p</em>, partial η² and Cohen's <em>f</em> with 90% CIs.</p>
+<p>Design: Two-way (factorial). It tests two crossed between-subjects factors, such as genotype × treatment, and their interaction on means, and reports each effect's <em>F</em>, <em>p</em>, partial η² and Cohen's <em>f</em> with 95% CIs.</p>
 <ol>
 <li>Give each combination of levels its own column, ordered A1B1, A1B2, …, A2B1, … (B changes fastest), and check those columns.</li>
 <li>In COMPARISON, set Design to Two-way (factorial). In DATA, set Factor A levels and Factor B levels.</li>
@@ -7378,7 +7378,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Check any of the three options (below), then click Determine Effect.</li>
 </ol>
 <ul>
-<li>The model is Y = b₀ + b₁X₁ + b₂X₂ + …, so each coefficient is that predictor's effect with the others held constant. The result reports R² and Cohen's <em>f</em>, with 90% CIs from the exact distribution of R², which treats the predictors as measured rather than set by design (Fisher 1928); adjusted R²; the overall <em>F</em> test; and each term's B, SE, 95% CI, <em>t</em> and <em>p</em>.</li>
+<li>The model is Y = b₀ + b₁X₁ + b₂X₂ + …, so each coefficient is that predictor's effect with the others held constant. The result reports R² and Cohen's <em>f</em>, with 95% CIs from the exact distribution of R², which treats the predictors as measured rather than set by design (Fisher 1928); adjusted R²; the overall <em>F</em> test; and each term's B, SE, 95% CI, <em>t</em> and <em>p</em>.</li>
 <li>VIF (variance inflation factor) is shown for each predictor, for up to 20 predictors. Above 5 it flags moderate multicollinearity: read that coefficient with caution. Above 10 it flags severe multicollinearity: that coefficient is unreliable, so consider removing or combining the correlated predictors.</li>
 <li>If a predictor is constant, or a combination of the others, the message names it.</li>
 </ul>
@@ -7405,7 +7405,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Choose the Post-hoc: Tukey HSD (the default), Holm-Bonferroni, Šidák or Bonferroni. Then click Determine Effect.</li>
 </ol>
 <ul>
-<li>The table reports each term's partial <em>F</em> test and partial η², each adjusted for every other term; 90% CIs for the factor's partial η² and Cohen's <em>f</em>; the covariate-adjusted group means; and the pairwise comparisons of those means.</li>
+<li>The table reports each term's partial <em>F</em> test and partial η², each adjusted for every other term; 95% CIs for the factor's partial η² and Cohen's <em>f</em>; the covariate-adjusted group means; and the pairwise comparisons of those means.</li>
 <li>Each comparison gives the mean difference with a 95% CI adjusted like its <em>p</em>-value (for Holm, the Bonferroni simultaneous CI), and Cohen's <em>d</em>. <em>d</em> divides the adjusted difference by the pooled within-group SD of Y before adjustment, not by the smaller covariate-adjusted residual SD.</li>
 <li>Homogeneity of slopes is tested automatically. When the factor × covariate interaction is significant (<em>p</em> &lt; α, from the confidence level), a warning says that the covariate's relationship with Y differs between the groups, so the adjusted means can't be compared as reported. With too little data to test it, the table says so.</li>
 <li>Levene's test (Brown-Forsythe version) on the model's residuals across the groups is shown, with a warning when their spread differs: ANCOVA assumes equal error variance, the spread around each group's line.</li>
@@ -7488,7 +7488,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Turn on Paired / Repeated when each table row is one subject measured in every group.</li>
 <li>Read DATA CHARACTERISTICS. When the data's shape suggests another Compare choice, Use applies it (see Data Checks and Suggestions).</li>
 <li>Under EFFECT SIZE, choose Compare and, for Means, the effect size (see Compare and Effect Sizes).</li>
-<li>With 3 or more groups, under TEST choose All pairwise or vs. Control. The &quot;Will run: …&quot; line names the test.</li>
+<li>With 3 or more groups, under COMPARISON choose All pairwise or vs. Control. The &quot;Will run: …&quot; line names the test.</li>
 <li>Click Compute Brackets, at the top of BRACKETS.</li>
 <li>Under Display, choose what each bracket shows; under Position, show, hide, nudge or remove brackets.</li>
 </ol>
@@ -8807,13 +8807,14 @@ sub { font-size: 0.75em; line-height: 0; }
 <thead><tr><th>Setting</th><th>Default</th><th>What it changes</th></tr></thead>
 <tbody>
 <tr><td>Default confidence level</td><td>95%</td><td>90%, 95% or 99%, for every confidence interval @Graph reports, from a formula or a bootstrap: descriptive statistics, the estimate and effect size of every Compare choice, post-hoc comparisons, regression coefficients, correlation, contingency tables, every interval on an Estimation Plot, Kaplan-Meier hazard ratios, a chart's CI error bars, and the CI error bars of the curve-fitting tabs' means figures. Table headers and notes (such as &quot;95% CI&quot;) show the level in use.</td></tr>
+<tr><td>η², ω², R² and Cohen's <em>f</em> CIs</td><td>At the confidence level</td><td>At the confidence level, or at 1 − 2α (90% beside 95%), at which each CI excludes zero exactly when its <em>F</em> test is significant (Steiger 2004). These effect sizes can't be negative, so a CI at the confidence level can include zero beside a significant <em>F</em>. The Use button in the Statistics window's Effect Size zone sets the same choice.</td></tr>
 <tr><td>Bootstrap CI method</td><td>BCa</td><td>BCa (bias-corrected and accelerated, recommended) or Percentile, for every confidence interval that is bootstrapped because no formula fits. Choose Percentile only to reproduce results made with it. The setting applies the next time an analysis runs, and labels show &quot;(BCa bootstrap)&quot; or &quot;(Percentile bootstrap)&quot;.</td></tr>
 <tr><td>Warn on small-sample bootstrap CIs, with Warn below <em>n</em> =</td><td>On, below <em>n</em> = 5 (3–20)</td><td>Adds a note to a Statistics window result table when a bootstrap CI is built from fewer values per group or pair than this. The note means the interval is imprecise, not that it is wrong.</td></tr>
 <tr><td>Always show effect sizes as positive</td><td>Off</td><td>Effect sizes are normally signed: negative when the first group is lower. When on, a result-table row with a negative estimate is restated the other way round: the group names swap, and the estimate, its CI, the test statistic and the effect size are all given for the reversed order. A chart bracket shows its effect size and CI as positive.</td></tr>
 </tbody>
 </table></div>
 <ul>
-<li>Confidence level: with 3 or more groups, pairwise CIs are simultaneous at 1 − α/<em>m</em>, except Cohen's <em>d</em> in a two-way post-hoc, whose CI is per comparison. The variance-explained effect sizes (η², partial η², ω², Cohen's <em>f</em> and R²) get a 1 − 2α interval, 90% at the default 95% (Steiger 2004), so each excludes zero exactly when its <em>F</em> test gives <em>p</em> &lt; α. The CI error bars of an averaged AP phase plot follow the level too.</li>
+<li>Confidence level: with 3 or more groups, pairwise CIs are simultaneous at 1 − α/<em>m</em>, except Cohen's <em>d</em> in a two-way post-hoc, whose CI is per comparison. The variance-explained effect sizes (η², partial η², ω², Cohen's <em>f</em> and R²) are at the confidence level too, or at 1 − 2α (90% beside 95%) when η², ω², R² and Cohen's <em>f</em> CIs is set so; at 1 − 2α each excludes zero exactly when its <em>F</em> test gives <em>p</em> &lt; α (Steiger 2004). The CI error bars of an averaged AP phase plot follow the level too.</li>
 <li>Bootstrap CI method applies to AKP robust <em>d</em> (Trimmed means), <em>d</em><sub>av</sub> and <em>g</em><sub>av</sub> for paired means, the Estimation Plot's intervals for means and dominance δ, Kendall's <em>W</em> for Cochran's <em>Q</em>, Cramér's <em>V</em>, Cohen's <em>w</em>, and Spearman and Kendall correlation. The Estimation Plot's medians and trimmed means always use the smoothed bootstrap's percentile interval. Intervals that come from a test (<em>t</em>, noncentral <em>t</em> and <em>F</em>, Yuen, the rank-inversion Hodges-Lehmann CI, Clopper-Pearson) are never bootstrapped. See Compare and Effect Sizes › Bootstrap intervals.</li>
 <li>Always show effect sizes as positive: Estimation Plot labels stay signed as plotted (later minus earlier group). The setting also applies to Cohen's <em>g</em> and ln(odds ratio) on proportions charts. η², ω², Cramér's <em>V</em> and Kendall's <em>W</em> are never changed.</li>
 </ul>
