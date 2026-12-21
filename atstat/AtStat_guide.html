@@ -361,10 +361,10 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>For the full entry, click Concise again to turn it off, and click Send to Data Log again.</li>
 </ol>
 <ul>
-<li>The text that goes with a result has two labels. Note is about this run: a warning, rows left out, a method your data forced, a number that goes with them. Method explains how a number is defined or computed, and reads the same whatever the data.</li>
+<li>The text that goes with a result has two labels. Note is about this run: a warning, rows left out, a method your data forced, a number that goes with them. Method explains how a number is defined or computed; a number or choice that depends on your data is in the table or a Note.</li>
 <li>Concise keeps every number and every Note and leaves the Method text out. The entry's last line says so, so a reader of a saved log knows the explanations exist.</li>
 <li>The choice applies to results logged from then on. Entries already in the log stay as they were written, and the choice is kept between launches.</li>
-<li>Export Report… and File › Print… in the Full Statistics window always write the full result, Method text included. So does the window itself.</li>
+<li>Export Report… and File › Print… in the Full Statistics window write the result in the window's view, Method text included (see The Full Statistics Window › Show Effect Sizes, Tests or Both). So does the window itself.</li>
 </ul>
 <h3>Text Editors</h3>
 <ul>
@@ -378,10 +378,10 @@ sub { font-size: 0.75em; line-height: 0; }
 <div class="table"><table>
 <thead><tr><th>Item</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>Chart Selection… (⇧⌘H)</td><td>Opens the selected table as a new chart, usually Bar / Dot. Its columns can be separated by tabs, commas or semicolons.</td></tr>
-<tr><td>Send to Spreadsheet…</td><td>Opens the selected table in a new Spreadsheet window, its first row as the column names when it names the columns. Rows are split at tabs, or else at commas or semicolons, and blank lines are left out.</td></tr>
+<tr><td>Chart Selection… (⇧⌘H)</td><td>Opens the selected table as a new chart, usually Bar / Dot. Its columns can be separated by tabs, semicolons, commas or spaces.</td></tr>
+<tr><td>Send to Spreadsheet…</td><td>Opens the selected table in a new Spreadsheet window, its first row as the column names when it names the columns. Its columns are split as Chart Selection… splits them: at tabs, semicolons, commas or runs of spaces, whichever its lines use. Blank lines are left out.</td></tr>
 <tr><td>Kaplan-Meier Curve from Selected Text…</td><td>Builds a survival curve from a selected Time, Status and Group table (see Charts).</td></tr>
-<tr><td>Statistics… (⌘T)</td><td>Opens the Full Statistics window on the selection, without making a chart.</td></tr>
+<tr><td>Statistics… (⌘T)</td><td>Opens the Full Statistics window on the selection, without making a chart. Its columns are read as Chart Selection… reads them.</td></tr>
 <tr><td>Convert Lists / Table (⇧⌘L)</td><td>Turns a tab-delimited table into lists separated by blank lines, or lists into a table. The direction is taken from the selection.</td></tr>
 <tr><td>Transpose Table (⇧⌘X)</td><td>Swaps the rows and columns of the selected table. The table must be rectangular; a short row is reported by number.</td></tr>
 <tr><td>Reverse List Order (⇧⌘R)</td><td>Reverses each selected list, or the row order of a selected table.</td></tr>
@@ -481,12 +481,14 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Row numbers are one lower here than in the file, because the file's first row becomes the column names: =A2*32 in Excel is =A1*32 in @Stat.</li>
 </ul>
 <h4>Functions</h4>
-<p>Operators: + − * / and ^ (power); % after a number is a percent (50% is 0.5) and between two values the remainder; &amp; joins text; = &lt;&gt; &lt; &gt; &lt;= &gt;= compare. A range is written B2:B20, or B:B for a whole column. Where a range goes, a list of numbers can be typed in braces instead: {2,3,4} is a row and {2;3;4} a column. SUM, AVERAGE and the other summary functions skip blank and text cells in a range, and an error cell makes their result that error; COUNT skips errors too.</p>
+<p>Operators: + − * / and ^ (power); % after a number is a percent (50% is 0.5) and between two values the remainder; &amp; joins text; = &lt;&gt; &lt; &gt; &lt;= &gt;= compare. Numbers are compared exactly, as stored: =0.1+0.2=0.3 is FALSE, though both sides show 0.3 (Excel calls them equal); to compare numbers as shown, ROUND both sides. A range is written B2:B20, or B:B for a whole column. Where a range goes, a list of numbers can be typed in braces instead: {2,3,4} is a row and {2;3;4} a column. SUM, AVERAGE and the other summary functions skip blank and text cells in a range, and an error cell makes their result that error; COUNT skips errors too.</p>
 <ul>
 <li>Totals and averages: SUM, PRODUCT, AVERAGE, MEDIAN, MIN and MAX. MIN and MAX of no numbers are 0, as in Excel.</li>
 <li>Counting: COUNT (cells holding numbers), COUNTA (cells that aren't empty) and COUNTBLANK(range) (empty cells).</li>
 <li>Spread: STDEV or STDEV.S and VAR or VAR.S for a sample (<em>n</em> − 1); STDEV.P or STDEVP and VAR.P or VARP for a whole population (<em>n</em>); SEM, the standard error of the mean (SD / √<em>n</em>).</li>
 <li>Lines and correlation: SLOPE(y range, x range) and INTERCEPT(y range, x range) of the least-squares line, RSQ (<em>r</em>²) and CORREL or PEARSON (Pearson's <em>r</em>). The two ranges must be the same size, or the result is #N/A. Cells are paired by position, and a pair is left out when either cell is blank or text, as in Excel. The x values can be typed as a list: with nine time points in columns C to K, =SLOPE(C2:K2,{1,2,3,4,5,6,7,8,9}) is row 2's change per time point, and the list stays the same when the formula is filled down. For unevenly spaced times, type the times themselves, such as {0,5,15,30,60}.</li>
+<li>Percentiles and ranks: PERCENTILE or PERCENTILE.INC(values, <em>k</em>) with <em>k</em> from 0 to 1, and QUARTILE or QUARTILE.INC(values, quartile) with quartile 0 to 4 (R's default quantile, type 7); PERCENTILE.EXC and QUARTILE.EXC (type 6, as in Prism), #NUM! when <em>k</em> is too near 0 or 1 for the number of values. RANK or RANK.EQ(number, values) and RANK.AVG give the number's place among the values, the largest first, or the smallest first with a third value other than 0; tied values share their best place (RANK.EQ) or the average of their places (RANK.AVG).</li>
+<li>Distributions, with Excel's arguments: T.DIST(x, df, cumulative), T.DIST.RT and T.DIST.2T (the upper tail and both tails), T.INV and T.INV.2T; NORM.DIST(x, mean, SD, cumulative), NORM.INV, NORM.S.DIST(<em>z</em>, cumulative) and NORM.S.INV for the standard normal; CHISQ.DIST(x, df, cumulative), CHISQ.DIST.RT and CHISQ.INV. With cumulative TRUE the result is the probability below x, with FALSE the density. Degrees of freedom are truncated to a whole number, as in Excel.</li>
 <li>Rounding: ROUND(x, digits); ROUNDUP and ROUNDDOWN (away from and toward zero); TRUNC(x, digits); INT (down to a whole number); CEIL(x) (up to a whole number); CEILING(x, step) and FLOOR(x, step) (up or down to a multiple of step, 1 if left out).</li>
 <li>Arithmetic: ABS, SIGN, SQRT, CBRT (cube root), POWER(x, y) or POW, HYPOT(x, y) (√(x² + y²)), MOD(x, y) (the remainder, with the sign of y, as in Excel) and FMOD(x, y) (the remainder with the sign of x).</li>
 <li>Exponentials and logarithms: EXP, EXP2 (2 to the x), EXPM1 (eˣ − 1, accurate for small x), LN, LOG(x) (base 10) or LOG(x, base), LOG10, LOG2 and LOG1P (ln(1 + x), accurate for small x).</li>
@@ -795,14 +797,14 @@ sub { font-size: 0.75em; line-height: 0; }
 <div class="table"><table>
 <thead><tr><th>From</th><th>Do this</th></tr></thead>
 <tbody>
-<tr><td>The Data Log or a Text Editor window</td><td>Select a table (one group per column, tabs or commas between the columns, an optional header row) and choose Text Tools › Statistics… or File › Statistics… (⌘T).</td></tr>
+<tr><td>The Data Log or a Text Editor window</td><td>Select a table (one group per column, tabs, semicolons, commas or spaces between the columns, an optional header row) and choose Text Tools › Statistics… or File › Statistics… (⌘T). With spaces, a name that holds a space goes in quotes (&quot;Wild type&quot;).</td></tr>
 <tr><td>A Spreadsheet window</td><td>Click Data Statistics.</td></tr>
 <tr><td>A chart</td><td>On the inspector's Statistics tab, click Open Full Statistics Window. The window is linked to the chart (see Statistics on a Chart › Chart Link: Show Chart and Make Chart), and each chart has one: clicking again brings it forward. The window compares each group's individual values, so on a chart with one value (or a mean) per category the button is off, and the tab says why.</td></tr>
 </tbody>
 </table></div>
 <p>Opening the Statistics tab or the window runs only the data checks. To run the comparison, click Compute Brackets on a chart, or Determine Effect in the window (see The Full Statistics Window › Run an Analysis). The window also runs categorical tests, correlation and regression.</p>
 <h3>The Zones</h3>
-<p>For Compare, the settings are laid out in zones, in the same order and with the same wording in the Full Statistics window and on a chart's Statistics tab.</p>
+<p>For Compare, the settings are laid out in zones, in the same order and with the same wording in the Full Statistics window and on a chart's Statistics tab. The one difference: the window's COMPARISON zone is TEST on a chart, since a chart's brackets show the test's <em>p</em> beside the effect size.</p>
 <div class="table"><table>
 <thead><tr><th>Zone</th><th>What it sets</th></tr></thead>
 <tbody>
@@ -810,13 +812,13 @@ sub { font-size: 0.75em; line-height: 0; }
 <tr><td>DATA</td><td>The Groups checklist: uncheck a group to leave it out. The window adds Descriptive table, Normality tests and what the design needs (μ₀, the levels of the two factors, the group column). A chart with 2 or more series adds Within category (compare series, not categories).</td></tr>
 <tr><td>DATA CHARACTERISTICS</td><td>Checks of normality, variance, outliers and shape, and the Compare choice they suggest. Advisory only (see Data Checks and Suggestions › Data Checks Are Advisory).</td></tr>
 <tr><td>EFFECT SIZE</td><td>Compare (Means, Ratio, Trimmed, H-L shift or Ranks); for Means, Spreads or Question; then the effect size (see Compare and Effect Sizes). On a chart the zone ends with Show Estimation Plot.</td></tr>
-<tr><td>TEST</td><td>In the window, Design comes first (see The Full Statistics Window › Compare Designs). With 3 or more groups, Comparisons: All pairwise (the default) or vs. Control. Then the &quot;Will run: …&quot; line, which names the test, and for Means, Multiple comparisons (3 or more groups) and Tails (see Compare and Effect Sizes). In the window, &quot;About this test&quot; (ⓘ) explains the test that will run.</td></tr>
+<tr><td>COMPARISON (TEST on a chart)</td><td>In the window, Design comes first (see The Full Statistics Window › Compare Designs). With 3 or more groups, Comparisons: All pairwise (the default) or vs. Control. Then a line that says what will run, and for Means, Multiple comparisons (3 or more groups) and Tails (see Compare and Effect Sizes). On a chart the line is &quot;Will run: …&quot;, which names the test. In the window it follows the reporting toggle: &quot;Will estimate: …&quot; names the effect sizes and comparisons in Effect Sizes, &quot;Will run: …&quot; the test in Tests, and Both shows the two, estimate first. &quot;About this analysis&quot; (ⓘ) explains the analysis that will run.</td></tr>
 <tr><td>DISPLAY</td><td>In the window: Show the comparison on other scales, on by default (see The Full Statistics Window › Show the Comparison on Other Scales).</td></tr>
 <tr><td>BRACKETS</td><td>On a chart: Compute Brackets, then Display and Position (see Statistics on a Chart).</td></tr>
 </tbody>
 </table></div>
 <ul>
-<li>The control starts as the first group. A group named like a control (control, vehicle, baseline, sham, placebo, WT, pre, 0h, t0 and similar) is only suggested, with a Use button: a name never changes the comparisons by itself.</li>
+<li>The control starts as the first group. A group named like a control (control, vehicle, DMSO, PBS, saline, aCSF, sham, placebo, mock, untreated, naive, WT, scramble, NT, baseline, pre, 0h, t0 and similar; the short NT, Con, SCR and CTL only as the whole name, such as NT or NT_1) is only suggested, with a Use button: a name never changes the comparisons by itself. Every place that looks for a control by name reads this one list.</li>
 <li>In the window, the columns that hold numbers start checked. A text column, such as subject IDs or group labels, starts unchecked and is marked &quot;text&quot;; the designs that read one find it without its being checked.</li>
 <li>One value column beside a column of group labels (Subject | Treatment | Value) is offered with a Use button, which opens a linked chart of the table read as One Row per Value, so that the window compares those groups.</li>
 <li>On a chart, or in a window linked to a chart with one series, an unchecked group leaves the chart and every statistic; its data are kept.</li>
@@ -847,7 +849,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Read DATA CHARACTERISTICS. When the shape of the data suggests another Compare choice, it says so, and Use applies the suggestion (see Data Checks and Suggestions).</li>
 <li>Under EFFECT SIZE, choose Compare: Means, Ratio, Trimmed, H-L shift or Ranks. A line below it states the estimate it reports.</li>
 <li>For Means, set Spreads (independent groups) or Question (paired data), and choose the effect size (see Effect Sizes for Means, below).</li>
-<li>With 3 or more groups, under TEST choose All pairwise or vs. Control. The &quot;Will run: …&quot; line names the test.</li>
+<li>With 3 or more groups, under COMPARISON in the window (TEST on a chart) choose All pairwise or vs. Control. The line below says what will run.</li>
 <li>Click Determine Effect in the Full Statistics window, or Compute Brackets on a chart.</li>
 </ol>
 <h3>The Five Compare Choices</h3>
@@ -881,7 +883,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </ul>
 <h4>Small samples</h4>
 <ul>
-<li>Mann-Whitney and Wilcoxon <em>p</em>-values are exact with fewer than 50 values in each group (or fewer than 50 non-zero paired differences), ties included. Beyond that the table marks the <em>p</em>-value as an approximation.</li>
+<li>Mann-Whitney and Wilcoxon <em>p</em>-values are exact with fewer than 50 values in each group (or fewer than 50 non-zero paired differences). With tied values the exact <em>p</em> is conditional on the ties, as coin's exact tests give it, and the table says so; R's wilcox.test uses the normal approximation with ties instead. Beyond 50 the table marks the <em>p</em>-value as an approximation.</li>
 <li>Brunner-Munzel: with 10 or fewer values in a group, <em>p</em> and the CI come from the studentized permutation distribution (Neubert &amp; Brunner 2007; Pauly, Asendorf &amp; Konietschke 2016). It is exact when there are at most 200,000 possible splits of the data, and otherwise uses 10,000 random splits.</li>
 <li>When every value in one group exceeds every value in the other (δ = ±1), no CI exists and &quot;—&quot; is shown.</li>
 <li>At very small <em>n</em> a rank-based CI may be unable to reach the requested level. The table then states the level it reaches.</li>
@@ -1002,7 +1004,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Paired / Repeated: paired <em>t</em>-tests adjusted by Holm-Bonferroni (recommended), Šidák or Bonferroni. Tukey, Games-Howell and Dunnett assume independent groups and are not offered.</li>
 <li>Ratio, Trimmed, H-L shift and Ranks: the pairwise <em>p</em>-values are Holm-adjusted over the comparisons tested.</li>
 </ul>
-<p>Pairwise CIs are simultaneous, so all the rows can be read together. A mean-difference CI is adjusted as its <em>p</em>-value is. With Holm, and for every effect-size CI, the interval is the Bonferroni one at level 1 − α/<em>m</em> for <em>m</em> comparisons (98.3% for three comparisons at 95%). The exception is Cohen's <em>d</em> in a two-way ANOVA's post-hoc: its CI is per comparison, at the confidence level itself. Holm's procedure has no exactly matching interval, so a Holm <em>p</em> just under the threshold can sit beside a CI that still includes zero.</p>
+<p>Pairwise CIs are simultaneous, so all the rows can be read together. A mean-difference CI is adjusted as its <em>p</em>-value is. With Holm, and for every effect-size CI, the interval is the Bonferroni one at level 1 − α/<em>m</em> for <em>m</em> comparisons (98.3% for three comparisons at 95%), and the CI column's heading says Bonferroni wherever the <em>p</em>-values beside it are adjusted another way. The exception is Cohen's <em>d</em> in a two-way ANOVA's post-hoc: its CI is per comparison, at the confidence level itself. Holm's procedure has no exactly matching interval, so a Holm <em>p</em> just under the threshold can sit beside a CI that still includes zero.</p>
 <ul>
 <li>A pair that can't be tested (too few values) is left out, with a note saying so.</li>
 <li>With paired data and 3 or more conditions, each pairwise comparison uses every subject observed in both of its conditions, and the omnibus test uses the subjects observed in all of them.</li>
@@ -1078,7 +1080,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Open the Full Statistics window (see Statistics: Overview › Open the Full Statistics Window). It shows the Descriptive table of the data and has run no test.</li>
 <li>In the Analysis box, choose Compare, Categorical, Correlation or Regression.</li>
 <li>In DATA, check the columns to analyze.</li>
-<li>Set the analysis up: the design and the comparison for Compare, or the test or model and its columns for the others. &quot;About this test&quot; (ⓘ), in TEST, explains the test that will run.</li>
+<li>Set the analysis up: the design and the comparison for Compare, or the test or model and its columns for the others. For Compare, &quot;About this analysis&quot; (ⓘ), in COMPARISON, explains the analysis that will run.</li>
 <li>Click Determine Effect, or press Return. The result appears on the right.</li>
 <li>Click Send to Data Log to keep the result, or Export Report… to save it as a text or PDF file.</li>
 </ol>
@@ -1089,6 +1091,31 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>While a new run works, the earlier result stays on screen, dimmed, under Running…. Stop ends the run and keeps the earlier result as it was, marked if the settings or the data changed since it was made. Send to Data Log, Export Report… and File › Print… use the result on screen.</li>
 <li>Text under a result is labeled Note or Method. A Note is about this run: a warning, rows left out, a method your data forced. Method explains how a number is defined or computed. With Concise on in the Data Log, Send to Data Log leaves the Method text out (see Data Log &amp; Text Editors › Log Shorter Results (Concise)).</li>
 </ul>
+<h3>Show Effect Sizes, Tests or Both</h3>
+<p>@Stat reports effect sizes first, with tests as support: each result gives how big the effect is, with its confidence interval, before the test statistic and <em>p</em>-value. The reporting toggle above the result shows one kind alone, so the numbers you want are easier to find.</p>
+<ol>
+<li>Run an analysis.</li>
+<li>Above the result, click Effect Sizes, Tests or Both.</li>
+</ol>
+<ul>
+<li>Both, the default, shows the whole result, effect sizes first: in each table the effect-size rows come before the test rows, and where one row has both, the estimate and its CI come before the statistic, df and <em>p</em>.</li>
+<li>Effect Sizes hides the test statistics, df and <em>p</em>-values, and the Notes and Methods about the tests. It names no test: an effect size doesn't depend on one, so each table is headed by what it estimates, and a test's name heads only its own rows. Tests hides the effect sizes, their confidence intervals and the Notes about them. Every view keeps the labels, <em>n</em>, descriptive numbers and the Notes about the data.</li>
+<li>The result's title names the view: Effect sizes, the test's name, or in Both, Effect sizes, then the test's name.</li>
+<li>The line under COMPARISON follows the view too: what will be estimated, the test that will run, or both.</li>
+<li>Export Report…, File › Print… and text copied from the result follow the view, and their heading is the view's title. Send to Data Log always adds the whole result, as Both shows it.</li>
+<li>The window keeps its choice and saves it with its file. A new window starts with the last choice you made.</li>
+</ul>
+<h3>Find in a Result</h3>
+<ol>
+<li>With the Full Statistics window in front, choose Edit › Find › Find… (⌘F). A find bar opens above the result.</li>
+<li>Type what to find. Every match is highlighted, and the bar says how many there are.</li>
+<li>Press Return or ⌘G to go to the next match, and Shift-Return, or Edit › Find › Find Previous (⇧⌘G), to go back. The current match is highlighted more strongly, and the bar shows where it is, such as 3 of 12.</li>
+<li>Press Escape or click Done to close the bar and clear the highlights.</li>
+</ol>
+<ul>
+<li>Find ignores case and accents: cohen finds Cohen's, and sidak finds Šidák. Greek letters match as typed (η² finds η², not eta), and numbers as they are printed.</li>
+<li>Find searches the result as the window shows it. When the reporting toggle hides matches, the bar says how many, such as 2 more in hidden test rows; click Show Both to see them.</li>
+</ul>
 <h3>Save the Window</h3>
 <ol>
 <li>Choose File › Save (⌘S) in the Full Statistics window.</li>
@@ -1096,6 +1123,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>To work on it again, open the file. The Full Statistics window opens as it was saved and runs the analysis again.</li>
 </ol>
 <ul>
+<li>A reopened window runs with Settings › Statistics as they are now. If the confidence level, the bootstrap CI method, the small-sample bootstrap warning or Always show effect sizes as positive has changed since the window was saved, a Note under the result names each change.</li>
 <li>File › Save As… (⇧⌘S) saves it under a new name, and ⌘S saves there from then on.</li>
 <li>A window opened from a chart, or linked to one with Make Chart, is saved with that chart: ⌘S saves the chart, and the chart's file keeps the window. Opening the chart's file opens both.</li>
 <li>Closing a window with unsaved changes asks whether to save them. The title shows • until it is saved.</li>
@@ -1103,7 +1131,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>A version of @Stat or @Graph without this feature opens the file as a bar chart of the same data.</li>
 </ul>
 <h3>Compare Designs</h3>
-<p>Compare shows the zones described under Statistics: Overview › The Zones, with a Design picker at the top of TEST. What a design needs from the data (μ₀, the levels of the two factors, the group column) is set in DATA; μ₀ can be typed with a decimal point or a comma.</p>
+<p>Compare shows the zones described under Statistics: Overview › The Zones, with a Design picker at the top of COMPARISON. What a design needs from the data (μ₀, the levels of the two factors, the group column) is set in DATA; μ₀ can be typed with a decimal point or a comma.</p>
 <div class="table"><table>
 <thead><tr><th>Design</th><th>Data</th><th>What runs</th></tr></thead>
 <tbody>
@@ -1116,7 +1144,7 @@ sub { font-size: 0.75em; line-height: 0; }
 </tbody>
 </table></div>
 <ul>
-<li>Two-way: columns named for both levels, such as WT Veh, WT Drug, KO Veh, KO Drug, give the levels their names in the result. Its post-hoc, under Multiple comparisons, is Tukey HSD (the default), Dunnett (vs control), Holm-Bonferroni, Šidák or Bonferroni, and is not shared with a chart. The post-hoc compares the levels of each factor and, when the interaction is significant (<em>p</em> &lt; α, from the confidence level), the simple effects: one factor's levels within each level of the other. Each post-hoc row gives the difference with a CI adjusted like its <em>p</em>-value, and Cohen's <em>d</em> (the difference ÷ the pooled within-cell SD) with a per-comparison CI.</li>
+<li>Two-way: columns named for both levels, such as WT Veh, WT Drug, KO Veh, KO Drug, give the levels their names in the result. Its post-hoc, under Multiple comparisons, is Tukey HSD (the default), Dunnett (vs control), Holm-Bonferroni, Šidák or Bonferroni, and is not shared with a chart. The post-hoc compares the levels of each factor and the simple effects: one factor's levels within each level of the other, whatever the interaction's <em>p</em>. A 2×2 design also gets the interaction contrast, the difference between the two simple effects of one factor (0 when the effects are parallel), with its CI and Cohen's <em>d</em>. Each post-hoc row gives the difference with a CI adjusted like its <em>p</em>-value, and Cohen's <em>d</em> (the difference ÷ the pooled within-cell SD) with a per-comparison CI.</li>
 <li>Split-plot and Mixed model: the data checks look at each group × condition cell, and the Variance line tests the groups' spreads at each condition (Levene's test). Split-plot ANOVA tests sphericity with the result.</li>
 <li>Whole distributions (KS): <em>D</em>, the largest gap between the two groups' cumulative distributions (0 to 1), is both the statistic and the effect size. The <em>p</em>-value is exact unless the two group sizes multiply to more than 10 million. A significant <em>D</em> says that the distributions differ, not how; for a difference in location with its CI, use Groups or conditions.</li>
 <li>The Compare choice applies only to Groups or conditions and One sample vs. a value; for the other designs, the EFFECT SIZE zone says what they report. Two-way and Whole distributions take every value as a different subject, and warn when the data are marked paired.</li>
@@ -1138,10 +1166,10 @@ sub { font-size: 0.75em; line-height: 0; }
 <h4>Fit the model</h4>
 <ol>
 <li>Lay the table out with one row per subject: a group column, as codes (0, 1, 2…) or labels that repeat (WT, KO), and one column per condition.</li>
-<li>In TEST, set Design to Mixed model (repeated measures). When the checked columns look like this layout, DATA offers the design with a Use button.</li>
+<li>In COMPARISON, set Design to Mixed model (repeated measures). When the checked columns look like this layout, DATA offers the design with a Use button.</li>
 <li>In DATA, check the condition columns and choose the group under Group column (between-subjects factor). For one group measured repeatedly, choose None (one group): the result then compares the conditions, and Make Chart draws the group's profile. A column that was the group, holding codes that repeat, is unchecked, since with None every checked column is a condition.</li>
 <li>If several subjects come from one source, choose its column under Values from the same (see Nested data, below).</li>
-<li>In TEST, set Trend, Covariance and Spreads, then click Determine Effect.</li>
+<li>In COMPARISON, set Trend, Covariance and Spreads, then click Determine Effect.</li>
 </ol>
 <h4>Settings</h4>
 <div class="table"><table>
@@ -1180,7 +1208,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <h4>Values past a limit</h4>
 <p>A cell such as &lt;0.5 or &gt;29 says only that its value lies past that limit. With Fit values past a limit checked, each such value counts as lying somewhere past its limit, not as missing: a censored mixed model (the mixed-model form of Tobit regression), fitted by maximum likelihood.</p>
 <ol>
-<li>In TEST, check Fit values past a limit.</li>
+<li>In COMPARISON, check Fit values past a limit.</li>
 <li>To count empty cells too, set Empty cells to Below a limit or Above a limit (Missing by default) and give the limit: One number, Largest in its row (Smallest, below a limit), or a column chosen under Limit. A column is offered there only while it is unchecked in DATA. An empty cell whose row has no limit there stays missing, and the result says how many.</li>
 <li>Largest in its row fits a value known to be bigger than every one measured beside it: a response that fired a spike, say, was larger than each subthreshold response of that cell. Each empty cell then lies somewhere above its own row's largest value. The limit is a fact, not a guess: one too low only costs precision, one too high biases the means. The Methods text says where the empty cells' limits came from and how many there were.</li>
 <li>On a chart, a condition column chosen under Limit stops being a condition, and its menu item says so.</li>
@@ -1208,7 +1236,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>Set Design to Mixed model (repeated measures), check only the value column, and choose the group column or None (one group). A table laid out this way is recognized in the Groups or conditions and One sample vs. a value designs, which offer this design with a Use button.</li>
 <li>Under Values from the same, choose the column naming each row's source. A second level inside the first (classrooms within each school, slices within each animal) goes under Within that, values from the same.</li>
-<li>In TEST, set Spreads: May differ (the default) gives each group its own residual SD, the counterpart of Welch's test; Assumed equal uses one.</li>
+<li>In COMPARISON, set Spreads: May differ (the default) gives each group its own residual SD, the counterpart of Welch's test; Assumed equal uses one.</li>
 <li>Click Determine Effect.</li>
 </ol>
 <ul>
@@ -1688,7 +1716,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <li>Choose Text or PDF from Format, then name the file.</li>
 </ol>
 <ul>
-<li>Send to Data Log adds the same report to the Data Log instead.</li>
+<li>The report is the result in the window's view: Effect Sizes, Tests or Both (see The Full Statistics Window › Show Effect Sizes, Tests or Both). Send to Data Log adds the whole result to the Data Log instead.</li>
 <li>To keep the window itself, with its data and choices, save it (see The Full Statistics Window › Save the Window).</li>
 <li>After a regression, Export Plots saves the four residual plots as a PDF or PNG.</li>
 </ul>
@@ -1778,7 +1806,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>⌥⌘C</kbd> Copy Style: copy the look of the front chart</p>
 <p class="key"><kbd>⌥⌘V</kbd> Paste Style: apply the copied look to the front chart</p>
 <p class="key"><kbd>⌘D / ⌘R</kbd> Fill Down / Fill Right: copy the selection's first row or column into the rest (spreadsheets)</p>
-<p class="key"><kbd>⌘F</kbd> Find…: the Data Log, Text Editors and spreadsheets show a find bar; in this guide, ⌘F goes to its search field. It is off while you type in a cell</p>
+<p class="key"><kbd>⌘F</kbd> Find…: the Data Log, Text Editors, spreadsheets and the Full Statistics window's result show a find bar; in this guide, ⌘F goes to its search field. It is off while you type in a cell</p>
 <p class="key"><kbd>⌥⌘F</kbd> Find and Replace…</p>
 <p class="key"><kbd>⌘G</kbd> Find Next; in this guide, the next place with your search, then on to the next page (Return in the search field too)</p>
 <p class="key"><kbd>⇧⌘G</kbd> Find Previous; in this guide, the place before, then back to the page before</p>
@@ -1787,7 +1815,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p class="key"><kbd>⌘L</kbd> Show the Data Log, or hide it when it's in front</p>
 <p class="key"><kbd>⌘@</kbd> Show the Welcome window, or hide it when it's in front</p>
 <p class="key"><kbd>⇧⌘U</kbd> Show this User Guide, or hide it when it's in front</p>
-<p>The View menu also has Concise Data Log (see Data Log &amp; Text Editors › Log Shorter Results (Concise)), Dark Mode, Light Mode and System Default, with no shortcuts. Window › Merge All Windows gathers every kind of window at once, each kind into its own tabbed window (charts with charts, spreadsheets with spreadsheets, text editors with text editors; not the Data Log, Settings, Welcome or the User Guide). Window › Move Tab to New Window, or dragging a tab out of the tab bar, makes a tab a window again.</p>
+<p>The View menu also has Concise Data Log (see Data Log &amp; Text Editors › Log Shorter Results (Concise)), Dark Mode, Light Mode and System Default, with no shortcuts. Window › Merge All Windows gathers every window into one tabbed window. Window › Merge Alike Windows gathers each kind into a tabbed window of its own: charts with charts, spreadsheets with spreadsheets, text editors with text editors, Statistics windows with Statistics windows. Either way the tabs run in the order the windows opened, the oldest at the far left (not the Data Log, Settings, Welcome or the User Guide). Window › Move Tab to New Window, or dragging a tab out of the tab bar, makes a tab a window again.</p>
 <h3>Chart Windows</h3>
 <p class="key"><kbd>⌘I</kbd> Show / hide the inspector (as the Sidebar icon in the toolbar does)</p>
 <p class="key"><kbd>⌘0</kbd> Reset Zoom: show the whole chart again after zooming (double-click the plot to go back one zoom)</p>
