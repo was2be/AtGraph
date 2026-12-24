@@ -54,7 +54,7 @@ em { font-style: italic; }
 <header>
   <p class="crumb"><a href="index.html">@Cam</a> › User Guide</p>
   <h1>@Cam User Guide</h1>
-  <p class="tagline">The same guide as Help › @Cam User Guide in the app (version 0.9.0).</p>
+  <p class="tagline">The same guide as Help › @Cam User Guide in the app (version 0.9.1).</p>
 </header>
 <nav class="toc" id="contents" aria-label="Contents">
 <ol>
@@ -68,6 +68,8 @@ em { font-style: italic; }
 <li><a href="#scale-bar-calibration">Scale Bar &amp; Calibration</a></li>
 <li><a href="#image-corrections">Image Corrections</a></li>
 <li><a href="#snapshots-movies">Snapshots &amp; Movies</a></li>
+<li><a href="#saving-printing">Saving &amp; Printing</a></li>
+<li><a href="#presets">Presets</a></li>
 <li><a href="#time-lapse-focus-stacks-merging">Time-lapse, Focus Stacks &amp; Merging</a></li>
 <li><a href="#mosaics-stitching">Mosaics (Stitching)</a></li>
 <li><a href="#measuring-annotating">Measuring &amp; Annotating</a></li>
@@ -92,6 +94,7 @@ em { font-style: italic; }
 <li>Set exposure and gain in the Camera tab, or leave them on Auto. A typed value takes effect when you press Return or leave the field.</li>
 <li>In View tab › Scale Bar, type the Objective and Camera adapter magnifications and the Sensor pixel size (from the camera's data sheet, or click Calibrate… to measure a stage micrometer), so that measurements and the scale bar are in µm (see Scale Bar &amp; Calibration).</li>
 <li>Click Snapshot in the toolbar (⌘I). The image is saved to the folder shown in Capture tab › Saving (Pictures › @Cam to begin with), or opens in a window to review first, as you choose there.</li>
+<li>Press ⌘B to show the scale bar. To see the image in Preview or put it on a slide, save it as PNG (Capture tab › Snapshot › Format): camera-values files are for measuring, and look dark in Preview.</li>
 </ol>
 <h3>Start Without a Camera</h3>
 <p>With no camera open, @Cam shows the Welcome window. From it you can open a file (click Open File…, or drop one on the window), choose a camera, open this guide, or click Test Pattern to try everything without a camera. It lists recent files too. Help › Welcome to @Cam… (⌘@) shows it at any time; its checkbox, or @Cam › Settings… › General › Startup, stops it from appearing by itself.</p>
@@ -113,12 +116,12 @@ em { font-style: italic; }
 <tr><td>Capture</td><td>Session notes, saving, snapshot, movie, presets</td></tr>
 <tr><td>Tools</td><td>Time-lapse, focus stack, mosaic, merge channels</td></tr>
 <tr><td>Measure &amp; Annotate</td><td>Measuring tools, results, Find Particles, annotations</td></tr>
-<tr><td>All Settings</td><td>Every setting the camera offers, with a search field to find one by name or description</td></tr>
+<tr><td>All Settings</td><td>Every setting the camera offers, up to the level chosen under Show (Expert by default), with a search field to find one by name or description</td></tr>
 <tr><td>Info</td><td>The camera, streaming, maintenance</td></tr>
 </tbody>
 </table>
-<p class="tip">Display settings (contrast, color tables, the histogram's levels) change only what you see and the &quot;as displayed&quot; captures. Camera-values TIFF and OME-TIFF snapshots always keep the camera's own values, so measurements stay true.</p>
-<p>This guide is Help › @Cam User Guide (⇧⌘U). Search it with the field at the top right: the list shows only the pages that mention your words, and the page shows the first place it finds them, marked, with the count of places above it. Press Return or ⌘G for the next place and ⇧⌘G for the one before; after a page's last place, ⌘G goes on to the next page in the list. Print it with the Print menu below the list, or open it in your browser with Help › Open User Guide in Browser.</p>
+<p class="tip">Display settings (contrast, color tables, the histogram's levels) change only what you see and the &quot;as displayed&quot; captures. Camera-values snapshots (TIFF, OME-TIFF, @Graph image, FITS) don't change with the display, so you can measure them. Corrections you turn on in @Cam, such as shading correction, do change them, and each file says which (see Image Corrections).</p>
+<p>This guide is Help › @Cam User Guide (⇧⌘U). Search it with the field at the top right: the list shows only the pages that hold all your words, best match first, and the best page opens at the place that fits them, with every place marked and counted above the page. Press Return or ⌘G for the next place and ⇧⌘G for the one before; after a page's last place, ⌘G goes on to the next page in the list. Print it with the Print menu below the list, or open it in your browser with Help › Open User Guide in Browser.</p>
 <p class="top"><a href="#contents">Back to Contents</a></p>
 </section>
 <section class="page" id="cameras">
@@ -138,8 +141,11 @@ em { font-style: italic; }
 <table>
 <thead><tr><th>Section</th><th>What it sets</th></tr></thead>
 <tbody>
-<tr><td>Acquisition</td><td>Start Live View or Stop Live View, and the frame rate. A machine-vision camera that can run faster is set to 30 fps when it connects, because it runs warm above that. Raise the rate for a short capture such as a time-lapse; a higher rate you set is kept for that camera.</td></tr>
+<tr><td>Acquisition</td><td>Start Live View or Stop Live View, and the frame rate. A machine-vision camera that can run faster is set to 30 fps when it connects, because it runs warm above that. Raise the rate for a short capture such as a time-lapse (@Cam uses up to 60 images a second); a higher rate you set is kept for that camera.</td></tr>
 <tr><td>Exposure, Gain</td><td>Automatic or manual. Use manual exposure for measurements, time-lapses and mosaics, so that every image is exposed alike. Exposure time is shown in ms, in s from 10 s and in min from 10 min. A value typed with its unit (300 s, 5 min, 250 ms, 40 µs) is converted to the unit shown.</td></tr>
+<tr><td>Auto target brightness, Auto exposure limit</td><td>How bright Auto exposure makes the image on average, and the longest exposure it may choose. A note appears when 5% or more of the image is at full brightness under Auto: lower the target, or turn Auto exposure off and shorten the exposure.</td></tr>
+<tr><td>High conversion gain</td><td>A mode of some sensors for dim images: less noise, but bright parts saturate sooner.</td></tr>
+<tr><td>Backlight compensation, Power-line flicker filter</td><td>For webcam-style cameras: brightens a subject in front of a bright background, and removes the bands that lamps on 50 or 60 Hz mains can cause.</td></tr>
 <tr><td>Slider up to</td><td>The top of the Exposure time or Gain slider, so that the slider covers the values you use (1–999 ms, say). Typing a value still reaches the camera's full range; leave the field blank for the full-range slider. Kept for each camera, and in presets.</td></tr>
 <tr><td>Black Level, White Balance, Focus &amp; Zoom</td><td>Shown when the camera has them.</td></tr>
 <tr><td>Cooling</td><td>An astronomy camera's cooler (see Astronomy Cameras › Cool the Sensor).</td></tr>
@@ -177,36 +183,50 @@ em { font-style: italic; }
 <section class="page" id="microscopy-cameras">
 <h2>Microscopy Cameras</h2>
 <p>@Cam works with research machine-vision cameras and with the inexpensive USB cameras made for microscopes and eyepieces.</p>
-<h3>Which Cameras Work</h3>
+<h3>Which Microscopy Cameras Work</h3>
 <ul>
-<li><em>Machine-vision cameras</em> (USB3 Vision and GigE Vision, through the open-source Aravis library): full control of exposure, gain, black level, bit depth (8 or 16-bit), binning, region of interest, triggering and I/O lines. @Cam shows monochrome formats (Mono8 to Mono16, including the bit-packed Mono10p, Mono12p and Mono12Packed) and color: Bayer formats, packed or not, converted to 8-bit color (bilinear); RGB and BGR, with or without alpha and up to 16 bits a channel; and YUV and YCbCr (4:1:1, 4:2:2 and 4:4:4). Polarization cameras (a polarizer on each pixel, in groups of four) show the unpolarized image: each group is averaged into one pixel, at half the width and height, and the scale counts it as 2 × 2 binning. Older cameras that use GigE Vision 1.x names (ExposureTimeAbs, GainRaw and others) get the same controls; a setting a camera counts in its own steps is labeled (camera steps). The All Settings tab lists every feature the camera describes (Beginner, Expert or Guru); its search field finds a setting by name or description in any group, and says when more match at the Guru level.</li>
+<li><em>Machine-vision cameras</em> (USB3 Vision and GigE Vision, through the open-source Aravis library): full control of exposure, gain, black level, bit depth (8 or 16-bit), binning, region of interest, triggering and I/O lines. For what @Cam shows from them, see Machine-Vision Formats and Settings, below.</li>
 <li><em>USB microscope and eyepiece cameras</em>: most inexpensive microscope cameras (C-mount and eyepiece cameras from AmScope, OMAX, Swift, ToupTek's UVC models and others) work like a webcam, through macOS. Their controls are those of a webcam-style camera (see Webcams &amp; iPhones).</li>
 <li><em>ToupTek and XIMEA cameras</em>, through ready-made bridges (see Connect a ToupTek or XIMEA Camera, below). The ToupTek bridge also drives the cameras ToupTek makes for other brands (Altair, Bresser, MallinCam, OGMA, Omegon, Orion StarShoot G, Teleskop Service, and some SVBONY and Meade models), with that brand's own copy of ToupTek's SDK.</li>
 <li><em>Teledyne Vision Solutions INFINITY cameras</em> (Teledyne Lumenera) with a USB3 Vision mode, such as the INFINITY8-2. Their manuals may not mention USB3 Vision: plug the camera in, and @Cam names it in the Welcome window with a button to switch it (see Switch an INFINITY Camera's Mode, below).</li>
+</ul>
+<h3>Machine-Vision Formats and Settings</h3>
+<table>
+<thead><tr><th>The camera's format</th><th>What @Cam shows</th></tr></thead>
+<tbody>
+<tr><td>Monochrome: Mono8 to Mono16, including the bit-packed Mono10p, Mono12p and Mono12Packed</td><td>The camera's own values, in gray.</td></tr>
+<tr><td>Bayer, packed or not</td><td>Color, converted to 8 bits (bilinear). Snapshots can keep the raw mosaic too (see Snapshots &amp; Movies › Raw Bayer Mosaic).</td></tr>
+<tr><td>RGB and BGR, with or without alpha, up to 16 bits a channel</td><td>8-bit color.</td></tr>
+<tr><td>YUV and YCbCr (4:1:1, 4:2:2 and 4:4:4)</td><td>8-bit color.</td></tr>
+<tr><td>Polarized (a polarizer on each pixel, in groups of four)</td><td>The unpolarized image: each group is averaged into one pixel, at half the width and height. The scale counts it as 2 × 2 binning.</td></tr>
+</tbody>
+</table>
+<ul>
+<li>The All Settings tab lists every feature the camera describes, at three levels: Beginner, Expert and Guru. Its search field finds a setting by name or description in any group, and says when more match at the Guru level.</li>
+<li>Older cameras that use GigE Vision 1.x names (ExposureTimeAbs, GainRaw and others) get the same controls. A setting that a camera counts in its own steps is labeled (camera steps).</li>
 </ul>
 <h3>Set the Scale and Measure</h3>
 <p>Any microscopy camera can give measurements in µm and a scale bar on the image and in captures:</p>
 <ol>
 <li>In View tab › Scale Bar, type the Objective and Camera adapter magnifications and the camera's Sensor pixel size (see Scale Bar &amp; Calibration › Set the Scale), or click Calibrate… to measure it on a stage micrometer (see Scale Bar &amp; Calibration › Calibrate With a Stage Micrometer).</li>
 <li>Turn on Show scale bar (⌘B), and set its length, position and color if you like (see Scale Bar &amp; Calibration › The Scale Bar). It is drawn on the live image and burned into as-displayed snapshots and movies, and every image @Cam saves records the scale for Fiji, QuPath and @Graph.</li>
-<li>Keep a preset button for each objective, so the scale follows the objective you use (see Snapshots &amp; Movies › Presets).</li>
+<li>Keep a preset button for each objective, so the scale follows the objective you use (see Presets › Preset Buttons).</li>
 </ol>
 <p>With the scale set, measure lengths, angles and areas, count cells and annotate (see Measuring &amp; Annotating), find and count particles (see Finding Particles), correct uneven illumination (see Image Corrections › Correct Shading With a Flat Field), and take focus stacks, time-lapses and mosaics (see Time-lapse, Focus Stacks &amp; Merging and Mosaics (Stitching)). Live View &amp; Display › Eyepiece Overlay draws a graticule or grid over the live image.</p>
 <h3>Connect a ToupTek or XIMEA Camera</h3>
 <p>The ToupTek and XIMEA bridges in atcam-bridges.zip on the @Cam website run each maker's own library on Macs with Apple silicon and serve the camera to @Cam (see Camera Bridges). Each gives @Cam the sensor's raw values, monochrome or color at 8 bits or the sensor's full depth, with exposure, gain, binning and region of interest, and the camera's own color, resolution and trigger.</p>
+<p>Follow the steps in Camera Bridges › Use a Bridge. For these cameras:</p>
 <ol>
-<li>Download atcam-bridges.zip from the @Cam website and unzip it.</li>
 <li>Install the camera maker's software: ToupTek's SDK (or your camera brand's copy of it, such as Altair's or MallinCam's) or XIMEA's macOS package.</li>
-<li>Quit any other program that uses the camera, and plug the camera in.</li>
-<li>Start the bridge in Terminal. Its README says how, step by step. If the ToupTek bridge says macOS won't load the library you downloaded, answer y: it then uses its own copy, and your download is left as it is.</li>
-<li>In @Cam, choose the camera from the camera menu (see Camera Bridges › Use a Bridge).</li>
+<li>Start the ToupTek bridge with the SDK folder you unpacked, for example: python3 atcam_toupcam_bridge.py --sdk ~/Downloads/toupcamsdk. Start XIMEA's with: python3 atcam_ximea_bridge.py.</li>
+<li>If the ToupTek bridge says macOS won't load the library you downloaded, answer y: it then uses its own copy, and your download is left as it is.</li>
 </ol>
 <h3>Trigger a Machine-Vision Camera</h3>
 <ol>
 <li>In Trigger &amp; I/O tab › Trigger, set Trigger mode to On and Source to Software.</li>
 <li>Click Software Trigger. The camera takes exactly one exposure each time; no cable is needed.</li>
 </ol>
-<p>Hardware triggers and strobe outputs use the camera's I/O port; the I/O Lines section lists each line as the camera reports it. To save one image per trigger pulse, run a time-lapse set to Every frame (Tools tab).</p>
+<p>Hardware triggers and strobe outputs use the camera's I/O port; the I/O Lines section lists each line as the camera reports it. The Lens section (Auto iris, Iris, Initialize Iris) appears for a camera that drives a lens with a motorized iris. To save one image per trigger pulse, run a time-lapse set to Every frame (Tools tab).</p>
 <h3>Drive a Light From the Camera</h3>
 <p>A camera with output lines can switch an LED or flash with each exposure, so the sample is lit only while the camera exposes (less bleaching and heat). Wire the light's trigger input to one of the camera's output pins (see its manual), then:</p>
 <ol>
@@ -233,7 +253,7 @@ em { font-style: italic; }
 <section class="page" id="astronomy-cameras">
 <h2>Astronomy Cameras</h2>
 <p>@Cam drives astronomy cameras from ZWO, Player One, QHYCCD, SVBONY and ToupTek: exposures from a fraction of a millisecond to many minutes, the cooler, and FITS files with the header keys that calibration and stacking read, such as @Graph's Calibrate Frames and Stack Frames.</p>
-<h3>Which Cameras Work</h3>
+<h3>Which Astronomy Cameras Work</h3>
 <ul>
 <li><em>ZWO (ASI) and Player One cameras</em> are built in: @Cam includes each maker's own camera library, so there is nothing to install. Plug the camera in and choose it.</li>
 <li><em>QHYCCD cameras</em> work through the QHYCCD bridge in the Camera Bridges kit, with QHYCCD's own SDK for Macs with Apple silicon (see Connect a QHYCCD Camera, below).</li>
@@ -246,8 +266,8 @@ em { font-style: italic; }
 <ol>
 <li>Quit any other program that uses the camera: a camera works with one program at a time.</li>
 <li>Plug the camera into the Mac.</li>
-<li>Choose the camera from the camera menu at the left of the toolbar, or from the Camera menu. It is listed under its model name, and appears and disappears as it is plugged in and out.</li>
-<li>Set Exposure time and Gain in the Camera tab, and the camera's offset as Black level.</li>
+<li>Choose the camera from the camera menu at the left of the toolbar, or from the Camera menu. It is listed under its model name, and appears and disappears as it is plugged in and out. A camera that is the only one attached opens by itself.</li>
+<li>Set Exposure time and Gain in the Camera tab, and the camera's offset as Black level. The camera opens at 100 ms each time.</li>
 <li>In Image tab › Format, choose Bit depth / pixel format (8 or 16 bits) and Binning horizontal, and set the Region of Interest. Changing the binning resets the region to the whole sensor.</li>
 </ol>
 <ul>
@@ -257,35 +277,25 @@ em { font-style: italic; }
 <li>Unplugging the camera during an exposure leaves no image from that exposure.</li>
 </ul>
 <h3>Connect a QHYCCD Camera</h3>
-<p>A QHYCCD camera reaches @Cam through a bridge (see Camera Bridges): a program in the Camera Bridges kit that runs QHYCCD's own library and serves the camera to @Cam. It needs Python 3.9 or later (python3 in Terminal).</p>
+<p>A QHYCCD camera reaches @Cam through a bridge: a program in the Camera Bridges kit that runs QHYCCD's own library and serves the camera to @Cam. Follow the steps in Camera Bridges › Use a Bridge. For a QHYCCD camera:</p>
 <ol>
-<li>Download atcam-bridges.zip from the @Cam website and unzip it.</li>
 <li>Download QHYCCD's SDK for Macs with Apple silicon (the Mac Arm SDK, not the Mac x64 one) from QHYCCD's website, and unpack it, in Downloads say. You don't need to run its install.sh.</li>
-<li>Quit any other program that uses the camera, and plug the camera in.</li>
-<li>Open Terminal, type cd and a space, drag the atcam-bridges folder onto the Terminal window, and press Return.</li>
-<li>Start the bridge with the SDK folder you unpacked, for example: python3 atcam_qhyccd_bridge.py --sdk ~/Downloads/sdk_mac_arm_26.07.28. With more than one camera attached, add --list to see the cameras found, and --camera with a camera's number in that list to choose it.</li>
+<li>Start the bridge with the SDK folder you unpacked, for example: python3 atcam_qhyccd_bridge.py --sdk ~/Downloads/sdk_mac_arm_26.07.28. With more than one camera attached, --list and --camera choose one.</li>
 <li>If the bridge says macOS refused QHYCCD's library, run the command it prints (xattr -d com.apple.quarantine with the library's path), which removes the &quot;downloaded from the internet&quot; mark from that one file. Then start the bridge again.</li>
-<li>Wait for the bridge to start: it takes about 5 s, while QHYCCD's library starts and loads the camera's firmware.</li>
-<li>In @Cam, choose the camera from the camera menu. If it isn't listed, add localhost:48620 under @Cam › Settings… › Cameras › Camera Bridges.</li>
+<li>Wait for the bridge to start: it takes about 5 s, while QHYCCD's library starts and loads the camera's firmware. Then choose the camera in @Cam.</li>
 </ol>
 <ul>
-<li>Keep Terminal open while you use the camera. Control-C in Terminal stops the bridge.</li>
 <li>The bridge runs QHYCCD's library in its own folder, ~/Library/Application Support/@Cam Bridges/qhyccd, so a qhyccd.ini elsewhere changes nothing. QHYCCD's own messages are kept there, in qhyccd-sdk.log.</li>
 <li>QHYCCD's own controls (Readout mode, USB traffic, Transfer speed) are in the All Settings tab. Changing Capture mode or the readout mode reopens the camera, so the image pauses for about a second. A camera without a video mode offers only Single frames.</li>
 </ul>
 <h3>Connect an SVBONY Camera</h3>
-<p>An SVBONY camera reaches @Cam through a bridge (see Camera Bridges), like a QHYCCD camera. SVBONY's own SDK is for Windows and Linux only; the bridge runs the Mac copy of SVBONY's library that the INDI project keeps. It needs Python 3.9 or later (python3 in Terminal) and libusb.</p>
+<p>An SVBONY camera reaches @Cam through a bridge, like a QHYCCD camera. SVBONY's own SDK is for Windows and Linux only; the bridge runs the Mac copy of SVBONY's library that the INDI project keeps, and needs libusb. Follow the steps in Camera Bridges › Use a Bridge. For an SVBONY camera:</p>
 <ol>
-<li>Download atcam-bridges.zip from the @Cam website and unzip it.</li>
 <li>Download libSVBCameraSDK_mac64.bin from the libsvbony folder of github.com/indilib/indi-3rdparty (Download raw file), in Downloads say.</li>
 <li>Install libusb, which SVBONY's library needs: with Homebrew, type brew install libusb in Terminal.</li>
-<li>Quit any other program that uses the camera, and plug the camera in.</li>
-<li>Open Terminal, type cd and a space, drag the atcam-bridges folder onto the Terminal window, and press Return.</li>
-<li>Start the bridge with the library you downloaded: python3 atcam_svbony_bridge.py --sdk ~/Downloads/libSVBCameraSDK_mac64.bin. With more than one camera attached, add --list to see the cameras found, and --camera with a camera's number in that list to choose it.</li>
-<li>In @Cam, choose the camera from the camera menu. If it isn't listed, add localhost:48620 under @Cam › Settings… › Cameras › Camera Bridges.</li>
+<li>Start the bridge with the library you downloaded: python3 atcam_svbony_bridge.py --sdk ~/Downloads/libSVBCameraSDK_mac64.bin. With more than one camera attached, --list and --camera choose one.</li>
 </ol>
 <ul>
-<li>Keep Terminal open while you use the camera. Control-C in Terminal stops the bridge.</li>
 <li>The first time, the bridge makes a working copy of the library, with libusb beside it, in ~/Library/Application Support/@Cam Bridges/svbony. The file you downloaded isn't changed.</li>
 <li>SVBONY's own controls (Readout speed, Bad-pixel correction) are in the All Settings tab. Capture mode there chooses Video or Single frames.</li>
 </ul>
@@ -296,9 +306,12 @@ em { font-style: italic; }
 <li>To cancel the exposure under way, click Stop on the banner. Live view stops, and the exposure gives no image. Click Start Live View in the toolbar (⌘L) to start again.</li>
 </ol>
 <ul>
+<li>The banner shows for cameras that report the exposure under way: ZWO and Player One cameras, and QHYCCD, SVBONY, ToupTek and XIMEA cameras through the bridges. With any other camera, Stop Live View in the toolbar ends a long exposure.</li>
+<li>After you change the exposure, the gain or another setting that changes the image's values, a snapshot waits for the first image begun after the change, with any camera, so the file never gives an exposure the image wasn't taken with. A banner says so while it waits; Cancel gives the snapshot up.</li>
+<li>Many cameras don't say what each image was taken with. For those, @Cam waits about twice the old exposure, then takes the next image. After a very long exposure, stop and start live view (⌘L twice) to have the new settings at once.</li>
 <li>Shorter exposures stream as video. To take them one at a time too, set Capture mode to Single frames in the All Settings tab, under Exposure.</li>
 <li>A snapshot taken during an exposure is that exposure's image, saved when it ends: the banner says so, and Snapshot is dimmed until then. Stop cancels the snapshot too. An averaged snapshot takes new exposures instead.</li>
-<li>A time-lapse image, a mosaic's first tile and Add Current Image as Channel wait for the exposure under way in the same way. A time-lapse interval that passes while an image waits is counted as missed, so set the interval longer than the exposure.</li>
+<li>A time-lapse image, a mosaic's first tile and Add Current Image as Channel wait in the same way, for the exposure under way and after a change of settings. A time-lapse interval that passes while an image waits is counted as missed, so set the interval longer than the exposure.</li>
 <li>If a camera stops sending images, @Cam restarts live view once and says so. It waits for three exposure times (5 s at least), and never restarts while the camera reports an exposure under way, so a long exposure is never cut short.</li>
 </ul>
 <h3>Cool the Sensor</h3>
@@ -317,7 +330,7 @@ em { font-style: italic; }
 <tr><td>Sensor temperature</td><td>The sensor's temperature now, read once a second.</td></tr>
 <tr><td>Cooler power</td><td>How hard the cooler is working, in percent.</td></tr>
 <tr><td>Fan, Anti-dew heater</td><td>The camera's fan, and the heater that keeps dew off the sensor's window, when the camera has them.</td></tr>
-<tr><td>Cool or warm at most … °C per minute</td><td>The ramp: the sensor's temperature changes by at most this much a minute, both when cooling and when warming. Off by default: then the cooler goes to the target as fast as it can. The setting is kept for every camera with a cooler until you change it.</td></tr>
+<tr><td>Cool or warm at most … °C per minute</td><td>The ramp: the sensor's temperature changes by at most this much a minute, both when cooling and when warming. Off by default: then the cooler goes to the target as fast as it can. The setting is kept for every camera with a cooler until you change it. ToupTek cameras don't have it: their cooler goes straight to the target.</td></tr>
 </tbody>
 </table>
 <h3>Warming Before the Camera Is Closed</h3>
@@ -338,7 +351,9 @@ em { font-style: italic; }
 </ol>
 <ul>
 <li>Each name is numbered from 0001, skipping numbers already used in the capture folder, so no file is replaced. The exposure in the name is in s from 1 s, in ms from 1 ms, and otherwise in µs (Bias_32us).</li>
-<li>The values are the camera's own: 8-bit, or 16-bit (stored as FITS keeps unsigned values, with BZERO 32768). They are never rescaled: a 12- or 14-bit camera's values stay where the camera puts them in the 16 bits (ZWO and Player One put them in the top bits), and BITDEPTH and BITALIGN record how.</li>
+<li>The values are the camera's own: 8-bit, or 16-bit (stored as FITS keeps unsigned values, with BZERO 32768). They are never stretched to fill the range: a 12- or 14-bit camera's values stay where the camera puts them in the 16 bits (ZWO and Player One put them in the top bits), and BITDEPTH and BITALIGN record how.</li>
+<li>Before you take frames to calibrate later, turn off Correct shading (Image tab › Shading Correction). On a monochrome camera it changes the values saved in FITS files, and the frames would be corrected twice. While it is on, a note in the Snapshot section says so, with a Turn Off button. A color camera's raw mosaic is never corrected.</li>
+<li>When @Cam did change the values (a dark frame, a flat field, white balance, averaging), the header says so in its keys and in words.</li>
 <li>A color camera's FITS file is always its raw Bayer mosaic, whatever Capture tab › Saving › Bayer camera saves says, with the pattern in BAYERPAT. The pattern is given as read out, so it follows an odd region offset. Calibrate the mosaics, then debayer: @Graph's Stack Frames does it for you.</li>
 <li>A webcam-style camera's FITS file holds its 8-bit color as three planes: red, green and blue.</li>
 <li>FITS isn't offered where an image is saved as displayed (Export…, and the combined image of two cameras), for an opened image's Save As…, or for the time-lapse TIFF stack: a FITS time-lapse is a numbered series of files.</li>
@@ -348,7 +363,9 @@ em { font-style: italic; }
 <tbody>
 <tr><td>DATE-OBS</td><td>The start of the exposure in UTC, when the camera reports it; otherwise the time the image was taken</td></tr>
 <tr><td>EXPTIME</td><td>The exposure time, in seconds</td></tr>
-<tr><td>GAIN, OFFSET</td><td>Gain and offset, in the camera's own units</td></tr>
+<tr><td>GAIN, OFFSET</td><td>Gain and offset, in the camera's own units. GAIN is the setting, not electrons per ADU</td></tr>
+<tr><td>GAINSET</td><td>The gain setting again, under the key that leaves no doubt. Some programs take GAIN for electrons per ADU</td></tr>
+<tr><td>EGAIN</td><td>Electrons per ADU (e⁻/ADU), only when the camera's maker states it for the values saved: Player One's monochrome cameras with a 16-bit converter, in 16 bits without binning, for a single frame as the camera sent it. For any other camera, measure it with @Graph's Measure Camera Gain</td></tr>
 <tr><td>CCD-TEMP, SET-TEMP</td><td>The sensor's temperature and the cooler's target, in °C</td></tr>
 <tr><td>XBINNING, YBINNING</td><td>The binning</td></tr>
 <tr><td>XPIXSZ, YPIXSZ</td><td>The pixel size in µm, times the binning: the camera's own, or the Sensor pixel size set in View tab › Scale Bar</td></tr>
@@ -359,17 +376,21 @@ em { font-style: italic; }
 <tr><td>BITALIGN</td><td>HIGH or LOW: whether a 12- or 14-bit camera's values sit in the high or the low bits of each 16-bit value</td></tr>
 <tr><td>SATURATE</td><td>The value a saturated pixel reads: 4095 for 12-bit values in the low bits, 65520 in the high bits, 65535 for 16-bit values, 255 for 8-bit. @Graph reads it to flag saturated stars</td></tr>
 <tr><td>ROWORDER</td><td>TOP-DOWN: the first row stored is the top of the image</td></tr>
+<tr><td>SUBDARK, FLATCOR, CALSTAT</td><td>Written only when @Cam subtracted its dark frame or applied its flat field before saving. CALSTAT is D, F or DF. @Graph reads them, so that it doesn't correct the frame again</td></tr>
+<tr><td>NCOMBINE</td><td>The number of frames averaged, when Average is on</td></tr>
+<tr><td>OBSERVER</td><td>The Operator typed in Session Notes</td></tr>
+<tr><td>HISTORY, COMMENT</td><td>What @Cam did to the values, in words; then the session notes and the description the other formats have</td></tr>
 </tbody>
 </table>
 <p>A key is written only when its value is known. The other camera-values formats (TIFF, OME-TIFF, @Graph image) record the same frame details in the image's description: SensorTemp=, CoolerTarget=, CoolerPower=, ExposureStart= and SignificantBits=.</p>
 <h3>Calibrate and Stack the Night's Frames in @Graph</h3>
 <ol>
 <li>Take each kind of frame with its Frame type: lights of the target, darks at the lights' exposure and temperature, flats for each filter (with the Filter typed), and biases.</li>
-<li>In @Graph, choose Toolkits › Astronomy › Calibrate Frames…, click Add Folder… and choose the capture folder. The frames are sorted into bias, darks by exposure, flats by filter and lights by filter, from their headers.</li>
+<li>In @Graph, choose Tools › Toolkits › Astronomy › Calibrate Frames…, click Add Folder… and choose the capture folder. The frames are sorted into bias, darks by exposure, flats by filter and lights by filter, from their headers.</li>
 <li>Click Calibrate Lights… and choose a folder for the calibrated lights.</li>
 <li>Click Open Stack Frames…, which brings the calibrated lights with it, then click Stack….</li>
 </ol>
-<p>@Graph's User Guide explains each step and its settings, under Calibrate Frames and Stack Frames. Stack Frames is also in @Graph's Toolkits › Astronomy menu, for lights calibrated earlier.</p>
+<p>@Graph's User Guide explains each step and its settings, under Calibrate Frames and Stack Frames. Stack Frames is also in @Graph's Tools › Toolkits › Astronomy menu, for lights calibrated earlier.</p>
 <p class="top"><a href="#contents">Back to Contents</a></p>
 </section>
 <section class="page" id="webcams-iphones">
@@ -395,20 +416,32 @@ em { font-style: italic; }
 </section>
 <section class="page" id="camera-bridges">
 <h2>Camera Bridges</h2>
-<p>A bridge is a separate program that drives a camera @Cam has no driver for and serves its controls and frames to @Cam over the network. @Cam treats a bridged camera like any other, so live view, calibration, corrections, snapshots, time-lapse, movies, mosaics and two-camera views all work with it. A bridge can run on this Mac or on another computer, in any language, using whatever software the camera's maker provides for it.</p>
+<p>A bridge is a separate program that drives a camera @Cam has no driver for and serves its controls and frames to @Cam. @Cam treats a bridged camera like any other, so live view, calibration, corrections, snapshots, time-lapse, movies, mosaics and two-camera views all work with it. A bridge can run on this Mac or on another computer, in any language, using whatever software the camera's maker provides for it.</p>
 <h3>Ready-Made Bridges</h3>
 <p>atcam-bridges.zip on the @Cam website has bridges for ToupTek cameras, microscopy and astronomy, and XIMEA cameras (see Microscopy Cameras › Connect a ToupTek or XIMEA Camera) and for QHYCCD's and SVBONY's astronomy cameras (see Astronomy Cameras › Connect a QHYCCD Camera, and Connect an SVBONY Camera). They run on Macs with Apple silicon, with the camera maker's own library.</p>
 <h3>Use a Bridge</h3>
 <ol>
-<li>For a ready-made bridge, install the camera maker's software first: ToupTek's SDK, XIMEA's macOS package, QHYCCD's Mac Arm SDK, or the SVBONY Mac library the INDI project keeps.</li>
-<li>Start the bridge in Terminal. Its README says how, step by step.</li>
-<li>If the bridge doesn't announce itself on the network, type its address under @Cam › Settings… › Cameras › Camera Bridges, as host:port (for example localhost:48620 for the reference bridge on this Mac), and click Add.</li>
-<li>Choose the bridge from the camera menu, where it appears under its own name next to the cameras plugged into the Mac. The first time, macOS asks whether @Cam may look for devices on the local network.</li>
+<li>Download atcam-bridges.zip from the @Cam website and unzip it. Its bridges need Python 3.9 or later (python3 in Terminal).</li>
+<li>Install the camera maker's software: ToupTek's SDK, XIMEA's macOS package, QHYCCD's Mac Arm SDK, or the SVBONY Mac library the INDI project keeps. The camera's own page says which file to download.</li>
+<li>Quit any other program that uses the camera, and plug the camera in.</li>
+<li>Open Terminal, type cd and a space, drag the atcam-bridges folder onto the Terminal window, and press Return.</li>
+<li>Start the bridge with the command on the camera's page; the kit's README has more on each. Keep Terminal open while you use the camera. Control-C in Terminal stops the bridge.</li>
+<li>In @Cam, choose the bridge from the camera menu, where it appears under its own name next to the cameras plugged into the Mac. A bridge on this Mac at the usual port (48620) is listed by itself, and so is one on the network that announces itself. The first time, macOS asks whether @Cam may look for devices on the local network.</li>
+<li>If it isn't listed, type its address under @Cam › Settings… › Cameras › Camera Bridges, as host:port, and click Add. The address is localhost:48620 for a bridge on this Mac, and localhost:48621, for example, for a second one.</li>
 </ol>
+<p>With more than one camera attached, add --list to the bridge's command to see the cameras found, and --camera with a camera's number in that list to choose it. For a bridge you wrote yourself, start it, then choose it from the camera menu in the same way.</p>
 <ul>
 <li>The Camera, Image and Trigger &amp; I/O tabs show the bridge's controls under the usual labels when the bridge uses the standard names (exposure time, gain, automatic modes, trigger mode, software trigger and so on). Anything else is in the All Settings tab. The Info tab names the bridge.</li>
 <li>A bridge that stops answering is reported as disconnected and left out of the camera menu until you pick it again or add it again. In Settings, a bridge added by address is marked &quot;not answering&quot;, with a Retry button.</li>
 </ul>
+<h3>Run a Bridge on Another Computer</h3>
+<p>A bridge from the kit accepts only the computer it runs on, unless you ask for the network:</p>
+<ol>
+<li>On the computer with the camera, start the bridge with --network added to its command.</li>
+<li>On this Mac, choose the bridge from the camera menu. If it isn't listed, add the other computer's address in Settings, as above.</li>
+</ol>
+<p class="tip">A bridge's connection isn't encrypted and has no password: with --network, any computer that can reach it can see the images and change the settings. Use a network you trust, and leave --network out when the camera is on this Mac.</p>
+<p>To run two bridges at once, give the second one a port of its own (--port 48621, say) and add its address in Settings.</p>
 <h3>Write a Bridge</h3>
 <p>The protocol is small: one TCP connection, with messages that are a line of JSON (and, for frames, the pixels after it). The full description (PROTOCOL.md) and a reference bridge in Python with a simulated camera (atcam_bridge.py) are in atcam-bridges.zip on the @Cam website.</p>
 <ul>
@@ -430,11 +463,11 @@ em { font-style: italic; }
 <li>Drag the yellow handle between them to bend the curve (brighter or darker mid-tones).</li>
 <li>Double-click the histogram, or click ↺, to reset.</li>
 </ol>
-<p>View tab › Display has Contrast (Full range, the default, Auto contrast or Manual), Display gamma, Logarithmic histogram (it brings out a faint signal on a dark background) and, for color cameras, Separate red, green and blue histograms.</p>
+<p>View tab › Display has Contrast (Full range, the default, Auto contrast or Manual), Display gamma, Logarithmic histogram (it brings out a faint signal on a dark background) and, for color cameras, Separate red, green and blue histograms (on by default).</p>
 <p>The histogram's top line gives the image's lowest, highest and mean values. When the values come in steps, as at high gain or with 12-bit values in a 16-bit format, it also gives the number of levels and the step between them. Fewer levels mean coarser intensities: a lower gain with a longer exposure gives more.</p>
 <p>Under the histogram, Exposure and Gain sliders set the camera's exposure time (in ms, or in s and min for long exposures, as in the Camera tab) and gain without opening the Camera tab. They are dimmed when the camera won't take a value (under Auto, on many cameras).</p>
 <h3>Color Tables</h3>
-<p>View tab › Display › Color table shows a grayscale image in false color: Inverted, Green, Red, Blue, Cyan, Magenta, Yellow, Fire, Viridis, or Emission wavelength (λ), with a wavelength slider and common fluorophores. Highlight saturated pixels marks them in red, or in cyan when the color table is itself reddish. A camera whose 16-bit format carries fewer bits is marked saturated at its own top value.</p>
+<p>View tab › Display › Color table shows a grayscale image in false color: Inverted, Green, Red, Blue, Cyan, Magenta, Yellow, Fire, Viridis, or Emission wavelength (λ), with a wavelength slider and common fluorophores. Highlight saturated pixels (on by default) marks them in red, or in cyan when the color table is itself reddish. A camera whose 16-bit format carries fewer bits is marked saturated at its own top value.</p>
 <h3>Smooth Live View</h3>
 <p>View tab › Display › Smooth live view averages the last 2, 4, 8 or 16 frames (Off by default), for a calmer live image of dim fluorescence. Moving things leave a short trail. Measurements and camera-values snapshots use the unsmoothed image; for less noise in saved images, average frames (see Snapshots &amp; Movies › Average Frames).</p>
 <h3>Focus Aid</h3>
@@ -443,7 +476,7 @@ em { font-style: italic; }
 <li>Turn the fine focus until the meter, at the top right of the image, peaks: 100% is the sharpest image seen recently. The meter's reset button forgets the best so far.</li>
 <li>To mark the sharpest edges in green, turn on Highlight sharp edges (focus peaking).</li>
 </ol>
-<p>The meter doesn't depend on brightness or contrast, and a best from a while ago fades over about a quarter of a minute. Both aids are on screen only.</p>
+<p>The meter is the strength of the image's edges (its mean squared gradient) divided by the variance of its brightness, so it doesn't depend on brightness or contrast. Groen, Young and Ligthart (1985, Cytometry 6:81–91) compare focus measures of this kind. A best from a while ago fades over about a quarter of a minute. Both aids are on screen only.</p>
 <h3>Eyepiece Overlay</h3>
 <ol>
 <li>In View tab › Eyepiece Overlay, choose Grid, Reticle (a crosshair with divisions) or Circles.</li>
@@ -454,7 +487,7 @@ em { font-style: italic; }
 <h3>Present the Live Image</h3>
 <ol>
 <li>Choose View › Present Live Image on …, which names each display, or View tab › Display › Present Full Screen. ⌥⌘P presents on the first display. The live image is shown alone, full screen, with the scale bar and measurements.</li>
-<li>To end, press Esc or double-click on that display, press ⌥⌘P again, or choose View › Stop Presenting.</li>
+<li>To end, press Escape or double-click on that display, press ⌥⌘P again, or choose View › Stop Presenting.</li>
 </ol>
 <h3>Banners Over the Image</h3>
 <p>A banner over the image shows progress while something runs (a mosaic, a focus stack, a time-lapse, averaging). Drag it by its grip (≡) to move it out of the way; double-click the grip to put it back.</p>
@@ -467,7 +500,7 @@ em { font-style: italic; }
 <ol>
 <li>In View tab › Scale Bar, type the Objective magnification (10× by default) or pick a common one. For several lenses in a row type their combined magnification, and use 1× for a camera without a microscope objective.</li>
 <li>Type the Camera adapter magnification (1× by default): that of the C-mount adapter between microscope and camera, often printed on it (0.5×, for example).</li>
-<li>Type the Sensor pixel size from the camera's data sheet, or click Calibrate… to measure it. For an INFINITY8-2, click Use 9 µm (INFINITY8-2). It is remembered for each camera, and for a webcam-style camera for each resolution.</li>
+<li>Type the Sensor pixel size from the camera's data sheet, or click Calibrate… to measure it. When the camera reports its pixel size, or is an INFINITY8-2, a button offers the size until one is set: Use 3.76 µm (from the camera), say. It is remembered for each camera, and for a webcam-style camera for each resolution.</li>
 </ol>
 <h3>Calibrate With a Stage Micrometer</h3>
 <ol>
@@ -506,7 +539,7 @@ em { font-style: italic; }
 </section>
 <section class="page" id="image-corrections">
 <h2>Image Corrections</h2>
-<p>Corrections are applied to every frame before anything else, so they are in the live view, measurements, every snapshot (camera-values TIFFs too), movies, focus stacks and mosaics, and are noted in each image's description. Each is remembered for each camera.</p>
+<p>Corrections are applied to every frame before anything else, so they are in the live view, measurements, every snapshot (camera-values TIFFs too), movies, focus stacks and mosaics, and are noted in each image's description (in a FITS file, in its header). Each is remembered for each camera.</p>
 <h3>Correct Shading With a Flat Field</h3>
 <p>Shading correction evens out uneven lighting and dark corners, and for color cameras makes the empty field neutral.</p>
 <ol>
@@ -514,12 +547,27 @@ em { font-style: italic; }
 <li>Click Image tab › Shading Correction › Take Flat Field. @Cam averages 16 frames.</li>
 <li>Optionally, with the light off, click Take Dark Frame to remove the camera's own background too. It can come before or after the flat field.</li>
 </ol>
-<p>Correct shading turns the correction off and on; Clear removes it. Take the flat field again after changing the objective, the light or the resolution: a correction taken at another resolution isn't applied, and the section says so.</p>
+<p>Correct shading turns the correction off and on; Clear removes it. Take the flat field again after changing the objective, the light or the resolution. @Cam keeps one flat field for each camera.</p>
+<ul>
+<li>A flat field is used only with the objective it was taken with, as set in View tab › Scale Bar › Objective. With another objective, @Cam leaves it out and says so; the dark frame still applies. Set the first objective again, and the flat field is back.</li>
+<li>If the objective was set wrong when you took the flat field, set it right, then click Use It at 40× (or whichever it is) in the section.</li>
+<li>A flat field taken with an earlier version of @Cam has no objective recorded. It stays in use, and @Cam reminds you of it when the objective changes.</li>
+<li>A correction taken at another resolution isn't applied, and the section says so.</li>
+</ul>
 <h3>Set the White Balance From the Image</h3>
 <ol>
 <li>With a color camera, click Camera tab › White Balance › Set from Image….</li>
 <li>Click a plain white or gray part of the image (an empty part of the slide) that is neither saturated nor very dark.</li>
 </ol>
+<p>Reset, beside Set from Image…, removes this white balance.</p>
+<h3>Choose the Format and Region</h3>
+<ol>
+<li>In Image tab › Format, choose the bit depth or pixel format: 8-bit for speed, 12- or 16-bit for measuring brightness.</li>
+<li>Set the binning to join neighboring pixels, for a smaller and often faster and brighter image. @Cam includes binning in the scale.</li>
+<li>Under Region of Interest, type Width, Height, Offset X and Offset Y, or choose Centered for the middle 75%, 50% or 25% of the sensor. A smaller region is often faster, and doesn't change the scale. Full Sensor goes back to the whole image.</li>
+<li>Take the flat field again after changing any of these.</li>
+</ol>
+<p>A webcam-style camera has Resolution and Color in the Format section instead.</p>
 <h3>Rotate and Flip</h3>
 <p>Image tab › Orientation has Flip horizontally, Flip vertically and Rotate (90° right, 180° or 90° left), for eyepiece and C-mount cameras that show the image turned or mirrored. A machine-vision camera that can flip the image itself does the flips in the camera.</p>
 <h3>In-Camera Processing</h3>
@@ -529,26 +577,26 @@ em { font-style: italic; }
 </section>
 <section class="page" id="snapshots-movies">
 <h2>Snapshots &amp; Movies</h2>
-<p>A snapshot saves one image and a recording saves a movie, with the notes, folder, names and formats set in the Capture tab.</p>
+<p>A snapshot saves one image and a recording saves a movie, with the notes, folder, names and formats set in the Capture tab. To save again under another name or format, rename or print, see Saving &amp; Printing; to keep a setup of the camera and display, see Presets.</p>
 <h3>Take a Snapshot</h3>
 <ol>
 <li>In Capture tab › Saving, click Choose… to pick the one folder everything captured goes to.</li>
 <li>Under Snapshots &amp; movies, choose Save automatically to the folder (the default) or Open in a new window (save manually).</li>
 <li>In Capture tab › Snapshot, type the Image name and choose the Format (see Formats, below).</li>
-<li>Click Snapshot in the toolbar (⌘I). It is dimmed while live view is stopped (⌘L starts it), and for a moment after live view starts or a preset or setting restarts it, until the first new image shows (&quot;Waiting for the first image…&quot;), so a snapshot never saves the image from before with the settings of now.</li>
+<li>Click Snapshot in the toolbar (⌘I). It is dimmed while live view is stopped (⌘L starts it), and for a moment after live view starts or a preset or setting restarts it, until the first new image shows (&quot;Waiting for the first image…&quot;), so a snapshot never saves the image from before with the settings of now. For the same reason, a snapshot taken just after you change the exposure or gain waits for the first image taken with the new setting.</li>
 <li>If the snapshot opened in a window, choose the format, scale bar and measurements there and click Save…. Closing a window with an unsaved capture asks Save…, Don't Save (⌘D) or Cancel; Return saves.</li>
 </ol>
 <h3>Session Notes</h3>
-<p>Capture tab › Session Notes has Specimen, Stain or label, Operator and Note. They stay until you change them, and are saved in every image (its description, and the caption, keywords and author that Finder, Spotlight, Preview and Photos show) and in movies. Turn on Add specimen and stain to file names for names like Image_Liver_H-E_001.tif.</p>
+<p>Capture tab › Session Notes has Specimen, Stain or label, Operator and Note. They stay until you change them, and are saved in every image (its description, and the caption, keywords and author that Finder, Spotlight, Preview and Photos show) and in movies. Turn on Add specimen and stain to file names for names like Image_Liver_H-E_001.tif. Clear empties the fields.</p>
 <h3>File Names</h3>
 <ul>
 <li>Capture tab › Saving › File names: Name and number (the default) gives Image_001, Image_002…, with separate counts for snapshots and movies; Name, date and time gives Image_20261018_153000.</li>
 <li>With numbers, Saving shows the next names. Reset to 001 starts again, and a new name starts its own count. Numbers already used in the folder are skipped, so no file is replaced.</li>
-<li>Time-lapse images always save to the folder, named with the date and time.</li>
+<li>Time-lapse images always save to the folder, named with the date and time (FITS images are numbered instead).</li>
 <li>Show in Finder, or Camera › Show Captures in Finder, shows the last file saved.</li>
 </ul>
 <h3>Formats</h3>
-<p>Each format says what it keeps: the camera values (what the sensor measured, for measuring) or the image as displayed (with your contrast settings, for showing), and whether it is lossless or compressed. Measure brightness only in a camera-values format.</p>
+<p>TIFF – camera values is the default. Each format says what it keeps: the camera values (what the sensor measured, for measuring) or the image as displayed (with your contrast settings, for showing), and whether it is lossless or compressed. Measure brightness only in a camera-values format.</p>
 <table>
 <thead><tr><th>Format</th><th>What it keeps</th></tr></thead>
 <tbody>
@@ -561,7 +609,7 @@ em { font-style: italic; }
 </tbody>
 </table>
 <ul>
-<li>Camera values are saved exactly as the camera gave them and never rescaled: a 12-bit camera's values stay 0 to 4,095 in a 16-bit file, and each file records the bit depth. @Cam, @Graph and Fiji stretch the display when they open it; Preview and Finder thumbnails don't, so they show such images dark.</li>
+<li>Camera values are never stretched for display: a 12-bit camera's values stay 0 to 4,095 in a 16-bit file, and each file records the bit depth. They include the corrections you have on (shading correction, @Cam's white balance, averaging), and each file says which. Turn those off to save exactly what the camera sent. @Cam, @Graph and Fiji stretch the display when they open it; Preview and Finder thumbnails don't, so they show such images dark.</li>
 <li>Bayer color cameras and webcam-style cameras deliver color that @Cam converts to 8 bits per color (Bayer: bilinear; webcams: as macOS decodes them). Their camera-values formats keep that converted color, and the Format menu says so.</li>
 </ul>
 <h3>Raw Bayer Mosaic</h3>
@@ -580,21 +628,21 @@ em { font-style: italic; }
 <h3>Average Frames</h3>
 <ol>
 <li>In Capture tab › Snapshot, type the number of frames beside Average (2 to 256), or step it with the arrows. @Cam says below how long a snapshot will take.</li>
-<li>Keep the specimen still and take the snapshot. A banner on the image shows the progress; Cancel (or Esc) stops it.</li>
+<li>Keep the specimen still and take the snapshot. A banner on the image shows the progress; Cancel (or Escape) stops it.</li>
 <li>Reset to 1 goes back to single frames.</li>
 </ol>
 <p>Averaging reduces noise, for dim fluorescence for example. The average is rounded to the camera's own levels, so the image stays in camera values and compares with single shots: it lowers the noise but adds no levels (an 8-bit camera's average is still 8-bit). The setting is kept for every camera, and the description records the number of frames.</p>
 <h3>Record a Movie</h3>
 <ol>
-<li>In Capture tab › Movie, type the Movie name and choose the Format.</li>
-<li>Click Record in the toolbar (⌘R). If live view was stopped, @Cam starts it and the recording begins with the first new image, which sets the movie's size (&quot;Waiting for the first image…&quot; until then).</li>
+<li>In Capture tab › Movie, type the Movie name and choose the Format (H.264 by default).</li>
+<li>Click Record Movie in the toolbar (⌘R). If live view was stopped, @Cam starts it and the recording begins with the first new image, which sets the movie's size (&quot;Waiting for the first image…&quot; until then).</li>
 <li>Click Stop Recording (⌘R again). The movie is saved to the folder, or opens in its own window to review and save, as Capture tab › Saving sets.</li>
 </ol>
 <table>
 <thead><tr><th>Format</th><th>What it keeps</th></tr></thead>
 <tbody>
 <tr><td>H.264, HEVC or ProRes 422 movie – as displayed, compressed</td><td>The live image as displayed, with the scale bar and any measurements, and the notes. For viewing and presentations; compression changes brightness values, so not for measuring.</td></tr>
-<tr><td>OME-TIFF stack – camera values, lossless, timestamped</td><td>Every frame's camera values with its time, for measuring brightness over time in @Graph, Fiji or Python. Always saved to the capture folder. Files are large (the Movie section shows how many MB per second); if the disk can't keep up, frames are skipped and the count is shown when recording stops.</td></tr>
+<tr><td>OME-TIFF stack – camera values, lossless, timestamped</td><td>The camera values of each frame (up to 60 a second) with its time, for measuring brightness over time in @Graph, Fiji or Python. Always saved to the capture folder. Files are large (the Movie section shows how many MB per second); if the disk can't keep up, frames are skipped and the count is shown when recording stops.</td></tr>
 </tbody>
 </table>
 <ul>
@@ -603,6 +651,11 @@ em { font-style: italic; }
 </ul>
 <h3>Open in @Graph</h3>
 <p>A snapshot window's Open in @Graph button opens the camera values in @Graph, to measure and analyze them. Camera › Open Last Capture in @Graph opens the last capture saved with camera values (TIFF – camera values, OME-TIFF, @Graph image, FITS or OME-TIFF stack). With two cameras, both open each camera's values.</p>
+<p class="top"><a href="#contents">Back to Contents</a></p>
+</section>
+<section class="page" id="saving-printing">
+<h2>Saving &amp; Printing</h2>
+<p>The File menu saves, exports, renames and prints the window in front. This page also says what @Cam asks when you quit or change cameras with work unfinished. For taking images, their names, formats and folder, see Snapshots &amp; Movies; for the images you open again later, see Opening Saved Images.</p>
 <h3>Save, Save As and Export</h3>
 <p>The File menu's Save (⌘S), Save As… (⇧⌘S) and Export… (⇧⌘E) work on the window in front. Export… opens a sheet: choose the format (with the JPEG quality for JPEG), and whether to include the scale bar and the measurements and annotations, then click Export… to choose where to save it.</p>
 <table>
@@ -618,23 +671,30 @@ em { font-style: italic; }
 <h3>Rename a Capture</h3>
 <ol>
 <li>Double-click the title of an image, snapshot or movie window, or choose File › Rename… (⌃⌘R).</li>
-<li>Type the new name and press Return. Esc cancels.</li>
+<li>Type the new name and press Return. Escape cancels.</li>
 </ol>
 <p>The file is renamed in its folder and keeps its extension; a two-camera snapshot's files for each camera are renamed with it. A snapshot or movie not yet saved takes the name for its save. For a file opened from a folder other than the capture folder, @Cam first asks you to allow that folder.</p>
 <h3>Quitting and Changing Cameras</h3>
 <ul>
 <li>Quitting with unsaved windows (captures, or measurements on opened images) asks once. Review Changes… brings each forward in turn to Save…, Don't Save (⌘D) or Cancel, which stops the quit. Discard Changes and Quit lets them all go.</li>
 <li>Quitting during a recording or time-lapse asks first, and finishes the file in the capture folder.</li>
+<li>Quitting during a mosaic, a focus stack or an averaged snapshot also asks first, but Discard and Quit loses it. To keep it, click Cancel, then click Finish on the banner (or wait until the averaging is done).</li>
 <li>Quitting while a movie is being saved or exported, or while an image file is still being written (Save As…, Export…, a stitched mosaic or merged channels), asks whether to quit when it is done (Quit When Done) or not to quit (Cancel). If a movie's save or export fails, @Cam stays open with its message.</li>
 <li>Choosing another camera during a recording, time-lapse, mosaic or focus stack asks first. If the camera is unplugged during a mosaic or focus stack, @Cam offers to finish it from what was taken.</li>
 </ul>
 <h3>Print</h3>
 <p>File › Print… (⌘P) prints the window in front: the live image or a snapshot as it would be saved, an opened image as displayed, or the User Guide page you're reading. The image fills the page without changing its shape. File › Page Setup… (⇧⌘P) sets the paper size, orientation and scale. Both are dimmed for a movie window or Settings.</p>
-<h3>Presets</h3>
-<p>Save Preset… and Load Preset… (Capture tab or Camera menu) store exposure, gain, black level, format, region of interest, trigger and display settings in a file, for repeating a setup, with the scale (objective and adapter) and the exposure and gain sliders' tops.</p>
+<p class="top"><a href="#contents">Back to Contents</a></p>
+</section>
+<section class="page" id="presets">
+<h2>Presets</h2>
+<p>A preset brings back a whole setup: the camera's settings, the display and the scale. Keep it in a file (Capture tab › Presets), or as a button over the live image, one for each way you use the microscope. For what the settings do, see Cameras, Live View &amp; Display and Scale Bar &amp; Calibration.</p>
+<h3>Save and Load a Preset File</h3>
+<p>Save Preset… and Load Preset… (Capture tab or Camera menu) store exposure, gain, black level, format, region of interest and trigger settings in a file, for repeating a setup. The file also holds the display's contrast, levels, gamma, saturation highlight and color table, the scale (objective and adapter), the exposure and gain sliders' tops, and the white balance set with Set from Image….</p>
+<h3>Preset Buttons</h3>
 <p>For switching between the ways a microscope is used, keep up to six presets as buttons over the top left of the live image:</p>
 <ol>
-<li>Set the camera, the display (with its color table), the scale bar's Objective and Camera adapter, and the sliders' tops.</li>
+<li>Set the camera, the display (with its color table), the scale bar's Objective and Camera adapter, the sliders' tops and, for a color camera, the white balance.</li>
 <li>Click + and name the preset (4× Brightfield, 4× Fluorescence, 60× Brightfield…). Each camera model has its own buttons.</li>
 <li>Click a button to set them all back at once, so the scale bar follows the objective. ⌃1 chooses the first, ⌃2 the second and so on (Camera › Presets).</li>
 </ol>
@@ -642,6 +702,7 @@ em { font-style: italic; }
 <li>The chosen preset is filled in. A dot after its name means a setting it keeps has been changed since; a setting the camera sets itself (exposure under Auto, say) doesn't count.</li>
 <li>Choosing another preset then asks whether to keep the change in it (Update), leave it as it was (Don't Keep) or stay (Cancel). Clicking the changed one again offers to go back to its settings.</li>
 <li>Right-click a button to update it with the current settings, rename it, move it or delete it.</li>
+<li>A preset doesn't hold a flat field or a dark frame. When it sets another objective than the one the flat field was taken with, @Cam leaves the flat field out and says so: take one for this objective (see Image Corrections).</li>
 </ul>
 <p class="top"><a href="#contents">Back to Contents</a></p>
 </section>
@@ -651,22 +712,25 @@ em { font-style: italic; }
 <h3>Take a Time-lapse</h3>
 <ol>
 <li>Set the Format and Average in Capture tab › Snapshot: a time-lapse uses both.</li>
-<li>In Tools tab › Time-lapse, under Shots choose At an interval, type the interval and choose its unit: milliseconds, seconds, minutes or hours (10 seconds by default). Or choose Every frame for one image for every frame the camera delivers.</li>
+<li>In Tools tab › Time-lapse, under Shots choose At an interval, type the interval and choose its unit: milliseconds, seconds, minutes or hours (10 seconds by default). Or choose Every frame for one image for every frame the camera delivers, up to 60 a second.</li>
 <li>Under Stop after, choose Images and type the number of images (10 by default), or choose Length of time and type how long, in any of the same units. 0 means until you stop it.</li>
 <li>Check the line under the fields: it says how long the images take, or how many images the length gives. For example, every 5 minutes for 12 hours gives 145 images, one at the start and then one every 5 minutes up to 12 hours.</li>
-<li>Optionally turn on Also make a movie of the images, with its Movie speed, and Also make one TIFF stack of all images.</li>
+<li>Optionally turn on Also make a movie of the images, with its Movie speed (10 images a second by default), and Also make one TIFF stack of all images.</li>
 <li>Click Start Time-lapse (⌘T). A banner over the live image shows how many images are taken and to go, any intervals missed, the time to the next image and the time left, with a Stop button; ⌘T stops it too.</li>
 </ol>
 <ul>
 <li>The movie and the TIFF stack are made when the time-lapse ends, in the same folder as the images. The Tools tab then keeps a summary of the time-lapse and what was saved, until the next one starts or you click its Dismiss button; a stack or movie that couldn't be made is reported in an alert, with where the images are.</li>
 <li>The TIFF stack is one multi-page OME-TIFF that Fiji, QuPath and @Graph open as a time series with each image's time and the scale (ImageJ opens it as a stack). With it on, the images aren't kept as files of their own unless Also keep each image as its own file is on. Its switch is dimmed while the snapshot format is @Graph image or FITS (a FITS time-lapse is a numbered series of files, Light_300s_0001.fits and on).</li>
+<li>The stack holds what the snapshot format holds. To measure brightness over time, choose a camera-values format first: with an as-displayed format the stack is 8-bit, with your contrast settings and the scale bar in it.</li>
 <li>You can type a value with its unit, such as 5 min, 2 h or 500 ms, and @Cam converts it to the unit shown. @Cam remembers the units you chose.</li>
 <li>An interval shorter than the camera's frame time, or Every frame, gives one image per frame, as fast as the camera and the disk allow. A frame is never saved twice, and frames @Cam can't keep up with are skipped and counted.</li>
+<li>@Cam shows, records and saves at most 60 images a second. A faster camera's extra frames are left out.</li>
+<li>Change a setting such as the exposure during a time-lapse set to Every frame, and the images begun before the change are left out and counted.</li>
 <li>With a hardware trigger (Trigger &amp; I/O tab › Trigger mode On, a line as the Source), Every frame saves one image per pulse. For every frame in one file, record an OME-TIFF stack instead.</li>
 </ul>
 <h3>Time-lapse Timing</h3>
 <ul>
-<li>Image 1 is the first image the camera delivers after you click Start Time-lapse, and the clock starts then: if live view was stopped, @Cam starts it and waits for that image.</li>
+<li>Image 1 is the image on screen when you click Start Time-lapse, and the clock starts then. If live view was stopped, @Cam starts it and waits for the first image. During a long exposure, or just after you change a setting such as the exposure, it waits for that exposure's image.</li>
 <li>Each image's description records its number and its time from the start in seconds, whichever unit the interval is shown in, and that time includes any time the Mac spent asleep. While a time-lapse or a recording runs, @Cam keeps the Mac from sleeping when idle; closing the lid or choosing Sleep still puts it to sleep.</li>
 <li>An interval that passes without an image (the Mac was asleep or busy, there was no new frame, or the last shot was still averaging) is counted as missed. The count shows in the banner, in the Tools tab and when the time-lapse ends.</li>
 <li>Live view stays on while a time-lapse, a recording, a mosaic or a focus stack runs, since they take their images from it: Stop Live View is dimmed until it ends.</li>
@@ -681,17 +745,19 @@ em { font-style: italic; }
 <li>Click Finish on the banner, or press ⇧⌘F again. The result is saved like a snapshot and opens in a window.</li>
 </ol>
 <p>Each part of the result comes mostly from the frames where it was sharpest, blended so there are no seams. Sharpness is judged above each frame's noise, so noise doesn't pass for detail. Where no frame is sharper than the others (the background, or a part that stays in focus), the frames are averaged, which also lowers the noise.</p>
+<p>Because each pixel blends several focus positions, use a focus stack for shape, size and counting, not for comparing brightness. The frames aren't aligned with each other, so a stage or specimen that drifts blurs the result.</p>
 <p>A shutter sound plays when a time-lapse or focus stack starts, and a chime when it ends (turn them off in @Cam › Settings… › General › Sounds).</p>
 <h3>Merge Channels</h3>
 <p>Merge Channels combines channels into one color image, for fluorescence channels taken one after another, or fluorescence over brightfield.</p>
 <ol>
-<li>With the first channel in the live view, click Add Current Image as Channel in Tools tab › Merge Channels. The Merge Channels window opens.</li>
+<li>With the first channel in the live view, click Add Current Image as Channel in Tools tab › Merge Channels. The Merge Channels window opens. To merge only saved images, choose Camera › Merge Channels… instead: no camera is needed.</li>
 <li>Change the filter and add the next channel the same way.</li>
 <li>To add images taken earlier (TIFF, PNG, JPEG and the other formats @Cam opens), drop them on the Merge Channels window or click its Add Images…. Each is named after its file and keeps its scale, and a color image counts by its brightness. A raw Bayer mosaic is first debayered to 8-bit color, as the live view shows it.</li>
 <li>Give each channel a color (or an emission wavelength) and set its levels. Each starts at the levels the live view showed it with (an image from a file, at the stretch it opens with).</li>
 <li>Click Save Merged Image… to save a PNG or TIFF, with the scale bar if it is on.</li>
 </ol>
 <p>All channels must have the same resolution. The file records the scale the channels were taken at, bar or not; channels taken at different scales (another binning, say), or a channel without a scale, leave it uncalibrated, and the window says so.</p>
+<p>The merged image is an 8-bit color picture, for showing. Measure brightness in each channel's own camera-values image.</p>
 <p class="top"><a href="#contents">Back to Contents</a></p>
 </section>
 <section class="page" id="mosaics-stitching">
@@ -709,15 +775,15 @@ em { font-style: italic; }
 <li>Add tiles automatically when the field stops moving (Tools tab) adds a tile whenever the field rests for a moment on new ground that still overlaps.</li>
 <li>Undo removes the last tile; Cancel ends the mosaic without saving. With more than two tiles taken, Cancel asks first.</li>
 <li>If the outline turns red and the banner says Lost, move back over a part already taken: @Cam finds the field again.</li>
-<li>A mosaic holds up to 400 tiles, each a full camera frame. Use binning or a lower resolution for large areas.</li>
+<li>A mosaic holds up to 400 tiles (fewer when the camera's images are large for this Mac's memory), and the finished image can have up to 600 megapixels. With a 12-megapixel camera and a third of overlap, that is about 110 tiles. @Cam says when another tile would be too many. For a large area, set binning or a lower resolution before you start.</li>
 </ul>
 <p class="tip">Overlaps need detail to line up: a field of empty glass or plain background can't be placed. Move on to where there is some structure, and the mosaic carries on.</p>
 <h3>Brightness Across a Mosaic</h3>
-<p>The mosaic keeps the camera's values (8 or 16-bit, or color), times each tile's gain. Evening out brightness gives each tile a gain between 0.5 and 2, so that the overlaps match; values pushed above the camera's full scale are clipped. The gains are written in the file's description, in the order the tiles were taken (MosaicGains=1.000,0.930,…). For intensity measurements across the mosaic, use manual exposure and a flat field so the gains stay near 1, and check them in the description.</p>
+<p>The mosaic keeps the camera's values (8 or 16-bit, or color), times each tile's gain. Evening out brightness gives each tile a gain between 0.5 and 2, so that the overlaps match; values pushed above the camera's full scale are clipped. The gains are written in the file's description, in the order the tiles were taken (MosaicGains=1.000,0.930,…). For intensity measurements across the mosaic, use manual exposure and a flat field so the gains stay near 1, and check them in the description. No MosaicGains there means every gain was within 1% of 1. If the description says that some tiles were &quot;placed by stage tracking only&quot;, check the seams there before you measure across them.</p>
 <h3>Stitch Image Files</h3>
 <p>Stitch Images… makes a mosaic from image files: fields taken earlier, with another camera, or by another program. No camera is needed.</p>
 <ol>
-<li>Choose File › Stitch Images…, or click Stitch Images… in the Tools tab.</li>
+<li>Choose File › Stitch Images…. With a camera open, Stitch Images… in the Tools tab does the same.</li>
 <li>Drop the images on the Stitch Images window, or click Add Images…. Any format @Cam opens will do, in any order, as long as all are the same size and kind (all grayscale or all color, all 8 or all 16 bits). Raw Bayer mosaics are first debayered to 8-bit color, as the live view shows them, and count as color.</li>
 <li>Under Save as, choose TIFF or OME-TIFF to keep the values as read, or PNG or JPEG for a picture (16-bit values stretched to their range).</li>
 <li>Click Stitch…. @Cam finds which images overlap and where, then aligns and blends them as for a live mosaic. Cancel stops it; nothing is saved.</li>
@@ -739,7 +805,7 @@ em { font-style: italic; }
 <ol>
 <li>Open the Measure &amp; Annotate tab (the ruler). The tools appear in a strip at the top left of the image.</li>
 <li>Under Units, choose µm (from the scale bar calibration) or Pixels.</li>
-<li>Pick a tool and draw on the image. A tool stays selected until you pick another.</li>
+<li>Pick a tool and draw on the image. A tool stays selected until you pick another or leave the tab, which goes back to the Pointer.</li>
 <li>Read the results in the tab. Copy puts them on the clipboard as a table for @Graph, Numbers or Excel; Export CSV… saves them.</li>
 </ol>
 <table>
@@ -749,8 +815,8 @@ em { font-style: italic; }
 <tr><td>Length</td><td>Drag along what you want to measure. ⇧ keeps the line horizontal, vertical or at 45°.</td></tr>
 <tr><td>Profile</td><td>Drag a line across it: brightness along the line (or red, green and blue) is graphed live in the tab, with its own Copy Profile and Export CSV….</td></tr>
 <tr><td>Angle</td><td>Click three points: one end, the corner, the other end.</td></tr>
-<tr><td>Rectangle, Ellipse</td><td>Drag across the area. Areas list mean, SD, minimum and maximum brightness inside.</td></tr>
-<tr><td>Polygon</td><td>Click around the outline; double-click, or click the first point, to finish. Esc cancels.</td></tr>
+<tr><td>Rectangle, Ellipse</td><td>Drag across the area. Areas list mean, SD, minimum and maximum brightness inside. In a color image, brightness is the weighted sum 0.299 red + 0.587 green + 0.114 blue, here and in Find Particles.</td></tr>
+<tr><td>Polygon</td><td>Click around the outline; double-click, or click the first point, to finish. Escape cancels.</td></tr>
 <tr><td>Count</td><td>Click each object. ⌥-click removes the nearest mark. Deselect to start a new count.</td></tr>
 </tbody>
 </table>
@@ -762,7 +828,7 @@ em { font-style: italic; }
 </ol>
 <h3>Measurements in Captures</h3>
 <p>Measurements and annotations are burned into as-displayed snapshots and movies, like the scale bar, while Include in snapshots and movies is on (the default). Camera-values TIFFs stay unchanged; OME-TIFFs store them as regions that Fiji and QuPath can show.</p>
-<p class="tip">@Cam › Settings… › General › Measure &amp; Annotate can keep the tools on the image in every tab, and sets the default units.</p>
+<p class="tip">To have the tools on the live image in every tab, turn on Keep the tools on the image in every tab, under Tools or in @Cam › Settings… › General › Measure &amp; Annotate. To put them away again, click Hide beside the tools in any other tab. The settings also hold the default units.</p>
 <p class="top"><a href="#contents">Back to Contents</a></p>
 </section>
 <section class="page" id="finding-particles">
@@ -780,13 +846,13 @@ em { font-style: italic; }
 <table>
 <thead><tr><th>Setting</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td>Auto threshold (Otsu)</td><td>On (the default), the threshold is found from the image by Otsu's method. Off, you set Threshold as a percentage of the black-to-white range shown on screen.</td></tr>
+<tr><td>Auto threshold (Otsu)</td><td>On (the default), the threshold is found from the image by Otsu's method (Otsu, 1979, IEEE Transactions on Systems, Man, and Cybernetics 9:62–66). Off, you set Threshold as a percentage of the black-to-white range shown on screen.</td></tr>
 <tr><td>Smoothing (σ, px)</td><td>A slight blur before thresholding (1 px by default), so that single-pixel noise doesn't break objects up. The particles are measured on the unsmoothed image.</td></tr>
 <tr><td>Background radius (px)</td><td>Removes uneven background before thresholding. About 3 times the objects' radius suits; 0 (the default) leaves the image as it is.</td></tr>
 <tr><td>Min Area, Max Area (px²)</td><td>Objects outside this range are left out (9 to 5000 px² by default).</td></tr>
 <tr><td>Min circularity</td><td>4π × area ÷ perimeter²: 1 for a circle, lower for elongated or ragged shapes (0.5 by default). 0 turns the filter off.</td></tr>
 <tr><td>Exclude particles touching the edge</td><td>Leaves out objects that touch the edge of the image, or of the selected area (on by default).</td></tr>
-<tr><td>Split touching cells</td><td>Splits touching cells along the neck between them (on by default).</td></tr>
+<tr><td>Split touching cells</td><td>Splits touching cells along the neck between them, with a watershed of each region's distance map (on by default; see Soille, 2003, Morphological Image Analysis, 2nd edition, Springer).</td></tr>
 </tbody>
 </table>
 <p class="tip">Even lighting helps a lot: take a flat field (see Image Corrections) before counting.</p>
@@ -808,7 +874,7 @@ em { font-style: italic; }
 <li>Grayscale and RGB images are read as the file stores them, whatever color profile they carry (Adobe RGB, Display P3, linear gray), so the values match Fiji's.</li>
 <li>A stack, such as an OME-TIFF recording from @Cam, opens with a Frame slider in the sidebar's Image section. The frame's time from the start of the recording is shown when the file has it. The display settings, scale, measurements and annotations stay as they are from frame to frame.</li>
 <li>Movies (MOV or MP4, such as @Cam's own recordings) open in a movie window to play, with Export… to re-encode them.</li>
-<li>An image or movie saved without its extension, or with a dot in its name (&quot;Plate 2.5 well B&quot;), opens by what it holds when dropped on the Welcome window or an image window, as it would with its extension. The Dock icon and Finder&#8217;s Open With go by the extension.</li>
+<li>An image or movie saved without its extension, or with a dot in its name (&quot;Plate 2.5 well B&quot;), opens by what it holds when dropped on the Welcome window or an image window, as it would with its extension. The Dock icon and Finder's Open With go by the extension.</li>
 <li>A file @Cam can't open is named in a note.</li>
 </ul>
 <h3>Scale and Notes</h3>
@@ -827,6 +893,7 @@ em { font-style: italic; }
 <section class="page" id="files-metadata-other-apps">
 <h2>Files, Metadata &amp; Other Apps</h2>
 <p>Every image @Cam saves records how it was taken: the camera, exposure, gain, the corrections applied, the calibration (&quot;Scale=… µm/px&quot;, &quot;Scale=not calibrated&quot; when the camera's pixel size isn't set, or &quot;Scale=none (camera lens)&quot;), the objective and the session notes, in the image's description. The notes are also in the standard caption, keywords and author fields that Finder, Spotlight, Preview and Photos read.</p>
+<p>A FITS file holds them in its header, as the keys listed under Astronomy Cameras › Save FITS Files and as comments. An @Graph image holds the description too, but @Graph doesn't show it: use OME-TIFF when you want to read it there.</p>
 <h3>Where Each Format Keeps the Scale</h3>
 <table>
 <thead><tr><th>Format</th><th>The scale is kept as</th><th>In @Graph</th></tr></thead>
@@ -842,7 +909,7 @@ em { font-style: italic; }
 <tr><td>Movies</td><td>&quot;Scale=&quot; in the movie's description</td><td>Not opened</td></tr>
 </tbody>
 </table>
-<p>@Cam itself reads the scale back from any of its images: the OME-XML first, then the resolution, then the description.</p>
+<p>@Cam reads the scale back from its TIFF, OME-TIFF, PNG and JPEG images: the OME-XML first, then the resolution, then the description. It doesn't open FITS files or @Graph images; open those in @Graph.</p>
 <h3>Use the Files in Other Apps</h3>
 <table>
 <thead><tr><th>App</th><th>Use</th></tr></thead>
@@ -864,7 +931,7 @@ em { font-style: italic; }
 <table>
 <thead><tr><th>Action</th><th>Does</th></tr></thead>
 <tbody>
-<tr><td>Take Snapshot</td><td>Takes a snapshot with the current format, averaging, notes and destination (starts live view if needed). During a long exposure, the snapshot is that exposure's image, saved when it ends.</td></tr>
+<tr><td>Take Snapshot</td><td>Takes a snapshot with the current format, averaging, notes and destination (starts live view if needed). During a long exposure, the snapshot is that exposure's image, saved when it ends. Just after a change of exposure or gain, it is the first image taken with the new setting.</td></tr>
 <tr><td>Start Recording / Stop Recording</td><td>Records a movie of the live image / stops it (saved, or opened in a window to review, as Capture tab › Saving sets).</td></tr>
 <tr><td>Start Time-lapse / Stop Time-lapse</td><td>With the time-lapse settings in the Tools tab: the interval, and the number of images or length of time.</td></tr>
 <tr><td>Set Live View</td><td>Turns live view on or off.</td></tr>
@@ -893,7 +960,7 @@ em { font-style: italic; }
 <thead><tr><th>Section</th><th>What it sets</th></tr></thead>
 <tbody>
 <tr><td>Choosing a Camera</td><td>Forget My Camera Choice: @Cam then picks the camera to open by itself (see Cameras › Which Cameras Work).</td></tr>
-<tr><td>Camera Bridges</td><td>The addresses of bridges that don't announce themselves (see Camera Bridges).</td></tr>
+<tr><td>Camera Bridges</td><td>The addresses of bridges @Cam doesn't find by itself (see Camera Bridges).</td></tr>
 <tr><td>Remembered for Each Camera</td><td>The sensor pixel size, orientation, white balance, shading correction, the sliders' tops, a frame rate above 30 fps you chose and the Optics choice (Camera lens or Microscope) are kept for each camera, and two cameras' alignment for each pair. Reset for All Cameras… removes all but the alignments.</td></tr>
 </tbody>
 </table>
@@ -922,9 +989,10 @@ em { font-style: italic; }
 <tr><td>The camera is in an odd format or mode left by another program</td><td>Info tab › Settings Stored in the Camera › Load Factory Settings… puts it back the way it left the factory. Save… stores the current settings in the camera, and Starts with chooses the set it uses when switched on.</td></tr>
 <tr><td>A GigE camera takes half a minute to come back after it is plugged in</td><td>Both ends look for a network address each time: the Mac's port and the camera each wait for a DHCP server a direct cable doesn't have. For the camera: Info tab › Network (GigE) › Keep this address (it then keeps its address when switched off; turn it off to have it look again). For the Mac: System Settings › Network › the camera's Ethernet port › Details… › TCP/IP › Configure IPv4: Manually, IP Address 169.254.1.1, Subnet Mask 255.255.0.0, no router. Use that port for cameras only. Meanwhile @Cam shows &quot;Connecting to the camera…&quot; and keeps trying.</td></tr>
 <tr><td>Frames arrive torn or incomplete with two GigE cameras</td><td>Both cameras share the network link. In Info tab › Network (GigE), raise Delay between packets, or turn on Limit bandwidth, on each camera until Incomplete frames stops rising.</td></tr>
-<tr><td>Saved camera-values images look dark</td><td>They keep the camera's own values: a dim 8-bit image may use only a few dozen of its 256 levels, and 12-bit values in a 16-bit file look dark too. Fiji and @Graph open a TIFF with the black and white points it was taken with; Preview and Finder thumbnails show the values as they are. For more levels, lengthen the exposure or raise the gain, or choose a 12- or 16-bit format (Image tab › Format) where the camera offers one. For a picture to show, save PNG, JPEG or TIFF as displayed.</td></tr>
+<tr><td>Saved camera-values images look dark</td><td>They keep the camera's own values: a dim 8-bit image may use only a few dozen of its 256 levels, and 12-bit values in a 16-bit file look dark too. Fiji and @Graph open a TIFF with the black and white points it was taken with; Preview and Finder thumbnails show the values as they are. For more levels, lengthen the exposure (raising the gain brightens the image, but also its noise), or choose a 12- or 16-bit format (Image tab › Format) where the camera offers one. For a picture to show, save PNG, JPEG or TIFF as displayed.</td></tr>
 <tr><td>&quot;The camera stopped sending images: live view restarted.&quot;</td><td>The camera sent no image for three exposure times (5 s at least), so @Cam restarted live view once. If it happens again, check the cable, and quit any other program using the camera. It never happens while the camera reports a long exposure under way, or waits for a trigger.</td></tr>
 <tr><td>An astronomy camera is listed but won't open</td><td>Another program has it open: quit that program (the camera maker's own, say), then choose the camera again. A QHYCCD or SVBONY camera opens only through its bridge (see Astronomy Cameras).</td></tr>
+<tr><td>A camera bridge isn't listed</td><td>Check that the bridge still runs in Terminal. On another computer, it must be started with --network. A bridge at another port than 48620, or one that doesn't announce itself, needs its address under @Cam › Settings… › Cameras › Camera Bridges (see Camera Bridges).</td></tr>
 <tr><td>Low frame rate</td><td>Long exposures limit it, and Auto exposure may lower it. Choose a lower resolution or binning, a smaller region of interest, or turn off Smooth live view and focus peaking.</td></tr>
 <tr><td>Measurements are in pixels</td><td>Set the objective, adapter and pixel size in View tab › Scale Bar, or calibrate with a stage micrometer. A camera whose pixel size isn't set, or one set to Optics › Camera lens, measures in pixels and saves no scale.</td></tr>
 <tr><td>A control doesn't change the image</td><td>Check that it isn't grayed out and that its automatic mode (Auto exposure, Auto white balance, Autofocus) is Off. If it still changes nothing, the camera lists the control but doesn't use it. That comes from the camera, and @Cam can't change it.</td></tr>
@@ -932,7 +1000,7 @@ em { font-style: italic; }
 <tr><td>Mosaic tiles don't line up</td><td>Use manual exposure, overlap fields by about a third, and avoid fields of empty background.</td></tr>
 </tbody>
 </table>
-<p>Info tab › Maintenance has Refresh Settings (reads every control from the camera again), Restore Camera Defaults for webcam-style cameras that offer it, and Reset Camera for machine-vision cameras, which restarts the camera; it reconnects by itself. Reset Camera keeps the camera's stored settings; to go back to the factory's, use Info tab › Settings Stored in the Camera › Load Factory Settings….</p>
+<p>Info tab › Maintenance has Refresh Settings (reads every control from the camera again), Restore Camera Defaults for webcam-style cameras that offer it, and Reset Camera… for machine-vision cameras, which asks first, then restarts the camera; it reconnects by itself. Reset Camera… keeps the camera's stored settings; to go back to the factory's, use Info tab › Settings Stored in the Camera › Load Factory Settings….</p>
 <h3>Report a Problem</h3>
 <ol>
 <li>Choose Help › Report a Problem… or Help › Request a Feature…. An email to support@atgraph.app opens in your mail app, with @Cam's version, your Mac and macOS version, and the open camera (not its serial number or the name set in it) filled in.</li>
@@ -964,7 +1032,7 @@ em { font-style: italic; }
 <p class="key"><kbd>⌘1</kbd> Actual size (100%)</p>
 <p class="key"><kbd>⌘= / ⌘-</kbd> Zoom in / out</p>
 <p class="key"><kbd>⌘B</kbd> Show or hide the scale bar</p>
-<p class="key"><kbd>⌥⌘P</kbd> Present the live image on the first display; again to stop (Esc there too)</p>
+<p class="key"><kbd>⌥⌘P</kbd> Present the live image on the first display; again to stop (Escape there too)</p>
 <p class="key"><kbd>⌘P</kbd> Print the front window: the live image, a snapshot, an opened image, or the User Guide page you're reading</p>
 <p class="key"><kbd>⇧⌘P</kbd> Page Setup: paper size, orientation and scale</p>
 <p class="key"><kbd>⌘W</kbd> Close the front window (closing the live image quits @Cam)</p>
@@ -981,7 +1049,7 @@ em { font-style: italic; }
 <h3>Measuring</h3>
 <p class="key"><kbd>⌫</kbd> Delete the selected measurement or annotation</p>
 <p class="key"><kbd>⌘Z</kbd> Undo</p>
-<p class="key"><kbd>Esc</kbd> Cancel the shape being drawn; also a calibration, a white-balance pick or an averaged snapshot</p>
+<p class="key"><kbd>Escape</kbd> Cancel the shape being drawn; also a calibration, a white-balance pick or an averaged snapshot</p>
 <p class="key"><kbd>⇧-drag</kbd> Keep a line horizontal, vertical or at 45°</p>
 <p class="key"><kbd>⌥-click</kbd> Remove the nearest count mark</p>
 <h3>Help</h3>
