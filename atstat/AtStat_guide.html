@@ -477,13 +477,13 @@ sub { font-size: 0.75em; line-height: 0; }
 <h3>Edit Cells</h3>
 <ul>
 <li>Double-click a cell to edit it, or select it and start typing to replace its contents. Return commits and moves down; Tab commits and moves right. Option-Return starts a new line in the cell.</li>
-<li>Shift-click or drag to select a block of cells; Command-click adds or removes one cell. Click a column header or row number to select the whole column or row; Shift-click adds more, and Command-click a row number adds or removes that row.</li>
+<li>Shift-click or drag to select a block of cells; Command-click adds or removes one cell. Click a column header or row number to select the whole column or row, or drag across several; Shift-click adds more, and Command-click a row number adds or removes that row.</li>
 <li>Delete clears the selected cells. Copy (⌘C) copies them as tab-separated text, or the whole table when nothing is selected.</li>
-<li>Paste (⌘V) pastes tab-separated text, as Excel, Numbers and Prism copy it, at the selected cell, or at the top left when nothing is selected. The grid grows to fit.</li>
+<li>Paste (⌘V) pastes tab-separated text, as Excel, Numbers and Prism copy it, at the selected cell, or at the top left when nothing is selected. The grid grows to fit. It does so in a cell open for typing too; a single value goes into the cell's text.</li>
 <li>A table pasted at the first row with its own header row puts the header in the column names. Into an empty spreadsheet, a table always goes at the top left.</li>
 <li>For comma- or semicolon-separated text, open it as a .csv file, or select it in the Data Log and choose Text Tools › Send to Spreadsheet….</li>
 <li>Fill: point at a cell that holds something and drag one of the dots on its edges to copy it into the cells you drag over. Edit › Fill Down (⌘D) copies the top row of a selected block into the rest of it, and Fill Right (⌘R) its left column. Formulas move their references ($ parts stay fixed); values are copied as they are, without continuing a series.</li>
-<li>Transpose Table swaps rows and columns. Clear All, in red at the right of the toolbar, empties every cell.</li>
+<li>Transpose Table swaps rows and columns. A first column of names over numbers becomes the column names, and the column names become the first column. Clear All, in red at the right of the toolbar, empties every cell.</li>
 <li>Undo (⌘Z) and Redo (⇧⌘Z) step through up to 50 changes. While you are typing in a cell, ⌘Z undoes the typing first.</li>
 </ul>
 <h3>Find a Value in the Cells</h3>
@@ -684,7 +684,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <ol>
 <li>Arrange a table with a header row and 2 to 4 columns in this order: Time, Status, Group, Stratum.</li>
 <li>In a Spreadsheet window, click Kaplan-Meier in the toolbar. Or select the table in the Data Log or a Text Editor window and choose Kaplan-Meier Curve from Selected Text… from the File menu or the Text Tools menu.</li>
-<li>The chart opens with one step curve per group, starting at 100% and dropping at each event. The legend gives each group's <em>n</em> and median survival, then, with exactly 2 groups, the hazard ratio and, with 2 or more, the log-rank test.</li>
+<li>The chart opens with one step curve per group, starting at 100% and dropping at each event. The legend gives each group's <em>n</em> and median survival, then, with 2 or more groups, each group's hazard ratio against the first group and the log-rank test.</li>
 <li>Choose what is shown, and the tests, in Plot Style › Kaplan-Meier Curve. To cut the curves at a fixed follow-up time, type a Max under Range › Time Axis Range, such as 60 for five years in months.</li>
 </ol>
 <div class="table"><table>
@@ -746,11 +746,11 @@ sub { font-size: 0.75em; line-height: 0; }
 </ul>
 <h5>Kaplan-Meier Curve</h5>
 <ul>
-<li>On by default: Show censor marks (a tick where a subject left the study or was event-free at last follow-up), Show median survival lines, Show log-rank test result, Show confidence band and Show numbers-at-risk table.</li>
+<li>On by default: Show censor marks (a tick where a subject left the study or was event-free at last follow-up), Show median survival lines, Show confidence band, Show numbers-at-risk table and Show log-rank test result. With 3 to 10 groups a new chart also has Show Cox model on, for the hazard ratios.</li>
 <li>Band scale: Log-log (recommended), the default; Log; or Plain (linear).</li>
-<li>Weighting: Log-rank, the default; Gehan-Breslow (Wilcoxon); Tarone-Ware; or Fleming-Harrington, with its ρ and γ (0 and 1 at first).</li>
 <li>HR reference is the group the hazard ratios are relative to: the first, unless you pick another. A group named like a control is offered with a Use button, never picked for you.</li>
-<li>Off by default: Stratify by the Stratum column (needs the 4th column), Show Cox model, Firth-penalized Cox and Show pairwise tests (Holm). Methods › Kaplan-Meier Estimates and Tests defines each result.</li>
+<li>Weighting: Log-rank, the default; Gehan-Breslow (Wilcoxon); Tarone-Ware; or Fleming-Harrington, with its ρ and γ (0 and 1 at first).</li>
+<li>Off by default: Stratify by the Stratum column (needs the 4th column), Firth-penalized Cox and Show pairwise tests (Holm). Methods › Kaplan-Meier Estimates and Tests defines each result.</li>
 <li>Line width, Median line width and Group color overrides set the curves' look. The survival axis is always 0 to 100%.</li>
 </ul>
 <h5>Subjects and Means</h5>
@@ -803,7 +803,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <p>Show legend (on by default) and Size, under Axes &amp; Labels › Appearance, apply to every chart's legend. The legend names a chart's series, so a chart with one series has none. Drag a legend to move it; Reset Position puts it back.</p>
 <ul>
 <li>A Bar / Dot, Horizontal Bar, Line or Box Plot chart of two or more series, and a Pie, also have Layout: Side by Side (the default) or Top to Bottom. A pie moves to make room for its legend.</li>
-<li>Scatter and Kaplan-Meier charts list their legend one entry per line, at the right of the plot; when you drag it away, the plot widens into the space it leaves. A Kaplan-Meier legend starts inside the plot instead, when a corner the curves leave empty has room for it.</li>
+<li>Scatter and Kaplan-Meier charts list their legend one entry per line, at the right of the plot, or below it in a narrow or upright chart; when you drag it away, the plot widens into the space it leaves. A Kaplan-Meier legend starts inside the plot instead, when a corner the curves leave empty has room for it.</li>
 </ul>
 <h3 class="part">Methods</h3>
 <h4>Error Bars and Centers</h4>
@@ -843,7 +843,7 @@ sub { font-size: 0.75em; line-height: 0; }
 <h5>Hazard ratios</h5>
 <ul>
 <li>With exactly 2 groups, the legend shows a hazard ratio with its confidence interval, labeled with its direction: &quot;HR (B vs A)&quot;, where A is the HR reference. It is hidden with the test: turn off Show log-rank test result and it goes too, unless Show Cox model is on. It comes from a Cox proportional-hazards model (Cox 1972) with group as its only covariate, Efron's handling of tied times (Efron 1977) and a Wald confidence interval.</li>
-<li>Show Cox model gives each group's hazard ratio against the reference with its CI, the likelihood-ratio test of all groups at once, and the Schoenfeld-residual test of proportional hazards (Grambsch &amp; Therneau 1994): global, plus one per group with 3 or more groups. A note appears when a proportional-hazards <em>p</em> is below α (0.05 at the default 95% level): the hazard ratio may change over follow-up, so it is an average.</li>
+<li>Show Cox model, on in a new chart of 3 to 10 groups, gives each group's hazard ratio against the reference with its CI, the likelihood-ratio test of all groups at once, and the Schoenfeld-residual test of proportional hazards (Grambsch &amp; Therneau 1994): global, plus one per group with 3 or more groups. A note appears when a proportional-hazards <em>p</em> is below α (0.05 at the default 95% level): the hazard ratio may change over follow-up, so it is an average.</li>
 <li>When a ratio has no finite estimate (one group has no events, or every event in one group comes after the last subject of the other has left follow-up), the legend shows Firth's penalized estimate instead, labeled &quot;Firth-penalized&quot;, with a line saying why. With strata, where Firth's method is not available, the legend says the ratio is not estimable.</li>
 <li>Firth-penalized Cox fits every hazard ratio by Firth's penalized likelihood (Firth 1993; Heinze &amp; Schemper 2001). The penalty keeps an estimate finite and reduces small-sample bias, so it also suits small studies. Each ratio has a profile penalized-likelihood CI (not a Wald interval) and a penalized likelihood-ratio <em>p</em>, for up to 11 groups; with more, the legend gives the ratios alone. Tied times use Breslow's method, where the ordinary fit uses Efron's, and the legend says so. The proportional-hazards test is not computed for Firth fits.</li>
 </ul>
@@ -1771,8 +1771,8 @@ sub { font-size: 0.75em; line-height: 0; }
 <tbody>
 <tr><td>Default font</td><td>The system font</td><td>The font new charts use for titles, axis labels, tick labels, legends, pie labels and text you add. Titles stay bold.</td></tr>
 <tr><td>Default chart axis line width</td><td>1.5 pt (0.5–5 pt)</td><td>The axis line width of new charts.</td></tr>
-<tr><td>Default bar/chart color</td><td>Blue</td><td>The bar (mean) color of the first series in a new chart. Further series use the built-in palette, so they stay distinct.</td></tr>
-<tr><td>Default data point color</td><td>The bar color</td><td>The data-point color of the first series in a new chart. Until you choose one, the points match the bars.</td></tr>
+<tr><td>Default bar/chart color</td><td>Orange bars, or blue</td><td>The bar (mean) color of the first series in a new chart. Until you choose one, a chart of one series has orange bars, and other charts start with blue. Further series use the built-in palette, so they stay distinct.</td></tr>
+<tr><td>Default data point color</td><td>Blue, or the bar color you chose</td><td>The data-point color of the first series in a new chart. Once you choose a bar color, the points match it until you choose theirs.</td></tr>
 <tr><td>Default data point symbol</td><td>Circle</td><td>The marker shape of a new chart's data points. To change it on one chart, see Charts › Data Point Symbol.</td></tr>
 </tbody>
 </table></div>

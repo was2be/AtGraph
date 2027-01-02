@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>@Stat — Rigorous statistics made easy for macOS</title>
+  <title>@Stat — Rigorous statistics made easy on Mac, iPad, and iPhone</title>
   <meta
     name="description"
-    content="@Stat by @Graph is a native macOS application for statistical analyses and basic charting. Easy, elegant, and focused on helping you understand your data."
+    content="@Stat by @Graph is a native app for statistical analyses and basic charting on Mac, iPad, and iPhone. Easy, elegant, and focused on helping you understand your data."
   >
   <link rel="canonical" href="https://atgraph.app/atstat">
   <style>
@@ -84,13 +84,14 @@
       font-weight: 500;
       letter-spacing: -0.01em;
     }
-    .tagline {
-      font-size: 20px;
-      color: var(--text-muted);
-      margin-top: 12px;
+    .ctas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
     }
     .cta {
-      margin-top: 24px;
       display: inline-block;
       padding: 12px 20px;
       background: var(--accent);
@@ -155,6 +156,17 @@
       font-size: 14px;
       color: var(--text-muted);
     }
+    .mac-only {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 0 7px;
+      border: 1px solid var(--text-muted);
+      border-radius: 999px;
+      font-size: 12px;
+      line-height: 18px;
+      color: var(--text-muted);
+      vertical-align: 1px;
+    }
     .card .format-note {
       margin-top: 10px;
       font-size: 14px;
@@ -187,9 +199,6 @@
       .h1-subtitle {
         font-size: 22px;
       }
-      .tagline {
-        font-size: 18px;
-      }
       .formats {
         grid-template-columns: 1fr;
       }
@@ -208,22 +217,27 @@
       <h1>
         @Stat<br>
         <span class="h1-subtitle">
-          Rigorous Statistics Made Easy for macOS
+          Rigorous Statistics Made Easy on Mac, iPad, and iPhone
         </span>
       </h1>
-      <a class="cta" href="https://testflight.apple.com/join/uEZeZmbf" target="_blank" rel="noopener">
-        Public Beta Available - Join on TestFlight
-      </a>
+      <div class="ctas">
+        <a class="cta" href="https://testflight.apple.com/join/uEZeZmbf" target="_blank" rel="noopener">
+          Mac Beta &ndash; Join on TestFlight
+        </a>
+        <a class="cta" href="https://testflight.apple.com/join/N8uBupSn" target="_blank" rel="noopener">
+          iPad &amp; iPhone Beta &ndash; Join on TestFlight
+        </a>
+      </div>
     </header>
     <main>
       <!-- OVERVIEW -->
       <section class="section" aria-labelledby="overview-heading">
         <h2 id="overview-heading">Overview</h2>
         <p>
-          @Stat by <a href="https://atgraph.app/">@Graph</a> is a native macOS
-          application for statistical analyses of data. Easy, accurate, and
-          elegant statistics without the complexity of a full scientific
-          analysis suite.
+          @Stat by <a href="https://atgraph.app/">@Graph</a> is a native app
+          for statistical analyses of data on Mac, iPad, and iPhone. Easy,
+          accurate, and elegant statistics without the complexity of a full
+          scientific analysis suite.
         </p>
       </section>
       <!-- FEATURES -->
@@ -250,7 +264,7 @@
             <p>
               Every result leads with its effect size and confidence
               interval, and any bar, box, or line chart becomes an
-              estimation plot in one click.
+              estimation plot in one step.
             </p>
           </article>
           <article class="card">
@@ -274,9 +288,9 @@
           <article class="card">
             <h3>Familiar spreadsheets</h3>
             <p>
-              Open Excel, Numbers, CSV, Prism, SPSS, SAS, Stata, Parquet,
-              and more, or copy and paste data into a clean, easy-to-use
-              native spreadsheet.
+              Open Excel, Numbers, CSV, Prism, and Stata files, and on the
+              Mac SPSS, SAS, Parquet, and more. Or copy and paste data into a
+              clean, easy-to-use native spreadsheet.
               <a href="#files-heading">See every file type</a>.
             </p>
           </article>
@@ -288,16 +302,71 @@
             </p>
           </article>
           <article class="card">
-            <h3>Compatible with @Graph</h3>
+            <h3>One file on every device</h3>
             <p>
-              @Stat saves charts and spreadsheets as .@graph files,
-              the same format @Graph uses, so either app opens them.
+              Charts and spreadsheets are saved as .@graph files. Start one on
+              your Mac and go on with it on your iPad or iPhone, or open it
+              in @Graph, which uses the same format.
             </p>
           </article>
           <article class="card">
-            <h3>Native for macOS</h3>
+            <h3>Native for Mac, iPad, and iPhone</h3>
             <p>
-              Built for Apple silicon, providing an intuitive and modern macOS experience.
+              Built for Apple silicon Macs, iPad, and iPhone, with an intuitive
+              and modern experience on each.
+            </p>
+          </article>
+        </div>
+      </section>
+      <!-- IPAD AND IPHONE -->
+      <section class="section" aria-labelledby="ios-heading">
+        <h2 id="ios-heading">@Stat on iPad and iPhone</h2>
+        <p>
+          The same statistics as on the Mac, made for touch. Requires
+          iPadOS 18 or iOS 18, or later.
+          <a href="https://testflight.apple.com/join/N8uBupSn" target="_blank" rel="noopener">Join the iPad and iPhone beta on TestFlight</a>.
+        </p>
+        <div class="features">
+          <article class="card">
+            <h3>Made for touch</h3>
+            <p>
+              Drag to select cells, double-tap a title to change it, and
+              spread two fingers on a chart to zoom in.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Room to work on iPad</h3>
+            <p>
+              See your chart beside its statistics or its options, and use
+              a keyboard with the shortcuts you know from the Mac.
+            </p>
+          </article>
+          <article class="card">
+            <h3>A full analysis on iPhone</h3>
+            <p>
+              Go from a table to a chart, its statistics, and a report, with
+              the buttons in reach at the bottom of the screen.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Works with Files</h3>
+            <p>
+              Open and keep your work in the Files app, and share charts,
+              tables, and reports with the apps you use.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Saved as you go</h3>
+            <p>
+              Changes save by themselves. Undo takes back a step, and
+              Earlier Versions brings back how a file was before.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Samples to try</h3>
+            <p>
+              Open a sample from the start screen and see a complete analysis
+              before you bring your own data.
             </p>
           </article>
         </div>
@@ -306,7 +375,11 @@
       <section class="section" aria-labelledby="files-heading">
         <h2 id="files-heading">Files @Stat Opens</h2>
         <p>
-          Open a file with File › Open, or drop it on @Stat&rsquo;s Welcome window or any of its windows.
+          On the Mac, open a file with File › Open, or drop it on @Stat&rsquo;s Welcome window or any of its windows.
+          On iPad and iPhone, choose it on the start screen or in the Files app.
+        </p>
+        <p>
+          Kinds marked <span class="mac-only">Mac</span> open on the Mac only.
         </p>
         <div class="features formats">
           <article class="card">
@@ -318,37 +391,37 @@
           <article class="card">
             <h3>General science</h3>
             <ul class="format-list">
-              <li><span>NumPy arrays</span><span class="ext">.npy .npz</span></li>
+              <li><span>NumPy arrays <span class="mac-only">Mac</span></span><span class="ext">.npy .npz</span></li>
             </ul>
           </article>
           <article class="card">
             <h3>Data tables and text</h3>
             <ul class="format-list">
-              <li><span>Apache Arrow and Feather</span><span class="ext">.arrow .feather .arrows</span></li>
-              <li><span>Apache Parquet</span><span class="ext">.parquet</span></li>
+              <li><span>Apache Arrow and Feather <span class="mac-only">Mac</span></span><span class="ext">.arrow .feather .arrows</span></li>
+              <li><span>Apache Parquet <span class="mac-only">Mac</span></span><span class="ext">.parquet</span></li>
               <li><span>Comma- and tab-separated text</span><span class="ext">.csv .tsv</span></li>
               <li><span>Excel</span><span class="ext">.xlsx .xls</span></li>
-              <li><span>JSON and JSON Lines</span><span class="ext">.json .jsonl .ndjson</span></li>
+              <li><span>JSON and JSON Lines <span class="mac-only">Mac</span></span><span class="ext">.json .jsonl .ndjson</span></li>
               <li><span>Numbers</span><span class="ext">.numbers</span></li>
-              <li><span>Plain text</span><span class="ext">.txt .text</span></li>
-              <li><span>Rich text (its text)</span><span class="ext">.rtf</span></li>
+              <li><span>Plain text <span class="mac-only">Mac</span></span><span class="ext">.txt .text</span></li>
+              <li><span>Rich text (its text) <span class="mac-only">Mac</span></span><span class="ext">.rtf</span></li>
             </ul>
-            <p class="format-note">A workbook with several sheets asks which ones to open. Other plain text (.log, .md and the like) opens in a Text Editor too.</p>
+            <p class="format-note">A workbook with several sheets asks what to open. On the Mac, other plain text (.log, .md and the like) opens in a Text Editor too.</p>
           </article>
           <article class="card">
             <h3>Statistics</h3>
             <ul class="format-list">
               <li><span>GraphPad Prism</span><span class="ext">.pzfx .prism</span></li>
-              <li><span>SAS transport</span><span class="ext">.xpt</span></li>
-              <li><span>SPSS</span><span class="ext">.sav .zsav</span></li>
+              <li><span>SAS transport <span class="mac-only">Mac</span></span><span class="ext">.xpt</span></li>
+              <li><span>SPSS <span class="mac-only">Mac</span></span><span class="ext">.sav .zsav</span></li>
               <li><span>Stata</span><span class="ext">.dta</span></li>
             </ul>
-            <p class="format-note">A Prism project with several data tables asks which ones to open.</p>
+            <p class="format-note">A Prism project with several data tables asks what to open.</p>
           </article>
           <article class="card">
             <h3>Cytometry</h3>
             <ul class="format-list">
-              <li><span>Flow cytometry (FCS)</span><span class="ext">.fcs .lmd</span></li>
+              <li><span>Flow cytometry (FCS) <span class="mac-only">Mac</span></span><span class="ext">.fcs .lmd</span></li>
             </ul>
           </article>
         </div>
@@ -360,7 +433,8 @@
           Getting started, spreadsheets, chart types, statistics, the Data Log
           and keyboard shortcuts: the complete
           <a href="/atstat/AtStat_guide.html">@Stat User Guide</a> for version 0.9, the same guide as
-          Help › @Stat User Guide in the app.
+          Help › @Stat User Guide in the Mac app. On iPad and iPhone, Help is in
+          the app, under Samples and Help.
         </p>
       </section>
       <!-- PRIVACY -->
@@ -368,7 +442,7 @@
         <h2 id="privacy-heading">Privacy Policy</h2>
         <p>
           @Stat does not collect, transmit, or store any user data. All of
-          your data stays on your Mac.
+          your data stays on your Mac, iPad, or iPhone.
         </p>
         <p>
           <a href="https://atgraph.app/atstat/privacy/">
